@@ -42,6 +42,8 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
   placeholder?: ObservableProp<string>
   /** Shows a clear button while the input has a value. */
   clearable?: ObservableProp<boolean>
+  readonly?: ObservableProp<boolean>
+  disabled?: ObservableProp<boolean>
   /** Focuses the input after mount; a number or `timeout` delays focusing. */
   autofocus?: boolean | number | InputFocusOptions
   /** Debounces value updates; `true` uses the default delay. */
@@ -54,13 +56,15 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
  * Text input built on `<Field>` with an optional clear button, autofocus and debounce.
  * The native `<input>` receives user input; `value` keeps it in sync reactively.
  */
-function InputComponent<T extends string = '', S extends InputStyles = InputStyles> ({
+export function InputComponent<T extends string = '', S extends InputStyles = InputStyles> ({
   value = new Slot<T>(() => '' as T),
   inputRef = new Ref<HTMLInputElement>(),
   name,
   placeholder,
   autofocus,
   clearable,
+  readonly,
+  disabled,
   debounce,
   onChange,
   ...props
@@ -105,13 +109,15 @@ function InputComponent<T extends string = '', S extends InputStyles = InputStyl
   return (
     <Field
       element='label'
-      interact='hoverable'
+      interact={inject(disabled, disabled => disabled ? 'disabled' : 'hoverable')}
       filled={() => Boolean(use(value))}
       {...props}
       after={[clearContent, props.after]}
       class={styles}
     >
       <input
+        readonly={inject(readonly, readonly => readonly ? 'true' : undefined)}
+        disabled={inject(disabled, disabled => disabled ? 'true' : undefined)}
         value={value}
         placeholder={placeholder}
         name={name}

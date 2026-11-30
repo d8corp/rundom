@@ -1165,6 +1165,14 @@ h3.title {
 
     .field_label + & {
       margin-top: 6px;
+
+      &::placeholder {
+        @include transition();
+      }
+
+      &:not(:focus)::placeholder {
+        color: transparent;
+      }
     }
 
     &:focus {

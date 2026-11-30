@@ -45,7 +45,7 @@ export type FieldProps<T extends FlexElement = 'label', S extends FieldStyles = 
  * Label-like container for form controls, based on `<Box>`.
  * Composes optional `before`/`after` slots around the main content and a text label.
  */
-function FieldComponent<T extends keyof HTMLElementTagNameMap = 'label', S extends FieldStyles = FieldStyles> ({
+export function FieldComponent<T extends keyof HTMLElementTagNameMap = 'label', S extends FieldStyles = FieldStyles> ({
   size = 'm',
   children,
   label,
