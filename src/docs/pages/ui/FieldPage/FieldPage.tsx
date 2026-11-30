@@ -7,7 +7,7 @@ import description from './FieldPage.md'
 export default function FieldPage () {
   const examples: HighlightExamples = {
     basic: (
-      <Field label='Name'>Jane Doe</Field>
+      <Field>Field content</Field>
     ),
   }
 

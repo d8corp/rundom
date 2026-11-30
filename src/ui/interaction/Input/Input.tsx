@@ -18,27 +18,11 @@ if (import.meta.env?.RD_THEME_INPUT) {
 
 export const inputStyles = {
   root: import.meta.env?.RD_THEME_INPUT__ROOT,
-  primary: import.meta.env?.RD_THEME_INPUT__PRIMARY,
-  accent: import.meta.env?.RD_THEME_INPUT__ACCENT,
-  neutral: import.meta.env?.RD_THEME_INPUT__NEUTRAL,
-  info: import.meta.env?.RD_THEME_INPUT__INFO,
-  success: import.meta.env?.RD_THEME_INPUT__SUCCESS,
-  warning: import.meta.env?.RD_THEME_INPUT__WARNING,
-  danger: import.meta.env?.RD_THEME_INPUT__DANGER,
-  disabled: import.meta.env?.RD_THEME_INPUT__DISABLED,
-  square: import.meta.env?.RD_THEME_INPUT__SQUARE,
-  squareLeft: import.meta.env?.RD_THEME_INPUT__SQUARE_LEFT,
-  squareRight: import.meta.env?.RD_THEME_INPUT__SQUARE_RIGHT,
-  circle: import.meta.env?.RD_THEME_INPUT__CIRCLE,
-  label: import.meta.env?.RD_THEME_INPUT__LABEL,
-  m: import.meta.env?.RD_THEME_INPUT__M,
-  s: import.meta.env?.RD_THEME_INPUT__S,
-  l: import.meta.env?.RD_THEME_INPUT__L,
   clear: import.meta.env?.RD_THEME_INPUT__CLEAR,
   input: import.meta.env?.RD_THEME_INPUT__INPUT,
 }
 
-export type InputStyles = typeof inputStyles
+export type InputStyles = typeof inputStyles & FieldStyles
 
 /** Options for focusing the input after mount. */
 export interface InputFocusOptions extends FocusOptions {
@@ -47,7 +31,7 @@ export interface InputFocusOptions extends FocusOptions {
 }
 
 /** Props for `<Input>`: field props plus native input behavior. */
-export type InputProps<T extends string = string, S extends InputStyles = InputStyles> = Merge<FieldProps<'label', S & FieldStyles>, {
+export type InputProps<T extends string = string, S extends InputStyles = InputStyles> = Merge<FieldProps<'label', S>, {
   /** Current input value. */
   value?: ObservableProp<T>
   /** Reference to the underlying native input. */
@@ -83,7 +67,7 @@ function InputComponent<T extends string = '', S extends InputStyles = InputStyl
 }: InputProps<T, S>) {
   const styles = useStyles(inputStyles, props.class)
   const setValue = getSlotEvent(value, onChange)
-  const setDebouncedValue = useDebounceSlotEvent(value, onChange, debounce)
+  const setDebouncedValue = useDebounceSlotEvent(value, setValue, debounce)
 
   const handleInput = (e: any) => {
     setDebouncedValue?.(e.target.value)
@@ -119,8 +103,16 @@ function InputComponent<T extends string = '', S extends InputStyles = InputStyl
   )
 
   return (
-    <Field element='label' view='surface' interact='hoverable' {...props} after={[clearContent, props.after]} class={styles}>
+    <Field
+      element='label'
+      interact='hoverable'
+      filled={() => Boolean(use(value))}
+      {...props}
+      after={[clearContent, props.after]}
+      class={styles}
+    >
       <input
+        value={value}
         placeholder={placeholder}
         name={name}
         class={styles.input}

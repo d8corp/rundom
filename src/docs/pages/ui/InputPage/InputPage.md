@@ -23,15 +23,25 @@ It supports reactive values, a clear button, autofocus and debounced updates.
 //! View
 //> basic
 //! Code
-import { rundom, Flex, Input } from 'rundom'
-import { Slot } from 'rune-hub'
+import { rundom, Input } from 'rundom'
 
-const value = new Slot(() => '')
+rundom(<Input label='Label' />)
+```
+
+## Size
+---
+
+```tsx
+//! View
+//> size
+//! Code
+import { rundom, Flex, Input } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Input value={value} placeholder='Type something' />
-    <Input value={value} clearable label='Clearable' />
+    <Input size='s' label='Label s' />
+    <Input size='m' label='Label m' />
+    <Input size='l' label='Label l' />
   </Flex>
 )
 ```
@@ -42,13 +52,20 @@ rundom(
 Pass a `Slot`, a function or a plain string. With a reactive value the native input is kept in sync without re-rendering the component.
 
 ```tsx
-import { Input } from 'rundom'
+//! View
+//> value
+//! Code
+import { rundom, Flex, Input } from 'rundom'
 import { Slot } from 'rune-hub'
 
-const value = new Slot(() => 'Hello')
+const value = new Slot(() => '')
 
-<Input value={value} />
-<Input value='Static value' />
+rundom(
+  <Flex vertical gap={8}>
+    <Input label='Input 1' value={value} />
+    <Input label='Input 2' value={value} />
+  </Flex>
+)
 ```
 
 ## Placeholder

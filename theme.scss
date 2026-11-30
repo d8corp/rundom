@@ -1084,52 +1084,72 @@ h3.title {
 }
 
 .field {
-  align-items: stretch;
   justify-content: flex-start;
 
+  &_s {
+    gap: 2px;
+  }
+
+  &_m {
+    padding: 0 10px;
+    gap: 4px;
+  }
+
+  &_l {
+    padding: 0 16px;
+    gap: 8px;
+  }
+
   &_content {
-    position: relative;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    position: relative;
     flex: 1;
+    align-self: stretch;
   }
 
   &_label {
     transition: top .2s, font-size .2s;
     position: absolute;
-    left: 0;
-    top: -4px;
+    pointer-events: none;
+
+    .field_s & {
+      top: 2px;
+    }
+    .field_m & {
+      top: 6px;
+    }
+    .field_l & {
+      top: 14px;
+    }
   }
 
+  &_filled &_label,
   &:focus-within &_label {
-    top: -10px;
     font-size: .6em;
   }
 
-  &_s {
-    padding: 7px;
+  &_filled.field_s &_label,
+  .field_s:focus-within &_label {
+    top: 0;
   }
 
-  &_m {
-    padding: 10px;
+  &_filled.field_m &_label,
+  .field_m:focus-within &_label {
+    top: 0;
   }
 
-  &_l {
-    padding: 20px;
+  &_filled.field_l &_label,
+  .field_l:focus-within &_label {
+    top: 4px;
   }
 }
 
 .input {
   cursor: text;
-  gap: 4px;
 
   &_clear {
     cursor: pointer;
-  }
-
-  &_neutral:has(.input_input:focus) {
-    background: $color-secondary-hover;
-    border-color: $color-secondary-hover;
   }
 
   &_input {
@@ -1142,6 +1162,10 @@ h3.title {
     height: 1em;
     max-height: 1em;
     width: 100%;
+
+    .field_label + & {
+      margin-top: 6px;
+    }
 
     &:focus {
       outline: none;

@@ -1,6 +1,8 @@
+import { classes } from 'html-classes'
+
 import { useStyles } from '../../../hooks'
-import type { JSXElement, Merge, ObservableProp, SMLSize } from '../../../types'
-import { addUiCSS, inject } from '../../../utils'
+import type { Merge, ObservableProp, SMLSize } from '../../../types'
+import { addUiCSS, inject, injectAll } from '../../../utils'
 import type { BoxProps, BoxSize, BoxStyles, FlexElement } from '../../primitive'
 import { Box } from '../../primitive'
 
@@ -10,20 +12,9 @@ if (import.meta.env?.RD_THEME_FIELD) {
 
 export const fieldStyles = {
   root: import.meta.env?.RD_THEME_FIELD__ROOT,
-  primary: import.meta.env?.RD_THEME_FIELD__PRIMARY,
-  accent: import.meta.env?.RD_THEME_FIELD__ACCENT,
-  neutral: import.meta.env?.RD_THEME_FIELD__NEUTRAL,
-  info: import.meta.env?.RD_THEME_FIELD__INFO,
-  success: import.meta.env?.RD_THEME_FIELD__SUCCESS,
-  warning: import.meta.env?.RD_THEME_FIELD__WARNING,
-  danger: import.meta.env?.RD_THEME_FIELD__DANGER,
-  disabled: import.meta.env?.RD_THEME_FIELD__DISABLED,
-  square: import.meta.env?.RD_THEME_FIELD__SQUARE,
-  squareLeft: import.meta.env?.RD_THEME_FIELD__SQUARE_LEFT,
-  squareRight: import.meta.env?.RD_THEME_FIELD__SQUARE_RIGHT,
-  circle: import.meta.env?.RD_THEME_FIELD__CIRCLE,
   label: import.meta.env?.RD_THEME_FIELD__LABEL,
   content: import.meta.env?.RD_THEME_FIELD__CONTENT,
+  filled: import.meta.env?.RD_THEME_FIELD__FILLED,
   m: import.meta.env?.RD_THEME_FIELD__M,
   s: import.meta.env?.RD_THEME_FIELD__S,
   l: import.meta.env?.RD_THEME_FIELD__L,
@@ -35,18 +26,19 @@ export const fieldSizeMap = {
   l: 'xl',
 } as const satisfies Record<SMLSize, BoxSize>
 
-export type FieldStyles = typeof fieldStyles
+export type FieldStyles = typeof fieldStyles & BoxStyles
 
 /** Props for `<Field>`: box props plus label and side slots. */
-export type FieldProps<T extends FlexElement = 'label', S extends FieldStyles = FieldStyles> = Merge<BoxProps<T, S & BoxStyles>, {
+export type FieldProps<T extends FlexElement = 'label', S extends FieldStyles = FieldStyles> = Merge<BoxProps<T, S>, {
   /** Field size; mapped to a larger box size internally. */
   size?: ObservableProp<SMLSize>
   /** Text label rendered inside the field after the content. */
   label?: ObservableProp<string>
   /** Content rendered before the main content, usually an icon. */
-  before?: JSXElement
+  before?: JSX.Element
   /** Content rendered after the main content, usually an icon or action. */
-  after?: JSXElement
+  after?: JSX.Element
+  filled?: ObservableProp<boolean>
 }>
 
 /**
@@ -57,26 +49,33 @@ function FieldComponent<T extends keyof HTMLElementTagNameMap = 'label', S exten
   size = 'm',
   children,
   label,
-  before,
+  filled,
   after,
+  before,
   ...props
 }: FieldProps<T, S>) {
   const styles = useStyles(fieldStyles, props.class)
 
+  const root = injectAll([
+    styles.root,
+    inject(filled, filled => filled && styles.filled),
+  ], classes)
+
   return (
     <Box
       element='label'
-      {...(props as BoxProps<T, S & BoxStyles>)}
+      view='surface'
+      {...(props as BoxProps<T, S>)}
       size={inject(size, size => fieldSizeMap[size])}
-      class={{ ...styles, m: styles.s, l: styles.m, xl: styles.l }}
+      class={{ ...styles, m: styles.s, l: styles.m, xl: styles.l, root }}
     >
       {before}
       <span class={styles.content}>
-        {children}
         {inject(label, label => label
           ? <span class={styles.label}>{label}</span>
           : null,
         )}
+        {children}
       </span>
       {after}
     </Box>

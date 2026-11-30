@@ -17,6 +17,10 @@ export function useDebounceSlotEvent<T> (
   slotEvent?: (value: T) => void,
   debounce?: ObservableDebounce,
 ) {
+  if (!debounce) {
+    return slotEvent
+  }
+
   let timer: SyncTimer
   const setValue = getSlotEvent(value, slotEvent)
 
