@@ -1,10 +1,9 @@
-import { Slot } from 'rune-hub'
 import SyncTimer from 'sync-timer'
 
 import { Show } from '../../../components'
 import { useClear, useDebounceSlotEvent, useEffect, useStyles } from '../../../hooks'
 import type { HTMLRef, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, RDSlot, Ref, use } from '../../../utils'
+import { addUiCSS, getSlotEvent, inject, injectBoolAttr, RDSlot, Ref, use } from '../../../utils'
 import type { FieldProps, FieldStyles } from '../../block'
 import { Field } from '../../block'
 import { CloseIcon } from '../../icons'
@@ -42,22 +41,25 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
   placeholder?: ObservableProp<string>
   /** Shows a clear button while the input has a value. */
   clearable?: ObservableProp<boolean>
+  /** Prevents editing while keeping the input focusable and its value selectable and submitted with the form. */
   readonly?: ObservableProp<boolean>
+  /** Disables the input and its field interactions; the value is not submitted with the form. */
   disabled?: ObservableProp<boolean>
   /** Focuses the input after mount; a number or `timeout` delays focusing. */
   autofocus?: boolean | number | InputFocusOptions
   /** Debounces value updates; `true` uses the default delay. */
   debounce?: ObservableProp<boolean | number>
+  required?: ObservableProp<boolean>
   /** Called with the new value after input or debounce. */
   onChange?: (newValue: string) => void
 }>
 
 /**
- * Text input built on `<Field>` with an optional clear button, autofocus and debounce.
+ * Text input built on `<Field>` with a clear button, autofocus, debounce, readonly and disabled states.
  * The native `<input>` receives user input; `value` keeps it in sync reactively.
  */
 export function InputComponent<T extends string = '', S extends InputStyles = InputStyles> ({
-  value = new Slot<T>(() => '' as T),
+  value = new RDSlot<T>(function inputNoValue () { return '' as T }),
   inputRef = new Ref<HTMLInputElement>(),
   name,
   placeholder,
@@ -65,10 +67,17 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
   clearable,
   readonly,
   disabled,
+  required,
   debounce,
   onChange,
   ...props
 }: InputProps<T, S>) {
+  if (typeof value === 'string') {
+    const defaultValue = value
+
+    value = new RDSlot(function inputDefaultValue () { return defaultValue })
+  }
+
   const styles = useStyles(inputStyles, props.class)
   const setValue = getSlotEvent(value, onChange)
   const setDebouncedValue = useDebounceSlotEvent(value, setValue, debounce)
@@ -86,14 +95,14 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
   }
 
   useEffect(() => {
-    new RDSlot(() => {
-      inputRef!.value!.value = use(value)
+    new RDSlot(function inputValueEffect () {
+      inputRef.value!.value = use(value)
     }).on()
   })
 
   const clearContent = inject(clearable, clearable => clearable
     ? (
-      <Show when={value}>
+      <Show when={new RDSlot(function inputCloseIcon () { return Boolean(use(value)) })}>
         <CloseIcon
           onmousedown={(e: Event) => {
             e.preventDefault()
@@ -116,8 +125,9 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
       class={styles}
     >
       <input
-        readonly={inject(readonly, readonly => readonly ? 'true' : undefined)}
-        disabled={inject(disabled, disabled => disabled ? 'true' : undefined)}
+        required={injectBoolAttr(required)}
+        readonly={injectBoolAttr(readonly)}
+        disabled={injectBoolAttr(disabled)}
         value={value}
         placeholder={placeholder}
         name={name}

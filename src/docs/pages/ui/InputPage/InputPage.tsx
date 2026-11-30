@@ -4,7 +4,7 @@ import { set, Slot, slot } from 'rune-hub'
 import { Show } from '../../../../components'
 import { message } from '../../../../helpers'
 import {
-  Button, CopyIcon, Flex, Input, SearchIcon, Text,
+  Button, CopyIcon, Flex, Input, SearchIcon, Text, Toggle,
 } from '../../../../ui'
 import { Ref } from '../../../../utils'
 import { MarkdownTemplate } from '../../../templates'
@@ -12,14 +12,14 @@ import description from './InputPage.md'
 
 export default function InputPage () {
   const inputValue = new Slot(() => '')
-  const clearableValue = new Slot(() => 'Clear me')
+  const isDisabled = new Slot(() => true)
+  const readonly = new Slot(() => true)
   const autofocusVisible = new Slot(() => false)
   const debouncedValue = new Slot(() => 'Nothing yet')
   const query = () => ''
   const inputRef = new Ref<HTMLInputElement>()
 
   const toggleAutofocus = () => autofocusVisible.set(!autofocusVisible.value)
-  const updateDebounced = (value: string) => debouncedValue.set(value)
   const updateQuery = (value: string) => set(query, value)
   const focusInput = () => inputRef.value?.focus()
 
@@ -61,15 +61,32 @@ export default function InputPage () {
       </Flex>
     ),
     beforeAfter: (
-      <Flex vertical gap={8}>
-        <Input before={<SearchIcon />} placeholder='Search components' />
-        <Input after={<CopyIcon />} value='rundom' />
-      </Flex>
+      <Input
+        after={<CopyIcon />}
+        before={<SearchIcon />}
+        placeholder='Search components'
+        clearable
+      />
     ),
     clearable: (
+      <Input clearable label='Clearable' />
+    ),
+    disabled: (
       <Flex vertical gap={8}>
-        <Input clearable label='Clearable' value={clearableValue} />
-        <Input clearable label='Type to clear' />
+        <Input label='Name' value='Mike' disabled={isDisabled} />
+        <Flex element='label' gap={8}>
+          <Toggle checked={isDisabled} />
+          disabled
+        </Flex>
+      </Flex>
+    ),
+    readonly: (
+      <Flex vertical gap={8}>
+        <Input label='Name' value='Mike' readonly={readonly} />
+        <Flex element='label' gap={8}>
+          <Toggle checked={readonly} />
+          readonly
+        </Flex>
       </Flex>
     ),
     autofocus: (
@@ -82,13 +99,19 @@ export default function InputPage () {
     ),
     debounce: (
       <Flex vertical gap={8}>
-        <Input debounce={500} onChange={updateDebounced} placeholder='Type here...' />
-        <Text>Debounced value: {debouncedValue}</Text>
+        <Input debounce={500} value={debouncedValue} placeholder='Type here...' />
+        Debounced value: {debouncedValue}
       </Flex>
     ),
     name: (
       <Flex element='form' vertical gap={8} onsubmit={submitForm}>
         <Input name='name' label='Name' />
+        <Button view='filled' type='submit'>Submit</Button>
+      </Flex>
+    ),
+    required: (
+      <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+        <Input required name='name' label='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
