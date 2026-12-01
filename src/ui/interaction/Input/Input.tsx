@@ -31,25 +31,26 @@ export interface InputFocusOptions extends FocusOptions {
 
 /** Props for `<Input>`: field props plus native input behavior. */
 export type InputProps<T extends string = string, S extends InputStyles = InputStyles> = Merge<FieldProps<'label', S>, {
-  /** Current input value. */
-  value?: ObservableProp<T>
+  /** Focuses the input after mount; a number or `timeout` delays focusing. */
+  autofocus?: boolean | number | InputFocusOptions
+  /** Shows a clear button while the input has a value. */
+  clearable?: ObservableProp<boolean>
+  /** Debounces value updates; `true` uses the default delay. */
+  debounce?: ObservableProp<boolean | number>
+  /** Disables the input and its field interactions; the value is not submitted with the form. */
+  disabled?: ObservableProp<boolean>
   /** Reference to the underlying native input. */
   inputRef?: HTMLRef<'input'>
   /** Native input name used by forms. */
   name?: ObservableProp<string>
   /** Placeholder text of the native input. */
   placeholder?: ObservableProp<string>
-  /** Shows a clear button while the input has a value. */
-  clearable?: ObservableProp<boolean>
   /** Prevents editing while keeping the input focusable and its value selectable and submitted with the form. */
   readonly?: ObservableProp<boolean>
-  /** Disables the input and its field interactions; the value is not submitted with the form. */
-  disabled?: ObservableProp<boolean>
-  /** Focuses the input after mount; a number or `timeout` delays focusing. */
-  autofocus?: boolean | number | InputFocusOptions
-  /** Debounces value updates; `true` uses the default delay. */
-  debounce?: ObservableProp<boolean | number>
+  /** Marks the input as required, so native form validation blocks submission while it is empty. */
   required?: ObservableProp<boolean>
+  /** Current input value. */
+  value?: ObservableProp<T>
   /** Called with the new value after input or debounce. */
   onChange?: (newValue: string) => void
 }>

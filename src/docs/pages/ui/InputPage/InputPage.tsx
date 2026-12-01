@@ -1,5 +1,5 @@
 import type { HighlightExamples } from '@docs/ui'
-import { set, Slot, slot } from 'rune-hub'
+import { Slot } from 'rune-hub'
 
 import { Show } from '../../../../components'
 import { message } from '../../../../helpers'
@@ -14,13 +14,19 @@ export default function InputPage () {
   const inputValue = new Slot(() => '')
   const isDisabled = new Slot(() => true)
   const readonly = new Slot(() => true)
-  const autofocusVisible = new Slot(() => false)
+  const autofocus = new Slot(() => false)
   const debouncedValue = new Slot(() => 'Nothing yet')
-  const query = () => ''
+  const name = new Slot(() => '')
+  const surname = new Slot(() => '')
   const inputRef = new Ref<HTMLInputElement>()
 
-  const toggleAutofocus = () => autofocusVisible.set(!autofocusVisible.value)
-  const updateQuery = (value: string) => set(query, value)
+  const updateName = (value: string) => {
+    const res = value.split(' ')
+
+    name.set(res[0])
+    surname.set(res[1] || '')
+  }
+
   const focusInput = () => inputRef.value?.focus()
 
   const submitForm = (e: SubmitEvent) => {
@@ -91,15 +97,18 @@ export default function InputPage () {
     ),
     autofocus: (
       <Flex vertical gap={8}>
-        <Button onclick={toggleAutofocus}>Toggle input</Button>
-        <Show when={autofocusVisible}>
+        <Flex element='label' gap={8}>
+          <Toggle checked={autofocus} />
+          Show input
+        </Flex>
+        <Show when={autofocus}>
           <Input autofocus={500} label='Focused after 500 ms' />
         </Show>
       </Flex>
     ),
     debounce: (
       <Flex vertical gap={8}>
-        <Input debounce={500} value={debouncedValue} placeholder='Type here...' />
+        <Input debounce={500} value={debouncedValue} placeholder='Type here...' clearable />
         Debounced value: {debouncedValue}
       </Flex>
     ),
@@ -118,12 +127,12 @@ export default function InputPage () {
     onChange: (
       <Flex vertical gap={8}>
         <Input
-          label='Search'
-          placeholder='Type a query'
-          value={query}
-          onChange={updateQuery}
+          label='Name'
+          value={() => surname.value ? `${name.value} ${surname.value}` : name.value}
+          onChange={updateName}
         />
-        <Text>Query: {slot(query)}</Text>
+        <Text>Name: {name}</Text>
+        <Text>Surname: {surname}</Text>
       </Flex>
     ),
     inputRef: (

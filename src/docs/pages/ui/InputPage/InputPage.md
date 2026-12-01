@@ -15,11 +15,14 @@ It supports reactive values, a label, a clear button, autofocus and debounced up
 | [**name**](#name)                 | `ObservableProp<string>`                  | Native input name used by forms                                 |
 | [**placeholder**](#placeholder)   | `ObservableProp<string>`                  | Placeholder text of the native input                            |
 | [**readonly**](#readonly)         | `ObservableProp<boolean>`                 | Prevents editing while keeping the value focusable and submitted |
+| [**required**](#required)         | `ObservableProp<boolean>`                 | Blocks form submission while the input is empty                 |
 | [**value**](#value)               | `ObservableProp<string>`                  | Current input value                                             |
+| EXTEND                                  |                                           |                                                                 |
 | [**after**](#before-and-after)    | `JSX.Element`                             | Content after the input, usually an icon or action              |
 | [**before**](#before-and-after)   | `JSX.Element`                             | Content before the input, usually an icon                       |
 | [**label**](#label)               | `ObservableProp<string>`                  | Text label rendered inside the field                            |
 | [**size**](#size)                 | `ObservableProp<SMLSize>`                 | Field size: `'s'`, `'m'` (default) or `'l'`                     |
+| EVENTS                                  |                                           |                                                                 |
 | [**onChange**](#onchange)         | `(newValue: string) => void`              | Called with the new value after input or debounce               |
 
 In addition to the props listed above, `<Input>` accepts the other [\<Field>](/ui/field) props such as `color`, `view` and `interact`, plus the layout props inherited from [\<Box>](/ui/box).
@@ -307,6 +310,10 @@ rundom(
 ## Required
 ---
 
+`required` is forwarded to the native input and enables native form validation:
+the browser blocks submission while the input is empty and shows its validation message.
+Like the other props, it accepts a reactive value.
+
 ```tsx
 //! View
 //> required
@@ -338,20 +345,27 @@ It works together with `value`, so the input can be controlled by any reactive s
 //> onChange
 //! Code
 import { rundom, Flex, Input, Text } from 'rundom'
-import { set, slot } from 'rune-hub'
+import { Slot } from 'rune-hub'
 
-const query = () => ''
-const updateQuery = (value: string) => set(query, value)
+const name = new Slot(() => '')
+const surname = new Slot(() => '')
+
+const updateName = (value: string) => {
+  const res = value.split(' ')
+
+  name.set(res[0])
+  surname.set(res[1] || '')
+}
 
 rundom(
   <Flex vertical gap={8}>
     <Input
-      label='Search'
-      placeholder='Type a query'
-      value={query}
-      onChange={updateQuery}
+      label='Name'
+      value={() => surname.value ? `${name.value} ${surname.value}` : name.value}
+      onChange={updateName}
     />
-    <Text>Query: {slot(query)}</Text>
+    <Text>Name: {name}</Text>
+    <Text>Surname: {surname}</Text>
   </Flex>
 )
 ```
