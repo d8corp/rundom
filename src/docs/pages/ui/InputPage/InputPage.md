@@ -394,6 +394,28 @@ rundom(
 
 The reference is populated after the element is created, so access `inputRef.value` inside event handlers or lifecycle hooks such as `useEffect`, not while declaring the element.
 
+## Inheritance
+---
+
+`<Input>` extends [\<Field>](/ui/field), which is a [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
+The default `surface` view can be switched to `soft` when the input should carry a semantic color, and the `filled` state still comes from `value`:
+
+```tsx
+//! View
+//> inherited
+//! Code
+import { rundom, Flex, Input } from 'rundom'
+
+rundom(
+  <Flex vertical gap={8}>
+    <Input color='danger' label='Danger' value='Mike' />
+    <Input view='soft' color='primary' label='Soft Primary' value='Mike' />
+    <Input view='soft' color='danger' label='Soft Danger' value='Mike' />
+    <Input view='dashed' label='Dashed' value='Mike' />
+  </Flex>
+)
+```
+
 ## Theme
 ---
 

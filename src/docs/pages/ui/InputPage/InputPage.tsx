@@ -141,6 +141,14 @@ export default function InputPage () {
         <Button onclick={focusInput}>Focus input</Button>
       </Flex>
     ),
+    inherited: (
+      <Flex vertical gap={8}>
+        <Input color='danger' label='Danger' value='Mike' />
+        <Input view='soft' color='primary' label='Soft Primary' value='Mike' />
+        <Input view='soft' color='danger' label='Soft Danger' value='Mike' />
+        <Input view='dashed' label='Dashed' value='Mike' />
+      </Flex>
+    ),
   }
 
   return (
