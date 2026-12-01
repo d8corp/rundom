@@ -2,7 +2,7 @@ import SyncTimer from 'sync-timer'
 
 import { Show } from '../../../components'
 import { useClear, useDebounceSlotEvent, useEffect, useStyles } from '../../../hooks'
-import type { HTMLRef, Merge, ObservableProp } from '../../../types'
+import type { BaseElementProps, HTMLRef, Merge, ObservableProp } from '../../../types'
 import { addUiCSS, getSlotEvent, inject, injectBoolAttr, RDSlot, Ref, use } from '../../../utils'
 import type { FieldProps, FieldStyles } from '../../block'
 import { Field } from '../../block'
@@ -41,6 +41,8 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
   disabled?: ObservableProp<boolean>
   /** Reference to the underlying native input. */
   inputRef?: HTMLRef<'input'>
+  /** Maximum number of characters the user can enter; forwarded as the native `maxlength` attribute. */
+  maxLength?: ObservableProp<string | number>
   /** Native input name used by forms. */
   name?: ObservableProp<string>
   /** Placeholder text of the native input. */
@@ -49,6 +51,8 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
   readonly?: ObservableProp<boolean>
   /** Marks the input as required, so native form validation blocks submission while it is empty. */
   required?: ObservableProp<boolean>
+  /** Native input type, `'text'` by default; changes the browser keyboard, validation and UI. */
+  type?: BaseElementProps<'input'>['type']
   /** Current input value. */
   value?: ObservableProp<T>
   /** Called with the new value after input or debounce. */
@@ -70,6 +74,8 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
   disabled,
   required,
   debounce,
+  maxLength,
+  type,
   onChange,
   ...props
 }: InputProps<T, S>) {
@@ -129,6 +135,8 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
         required={injectBoolAttr(required)}
         readonly={injectBoolAttr(readonly)}
         disabled={injectBoolAttr(disabled)}
+        type={type}
+        maxlength={maxLength}
         value={value}
         placeholder={placeholder}
         name={name}

@@ -19,6 +19,7 @@ export default function InputPage () {
   const name = new Slot(() => '')
   const surname = new Slot(() => '')
   const inputRef = new Ref<HTMLInputElement>()
+  const maxLengthValue = new Slot(() => '')
 
   const updateName = (value: string) => {
     const res = value.split(' ')
@@ -139,6 +140,20 @@ export default function InputPage () {
       <Flex gap={8} align='center'>
         <Input inputRef={inputRef} label='Name' />
         <Button onclick={focusInput}>Focus input</Button>
+      </Flex>
+    ),
+    maxLength: (
+      <Input
+        maxLength={10}
+        value={maxLengthValue}
+        label='Max 10 characters'
+        after={() => `${maxLengthValue.value.length}/10`}
+      />
+    ),
+    type: (
+      <Flex vertical gap={8}>
+        <Input type='email' label='Email' placeholder='jane@example.com' />
+        <Input type='password' label='Password' />
       </Flex>
     ),
     inherited: (

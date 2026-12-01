@@ -1,7 +1,7 @@
 # Input
 
 `<Input>` is a text input built on [\<Field>](/ui/field) with a native `<input>` inside.
-It supports reactive values, a label, a clear button, autofocus and debounced updates, as well as readonly and disabled states.
+It supports reactive values, a label, a character limit, a clear button, autofocus and debounced updates, as well as readonly and disabled states.
 
 **Extends: [\<Field>](/ui/field)**
 
@@ -12,10 +12,12 @@ It supports reactive values, a label, a clear button, autofocus and debounced up
 | [**debounce**](#debounce)         | `ObservableProp<boolean \| number>`       | Debounces value updates; `true` uses the default 300 ms         |
 | [**disabled**](#disabled)         | `ObservableProp<boolean>`                 | Disables the input and its field interactions                   |
 | [**inputRef**](#inputref)         | `HTMLRef<'input'>`                        | Reference to the underlying native input                        |
+| [**maxLength**](#maxlength)       | `ObservableProp<string \| number>`        | Limits the number of characters the user can enter              |
 | [**name**](#name)                 | `ObservableProp<string>`                  | Native input name used by forms                                 |
 | [**placeholder**](#placeholder)   | `ObservableProp<string>`                  | Placeholder text of the native input                            |
 | [**readonly**](#readonly)         | `ObservableProp<boolean>`                 | Prevents editing while keeping the value focusable and submitted |
 | [**required**](#required)         | `ObservableProp<boolean>`                 | Blocks form submission while the input is empty                 |
+| [**type**](#type)                 | `BaseElementProps<'input'>['type']`       | Native input type, `'text'` by default                          |
 | [**value**](#value)               | `ObservableProp<string>`                  | Current input value                                             |
 | EXTEND                                  |                                           |                                                                 |
 | [**after**](#before-and-after)    | `JSX.Element`                             | Content after the input, usually an icon or action              |
@@ -393,6 +395,59 @@ rundom(
 ```
 
 The reference is populated after the element is created, so access `inputRef.value` inside event handlers or lifecycle hooks such as `useEffect`, not while declaring the element.
+
+## MaxLength
+---
+
+`maxLength` is forwarded to the native input as the `maxlength` attribute.
+The browser stops accepting user input once the limit is reached, so extra typed or pasted characters are dropped.
+A counter driven by `value` therefore never exceeds the limit.
+
+```tsx
+//! View
+//> maxLength
+//! Code
+import { rundom, Input } from 'rundom'
+import { Slot } from 'rune-hub'
+
+const value = new Slot(() => '')
+
+rundom(
+  <Input
+    maxLength={10}
+    value={value}
+    label='Max 10 characters'
+    after={() => `${value.value.length}/10`}
+  />
+)
+```
+
+The limit only constrains user input: a `value` set from code can still be longer than `maxLength`.
+Like the other props, it accepts a reactive value.
+
+## Type
+---
+
+`type` is forwarded to the native input and accepts the standard HTML input types:
+`'text'` (default), `'email'`, `'password'`, `'number'`, `'search'`, `'tel'`, `'url'`, `'date'` and others.
+It changes the browser keyboard, native validation and UI: `'email'` and `'url'` are validated on submit, while `'password'` masks the characters.
+`value` and `onChange` still work with strings for every type.
+
+```tsx
+//! View
+//> type
+//! Code
+import { rundom, Flex, Input } from 'rundom'
+
+rundom(
+  <Flex vertical gap={8}>
+    <Input type='email' label='Email' placeholder='jane@example.com' />
+    <Input type='password' label='Password' />
+  </Flex>
+)
+```
+
+Like the other props, it accepts a reactive value.
 
 ## Inheritance
 ---
