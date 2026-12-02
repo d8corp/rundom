@@ -8,9 +8,6 @@ import type { FieldProps, FieldStyles } from '../../block'
 import { Field } from '../../block'
 import { CloseIcon } from '../../icons'
 
-const transform = import.meta.env?.RD_THEME__TRANSFORM__INPUT &&
-  import.meta.require?.(import.meta.env.RD_THEME__TRANSFORM__INPUT).default
-
 if (import.meta.env?.RD_THEME_INPUT) {
   addUiCSS(import.meta.env.RD_THEME_INPUT, 'input')
 }
@@ -148,6 +145,6 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
   )
 }
 
-export const Input = transform
-  ? transform(InputComponent) as typeof InputComponent
+export const Input = import.meta.env?.RD_UI_INPUT
+  ? import.meta.require?.(import.meta.env.RD_UI_INPUT).Input as typeof InputComponent
   : InputComponent

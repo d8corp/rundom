@@ -82,14 +82,14 @@ Use `map` to override or extend how Markdown AST nodes are rendered. Keys are no
 //! View
 //> customMap
 //! Code
-import { rundom, Markdown } from 'rundom'
+import { rundom, Markdown, Text } from 'rundom'
 import type { MarkdownMap } from 'rundom'
 
 const map: MarkdownMap = {
   Emphasis: ({ children }, render) => (
-    <span style={{ color: 'red' }}>
+    <Text color='danger'>
       {children?.map(child => render(child, render))}
-    </span>
+    </Text>
   ),
 }
 

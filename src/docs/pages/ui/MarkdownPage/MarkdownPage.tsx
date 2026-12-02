@@ -1,7 +1,7 @@
 import type { HighlightExamples } from '@docs/ui'
 import { Slot } from 'rune-hub'
 
-import { Button, Flex, Markdown, Typography } from '../../../../ui'
+import { Button, Flex, Markdown, Text, Typography } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './MarkdownPage.md'
 
@@ -34,9 +34,9 @@ export default function MarkdownPage () {
         text='Hello *world*!'
         map={{
           Emphasis: ({ children }, render) => (
-            <span style={{ color: 'red' }}>
+            <Text color='danger'>
               {children?.map(child => render(child, render))}
-            </span>
+            </Text>
           ),
         }}
       />

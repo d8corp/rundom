@@ -1181,6 +1181,56 @@ h3.title {
   }
 }
 
+.textarea {
+  cursor: text;
+
+  &_clear {
+    cursor: pointer;
+  }
+
+  &_resize {
+    &_both {
+      resize: both;
+    }
+    &_horizontal {
+      resize: horizontal;
+    }
+    &_vertical {
+      resize: vertical;
+    }
+  }
+
+  &_resize_both {
+    resize: both;
+  }
+
+  &_textarea {
+    min-width: 0;
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font: inherit;
+    width: 100%;
+
+    .field_label + & {
+      margin-top: 6px;
+
+      &::placeholder {
+        @include transition();
+      }
+
+      &:not(:focus)::placeholder {
+        color: transparent;
+      }
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
 .control-box {
   display: inline-flex;
   position: relative;
