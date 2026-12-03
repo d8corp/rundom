@@ -1,15 +1,15 @@
-import type { BaseIconProps } from '../BaseIcon'
-import { BaseIcon } from '../BaseIcon'
+import type { IconProps } from '../Icon'
+import { Icon } from '../Icon'
 
 /** Props for `<SearchIcon>`: all `<BaseIcon>` props. */
-export type SearchIconProps = BaseIconProps
+export type SearchIconProps = IconProps
 
 /** Magnifying glass icon. */
 export function SearchIcon (props: SearchIconProps) {
   return (
-    <BaseIcon {...props}>
+    <Icon {...props}>
       <circle cx='11' cy='11' r='7' />
       <path d='m20 20-3.5-3.5' />
-    </BaseIcon>
+    </Icon>
   )
 }

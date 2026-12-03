@@ -126,6 +126,11 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'textarea',
+            component: lazy(() => import('./pages/ui/TextareaPage')),
+          },
+          {
+            index: true,
             path: 'description',
             component: lazy(() => import('./pages/ui/DescriptionPage')),
           },

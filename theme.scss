@@ -16,9 +16,9 @@ $transition: all .2s;
 // breakpoints
 $laptop: 1024px;
 
-@mixin transition() {
+@mixin transition($value: $transition) {
   @media (prefers-reduced-motion: no-preference) {
-    transition: $transition;
+    transition: $value;
   }
 }
 
@@ -146,6 +146,7 @@ body {
   min-height: var(--box-size);
   min-width: var(--box-size);
   font-size: var(--box-font-size);
+  line-height: var(--box-line-height);
   border-radius: var(--box-border-radius);
   background: transparent;
 
@@ -391,6 +392,7 @@ body {
   &_xxs {
     --box-size: 8px;
     --box-font-size: 4px;
+    --box-line-height: 6px;
     --box-border-radius: 2px;
 
     &[data-live] {
@@ -401,12 +403,14 @@ body {
   &_xs {
     --box-size: 12px;
     --box-font-size: 6px;
+    --box-line-height: 10px;
     --box-border-radius: 4px;
   }
 
   &_s {
     --box-size: 16px;
     --box-font-size: 7px;
+    --box-line-height: 11px;
     --box-border-radius: 6px;
     padding: 0 1px;
     border-radius: 6px;
@@ -415,6 +419,7 @@ body {
   &_m {
     --box-size: 22px;
     --box-font-size: 10px;
+    --box-line-height: 14px;
     --box-border-radius: 8px;
     padding: 0 6px;
 
@@ -434,6 +439,7 @@ body {
   &_l {
     --box-size: 36px;
     --box-font-size: 14px;
+    --box-line-height: 18px;
     --box-border-radius: 12px;
     padding: 0 16px;
 
@@ -453,6 +459,7 @@ body {
   &_xl {
     --box-size: 56px;
     --box-font-size: 16px;
+    --box-line-height: 20px;
     --box-border-radius: 14px;
     padding: 0 28px;
 
@@ -472,6 +479,7 @@ body {
   &_xxl {
     --box-size: 64px;
     --box-font-size: 18px;
+    --box-line-height: 24px;
     --box-border-radius: 16px;
     padding: 0 28px;
 
@@ -1071,6 +1079,13 @@ h3.title {
   line-height: 1.6;
 }
 
+.icon {
+  width: 1em;
+  height: 1em;
+  min-width: 1em;
+  min-height: 1em;
+}
+
 .description {
   display: block;
   line-height: 1.5;
@@ -1084,19 +1099,20 @@ h3.title {
 }
 
 .field {
-  justify-content: flex-start;
+  align-items: flex-start;
 
   &_s {
+    padding: 3px 6px;
     gap: 2px;
   }
 
   &_m {
-    padding: 0 10px;
+    padding: 10px;
     gap: 4px;
   }
 
   &_l {
-    padding: 0 16px;
+    padding: 16px;
     gap: 8px;
   }
 
@@ -1106,6 +1122,32 @@ h3.title {
     position: relative;
     flex: 1;
     align-self: stretch;
+
+    .field_s & {
+      margin: -1px 0;
+    }
+
+    .field_m & {
+      margin: -2px 0;
+    }
+
+    .field_l & {
+      margin: 1px 0;
+    }
+
+    &:has(.field_label) {
+      .field_s & {
+        margin: 3px 0px -3px;
+      }
+
+      .field_m & {
+        margin: 2px 0px -6px;
+      }
+
+      .field_l & {
+        margin: 4px 0 -2px;
+      }
+    }
   }
 
   &_label {
@@ -1114,13 +1156,20 @@ h3.title {
     pointer-events: none;
 
     .field_s & {
-      top: 2px;
+      top: -3px;
     }
+
     .field_m & {
-      top: 6px;
+      top: -4px;
     }
+
     .field_l & {
-      top: 14px;
+      top: -4px;
+    }
+
+    & ~ * {
+      opacity: 0;
+      @include transition(opacity .2s);
     }
   }
 
@@ -1129,19 +1178,24 @@ h3.title {
     font-size: .6em;
   }
 
+  &_filled &_label ~ *,
+  &:focus-within &_label ~ * {
+    opacity: 1;
+  }
+
   &_filled.field_s &_label,
   .field_s:focus-within &_label {
-    top: 0;
+    top: -8px;
   }
 
   &_filled.field_m &_label,
   .field_m:focus-within &_label {
-    top: 0;
+    top: -12px;
   }
 
   &_filled.field_l &_label,
   .field_l:focus-within &_label {
-    top: 4px;
+    top: -14px;
   }
 }
 
@@ -1163,18 +1217,6 @@ h3.title {
     max-height: 1em;
     width: 100%;
 
-    .field_label + & {
-      margin-top: 6px;
-
-      &::placeholder {
-        @include transition();
-      }
-
-      &:not(:focus)::placeholder {
-        color: transparent;
-      }
-    }
-
     &:focus {
       outline: none;
     }
@@ -1183,25 +1225,10 @@ h3.title {
 
 .textarea {
   cursor: text;
+  resize: none;
 
   &_clear {
     cursor: pointer;
-  }
-
-  &_resize {
-    &_both {
-      resize: both;
-    }
-    &_horizontal {
-      resize: horizontal;
-    }
-    &_vertical {
-      resize: vertical;
-    }
-  }
-
-  &_resize_both {
-    resize: both;
   }
 
   &_textarea {
@@ -1212,22 +1239,28 @@ h3.title {
     padding: 0;
     font: inherit;
     width: 100%;
-
-    .field_label + & {
-      margin-top: 6px;
-
-      &::placeholder {
-        @include transition();
-      }
-
-      &:not(:focus)::placeholder {
-        color: transparent;
-      }
-    }
+    resize: none;
+    field-sizing: content;
 
     &:focus {
       outline: none;
     }
+  }
+
+  &_resize {
+    &-both .textarea_textarea {
+      resize: both;
+    }
+    &-horizontal .textarea_textarea {
+      resize: horizontal;
+    }
+    &-vertical .textarea_textarea {
+      resize: vertical;
+    }
+  }
+
+  &_resize_both {
+    resize: both;
   }
 }
 

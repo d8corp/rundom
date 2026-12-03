@@ -139,7 +139,7 @@ rundom(
 |------------|--------------------------------------------------------------------------------------------------|
 | Typography | [Typography](/ui/typography), [Markdown](/ui/markdown), [Text](/ui/text), [Title](/ui/title), [Description](/ui/description), [Eyebrow](/ui/eyebrow) |
 | Layout     | [Flex](/ui/flex), [Box](/ui/box), [Divider](/ui/divider), [Scrollbar](/ui/scrollbar)              |
-| Controls   | [Button](/ui/button), [Field](/ui/field), [Input](/ui/input), [CheckBox](/ui/check-box), [RadioBox](/ui/radio-box), [Toggle](/ui/toggle), [Options](/ui/options), [Option](/ui/option) |
+| Controls   | [Button](/ui/button), [Field](/ui/field), [Input](/ui/input), [Textarea](/ui/textarea), [CheckBox](/ui/check-box), [RadioBox](/ui/radio-box), [Toggle](/ui/toggle), [Options](/ui/options), [Option](/ui/option) |
 | Inline     | [Code](/ui/code), [Link](/ui/link)                                                                |
 | Feedback   | [Message](/ui/message), [Spin](/ui/spin)                                                          |
 | Icons      | Stroke icons — [browse the gallery](/ui/icons)                                                    |

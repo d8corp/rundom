@@ -6,7 +6,7 @@ import { Show } from '../../../components'
 import { message } from '../../../helpers'
 import { useEffect, useStyles } from '../../../hooks'
 import type { JSXElement, ObservableProp } from '../../../types'
-import type { BaseIconProps, FlexElement, FlexProps, FlexStyles } from '../../../ui'
+import type { FlexElement, FlexProps, FlexStyles, IconProps } from '../../../ui'
 import { Button, CheckIcon, CopyIcon, Flex, HtmlIcon, JsonIcon, Markdown, TerminalIcon, TypeScriptIcon, Typography } from '../../../ui'
 import { inject, Ref, use, viewTransition } from '../../../utils'
 import $styles from './Highlight.module.scss'
@@ -70,7 +70,7 @@ export function Highlight<T extends FlexElement = 'div'> ({
     }, 1000)
   }
 
-  const IconCopy = (props: BaseIconProps) => () => {
+  const IconCopy = (props: IconProps) => () => {
     return copied.value ? <CheckIcon {...props} /> : <CopyIcon {...props} />
   }
 

@@ -135,6 +135,7 @@ export function TextareaComponent<T extends string = '', S extends TextareaStyle
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'hoverable')}
       filled={() => Boolean(use(value))}
       {...props}
+      after={[clearContent, props.after]}
       class={{ ...styles, root }}
     >
       <textarea
@@ -149,7 +150,6 @@ export function TextareaComponent<T extends string = '', S extends TextareaStyle
         ref={textareaRef}
         oninput={handleInput}
       />
-      {clearContent}
     </Field>
   )
 }

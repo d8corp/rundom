@@ -25,6 +25,7 @@ import {
   Spin,
   TerminalIcon,
   Text,
+  Textarea,
   Title,
   Toggle,
   Typography,
@@ -264,6 +265,19 @@ export default function ComponentsPage () {
           keywords: 'input text form value placeholder clear search',
           preview: (
             <Input value='Search...' size='s' style={{ width: '150px' }} />
+          ),
+        },
+        {
+          title: 'Textarea',
+          href: '/ui/textarea',
+          description: 'Edits multiple lines of text with resizing and debouncing.',
+          keywords: 'textarea multiline text form value placeholder resize clear',
+          preview: (
+            <Textarea
+              value='Multiline text'
+              size='s'
+              style={{ width: '150px', height: '60px' }}
+            />
           ),
         },
         {

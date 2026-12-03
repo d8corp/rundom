@@ -101,6 +101,10 @@ export const uiMenu: MenuItem[] = [
         children: '<Input>',
       },
       {
+        href: '/ui/textarea',
+        children: '<Textarea>',
+      },
+      {
         href: '/ui/check-box',
         children: '<CheckBox>',
       },

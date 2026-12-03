@@ -147,7 +147,7 @@ export default function InputPage () {
         maxLength={10}
         value={maxLengthValue}
         label='Max 10 characters'
-        after={() => `${maxLengthValue.value.length}/10`}
+        after={<Text box='trim-both'>{() => `${maxLengthValue.value.length}/10`}</Text>}
       />
     ),
     type: (

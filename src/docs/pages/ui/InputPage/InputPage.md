@@ -407,7 +407,7 @@ A counter driven by `value` therefore never exceeds the limit.
 //! View
 //> maxLength
 //! Code
-import { rundom, Input } from 'rundom'
+import { rundom, Input, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
 const value = new Slot(() => '')
@@ -417,7 +417,7 @@ rundom(
     maxLength={10}
     value={value}
     label='Max 10 characters'
-    after={() => `${value.value.length}/10`}
+    after={<Text box='trim-both'>{() => `${maxLengthValue.value.length}/10`}</Text>}
   />
 )
 ```
