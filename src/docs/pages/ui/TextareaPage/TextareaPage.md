@@ -143,25 +143,12 @@ import { rundom, Flex, Textarea } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Textarea label='None' resize='none' value='Default textarea' />
-    <Textarea
-      label='Both'
-      resize='both'
-      value='Resize me'
-      style={{ height: '96px' }}
-    />
-    <Textarea
-      label='Horizontal'
-      resize='horizontal'
-      value='Resize me'
-      style={{ height: '96px' }}
-    />
-    <Textarea
-      label='Vertical'
-      resize='vertical'
-      value='Resize me'
-      style={{ height: '96px' }}
-    />
+    <Textarea placeholder='None' resize='none' />
+    <Textarea placeholder='Vertical' resize='vertical' />
+    <Flex gap={8} align='start'>
+      <Textarea placeholder='Both' resize='both' />
+      <Textarea placeholder='Horizontal' resize='horizontal' />
+    </Flex>
   </Flex>
 )
 ```

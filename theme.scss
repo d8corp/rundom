@@ -1122,6 +1122,7 @@ h3.title {
     position: relative;
     flex: 1;
     align-self: stretch;
+    max-width: 100%;
 
     .field_s & {
       margin: -1px 0;
@@ -1232,7 +1233,6 @@ h3.title {
   }
 
   &_textarea {
-    min-width: 0;
     flex: 1;
     background: transparent;
     border: none;
@@ -1241,6 +1241,11 @@ h3.title {
     width: 100%;
     resize: none;
     field-sizing: content;
+    min-height: 100%;
+    max-height: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    scrollbar-gutter: stable;
 
     &:focus {
       outline: none;
@@ -1818,40 +1823,43 @@ h3.title {
   }
 }
 
+.textarea_textarea,
 .scrollbar {
   --rd-scrollbar-size: 6px;
+  --scrollbar-gap: 3px;
 
   &::-webkit-scrollbar {
-    width: var(--rd-scrollbar-size);
-    height: var(--rd-scrollbar-size);
+    width: calc(var(--rd-scrollbar-size) + var(--scrollbar-gap) * 2);
+    height: calc(var(--rd-scrollbar-size) + var(--scrollbar-gap) * 2);
   }
 
   &::-webkit-scrollbar-track {
-    background: $color-secondary;
     border-radius: $size-infinite;
+    background: transparent;
+
+    &:hover {
+      background: light-dark($color-neutral-a0, $color-primary-25);
+    }
   }
 
   &::-webkit-scrollbar-thumb {
     cursor: grab;
-    background: $color-primary-light radial-gradient(
-            circle 100px at var(--cursor-x, -999px) var(--cursor-y, -999px),
-            $color-primary 0%,
-            $color-primary 30%,
-            transparent 100%
-    ) fixed;
+    background: light-dark($color-neutral-85, $color-primary-10);
     border-radius: $size-infinite;
-
-    &:active {
-      cursor: grabbing;
-    }
+    border: var(--scrollbar-gap) solid transparent;
+    background-clip: content-box;
 
     &:hover {
       background-color: $color-primary;
     }
-  }
 
-  &_stable {
-    scrollbar-gutter: stable;
+    &:active {
+      cursor: grabbing;
+    }
   }
+}
+
+.scrollbar_stable {
+  scrollbar-gutter: stable;
 }
 

@@ -1,6 +1,7 @@
 import { useStyles } from '../../../hooks'
 import type { Merge, ObservableProp, SMLSize } from '../../../types'
-import { addUiCSS, inject } from '../../../utils'
+import type { InjectPxValue } from '../../../utils'
+import { addUiCSS, inject, injectPx } from '../../../utils'
 import type { BoxProps, BoxSize, BoxStyles, FlexElement } from '../../primitive'
 import { Box } from '../../primitive'
 
@@ -28,9 +29,9 @@ export type CardProps<T extends FlexElement = 'div', S extends CardStyles = Card
   /** Card size; changes corner radius and content spacing. */
   size?: ObservableProp<SMLSize>
   /** Card width; numbers are converted to pixels. */
-  width?: ObservableProp<string | number | undefined>
+  width?: ObservableProp<InjectPxValue>
   /** Card height; numbers are converted to pixels. */
-  height?: ObservableProp<string | number | undefined>
+  height?: ObservableProp<InjectPxValue>
 }>
 
 /**
@@ -54,8 +55,8 @@ export function CardComponent<T extends FlexElement = 'div', S extends CardStyle
       size={inject(size, size => cardSizeMap[size])}
       class={{ ...styles, m: styles.s, l: styles.m, xl: styles.l }}
       style={{
-        width: inject(width, width => typeof width === 'number' ? `${width}px` : width),
-        height: inject(height, height => typeof height === 'number' ? `${height}px` : height),
+        width: injectPx(width),
+        height: injectPx(height),
         ...style,
       }}
     />

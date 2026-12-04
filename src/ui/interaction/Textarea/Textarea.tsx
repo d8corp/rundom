@@ -4,7 +4,18 @@ import SyncTimer from 'sync-timer'
 import { Show } from '../../../components'
 import { useClear, useDebounceSlotEvent, useEffect, useStyles } from '../../../hooks'
 import type { HTMLRef, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, injectAll, injectBoolAttr, RDSlot, Ref, use } from '../../../utils'
+import type { InjectPxValue } from '../../../utils'
+import {
+  addUiCSS,
+  getSlotEvent,
+  inject,
+  injectAll,
+  injectBoolAttr,
+  injectPx,
+  RDSlot,
+  Ref,
+  use,
+} from '../../../utils'
 import type { FieldProps, FieldStyles } from '../../block'
 import { Field } from '../../block'
 import { CloseIcon } from '../../icons'
@@ -39,6 +50,12 @@ export type TextareaProps<T extends string = string, S extends TextareaStyles = 
   /** Shows a clear button while the input has a value. */
   clearable?: ObservableProp<boolean>
   resize?: ObservableProp<TextareaResize>
+  width?: ObservableProp<InjectPxValue>
+  minWidth?: ObservableProp<InjectPxValue>
+  maxWidth?: ObservableProp<InjectPxValue>
+  height?: ObservableProp<InjectPxValue>
+  minHeight?: ObservableProp<InjectPxValue>
+  maxHeight?: ObservableProp<InjectPxValue>
   /** Debounces value updates; `true` uses the default delay. */
   debounce?: ObservableProp<boolean | number>
   /** Disables the input and its field interactions; the value is not submitted with the form. */
@@ -78,6 +95,13 @@ export function TextareaComponent<T extends string = '', S extends TextareaStyle
   required,
   debounce,
   maxLength,
+  width,
+  height,
+  minWidth,
+  maxWidth,
+  minHeight,
+  maxHeight,
+  style,
   onChange,
   ...props
 }: TextareaProps<T, S>) {
@@ -137,6 +161,15 @@ export function TextareaComponent<T extends string = '', S extends TextareaStyle
       {...props}
       after={[clearContent, props.after]}
       class={{ ...styles, root }}
+      style={{
+        width: injectPx(width),
+        height: injectPx(height),
+        'min-height': injectPx(minHeight),
+        'max-height': injectPx(maxHeight),
+        'min-width': injectPx(minWidth),
+        'max-width': injectPx(maxWidth),
+        ...style,
+      }}
     >
       <textarea
         required={injectBoolAttr(required)}

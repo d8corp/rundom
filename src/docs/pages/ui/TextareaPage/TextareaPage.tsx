@@ -38,7 +38,7 @@ export default function TextareaPage () {
 
   const examples: HighlightExamples = {
     basic: (
-      <Textarea label='Label' />
+      <Textarea label='Label' maxHeight={120} />
     ),
     size: (
       <Flex vertical gap={8}>
@@ -69,11 +69,11 @@ export default function TextareaPage () {
     ),
     resize: (
       <Flex vertical gap={8}>
-        <Textarea label='None' resize='none' value='Default textarea' />
-        <Textarea label='Vertical' resize='vertical' value='Resize me' />
+        <Textarea placeholder='None' resize='none' />
+        <Textarea placeholder='Vertical' resize='vertical' />
         <Flex gap={8} align='start'>
-          <Textarea label='Both' resize='both' value='Resize me' />
-          <Textarea label='Horizontal' resize='horizontal' value='Resize me' />
+          <Textarea placeholder='Both' resize='both' />
+          <Textarea placeholder='Horizontal' resize='horizontal' />
         </Flex>
       </Flex>
     ),
@@ -148,7 +148,7 @@ export default function TextareaPage () {
     ),
     textareaRef: (
       <Flex gap={8} align='center'>
-        <Textarea textareaRef={textareaRef} label='Name' />
+        <Textarea textareaRef={textareaRef} placeholder='Name' />
         <Button onclick={focusTextarea}>Focus textarea</Button>
       </Flex>
     ),
