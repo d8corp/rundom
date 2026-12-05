@@ -49,12 +49,19 @@ export type TextareaProps<T extends string = string, S extends TextareaStyles = 
   autofocus?: boolean | number | TextareaFocusOptions
   /** Shows a clear button while the input has a value. */
   clearable?: ObservableProp<boolean>
+  /** Controls user resizing: `'none'`, `'both'`, `'horizontal'` or `'vertical'`. */
   resize?: ObservableProp<TextareaResize>
+  /** Width of the textarea; numbers are converted to pixels. */
   width?: ObservableProp<InjectPxValue>
+  /** Minimum width of the textarea; numbers are converted to pixels. */
   minWidth?: ObservableProp<InjectPxValue>
+  /** Maximum width of the textarea; numbers are converted to pixels. */
   maxWidth?: ObservableProp<InjectPxValue>
+  /** Height of the textarea; numbers are converted to pixels. */
   height?: ObservableProp<InjectPxValue>
+  /** Minimum height of the textarea; numbers are converted to pixels. */
   minHeight?: ObservableProp<InjectPxValue>
+  /** Maximum height of the textarea; numbers are converted to pixels. */
   maxHeight?: ObservableProp<InjectPxValue>
   /** Debounces value updates; `true` uses the default delay. */
   debounce?: ObservableProp<boolean | number>

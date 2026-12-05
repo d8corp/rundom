@@ -77,6 +77,29 @@ export default function TextareaPage () {
         </Flex>
       </Flex>
     ),
+    width: (
+      <Flex vertical gap={8}>
+        <Flex gap={8}>
+          <Textarea placeholder='width={160} height={80}' width={160} height={80} />
+          <Textarea placeholder='minWidth={160} minHeight={80}' minWidth={160} minHeight={80} />
+        </Flex>
+        <Textarea
+          placeholder='min: 80px, max: 160px'
+          minHeight={80}
+          maxHeight={160}
+        />
+        <Textarea
+          placeholder='min: 2 rows, max: 6 rows'
+          minHeight='calc(var(--box-size) + 1lh)'
+          maxHeight='calc(var(--box-size) + 5lh)'
+        />
+        <Textarea
+          label='Resize and max height'
+          maxHeight={220}
+          resize='vertical'
+        />
+      </Flex>
+    ),
     clearable: (
       <Textarea clearable label='Clearable' />
     ),

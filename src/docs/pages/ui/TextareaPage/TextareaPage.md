@@ -5,27 +5,33 @@ It supports reactive values, a label, a character limit, a clear button, autofoc
 
 **Extends: [\<Field>](/ui/field)**
 
-| Prop                                | Type                                      | Description                                                     |
-|-------------------------------------|-------------------------------------------|-----------------------------------------------------------------|
-| [**autofocus**](#autofocus)         | `boolean \| number \| TextareaFocusOptions` | Focuses the textarea after mount, optionally after a delay    |
-| [**clearable**](#clearable)         | `ObservableProp<boolean>`                 | Shows a clear button while the textarea has a value             |
-| [**debounce**](#debounce)           | `ObservableProp<boolean \| number>`       | Debounces value updates; `true` uses the default 300 ms         |
-| [**disabled**](#disabled)           | `ObservableProp<boolean>`                 | Disables the textarea and its field interactions                |
-| [**maxLength**](#maxlength)         | `ObservableProp<string \| number>`        | Limits the number of characters the user can enter              |
-| [**name**](#name)                   | `ObservableProp<string>`                  | Native textarea name used by forms                              |
-| [**placeholder**](#placeholder)     | `ObservableProp<string>`                  | Placeholder text of the native textarea                         |
-| [**readonly**](#readonly)           | `ObservableProp<boolean>`                 | Prevents editing while keeping the value focusable and submitted |
-| [**required**](#required)           | `ObservableProp<boolean>`                 | Blocks form submission while the textarea is empty              |
-| [**resize**](#resize)               | `ObservableProp<TextareaResize>`          | Controls user resizing: `'none'`, `'both'`, `'horizontal'` or `'vertical'` |
-| [**textareaRef**](#textarearef)     | `HTMLRef<'textarea'>`                     | Reference to the underlying native textarea                     |
-| [**value**](#value)                 | `ObservableProp<string>`                  | Current textarea value                                          |
-| EXTEND                              |                                           |                                                                 |
-| [**after**](#before-and-after)      | `JSX.Element`                             | Content after the textarea, usually an icon or action           |
-| [**before**](#before-and-after)     | `JSX.Element`                             | Content before the textarea, usually an icon                    |
-| [**label**](#label)                 | `ObservableProp<string>`                  | Text label rendered inside the field                            |
-| [**size**](#size)                   | `ObservableProp<SMLSize>`                 | Field size: `'s'`, `'m'` (default) or `'l'`                     |
-| EVENTS                              |                                           |                                                                 |
-| [**onChange**](#onchange)           | `(newValue: string) => void`              | Called with the new value after input or debounce               |
+| Prop                               | Type                                        | Description                                                                |
+|------------------------------------|---------------------------------------------|----------------------------------------------------------------------------|
+| [**autofocus**](#autofocus)        | `boolean \| number \| TextareaFocusOptions` | Focuses the textarea after mount, optionally after a delay                 |
+| [**clearable**](#clearable)        | `ObservableProp<boolean>`                   | Shows a clear button while the textarea has a value                        |
+| [**debounce**](#debounce)          | `ObservableProp<boolean \| number>`         | Debounces value updates; `true` uses the default 300 ms                    |
+| [**disabled**](#disabled)          | `ObservableProp<boolean>`                   | Disables the textarea and its field interactions                           |
+| [**height**](#width-and-height)    | `ObservableProp<InjectPxValue>`             | Height of the textarea; numbers are converted to pixels                    |
+| [**maxHeight**](#width-and-height) | `ObservableProp<InjectPxValue>`             | Maximum height of the textarea; numbers are converted to pixels            |
+| [**maxLength**](#maxlength)        | `ObservableProp<string \| number>`          | Limits the number of characters the user can enter                         |
+| [**maxWidth**](#width-and-height)  | `ObservableProp<InjectPxValue>`             | Maximum width of the textarea; numbers are converted to pixels             |
+| [**minHeight**](#width-and-height) | `ObservableProp<InjectPxValue>`             | Minimum height of the textarea; numbers are converted to pixels            |
+| [**minWidth**](#width-and-height)  | `ObservableProp<InjectPxValue>`             | Minimum width of the textarea; numbers are converted to pixels             |
+| [**name**](#name)                  | `ObservableProp<string>`                    | Native textarea name used by forms                                         |
+| [**placeholder**](#placeholder)    | `ObservableProp<string>`                    | Placeholder text of the native textarea                                    |
+| [**readonly**](#readonly)          | `ObservableProp<boolean>`                   | Prevents editing while keeping the value focusable and submitted           |
+| [**required**](#required)          | `ObservableProp<boolean>`                   | Blocks form submission while the textarea is empty                         |
+| [**resize**](#resize)              | `ObservableProp<TextareaResize>`            | Controls user resizing: `'none'`, `'both'`, `'horizontal'` or `'vertical'` |
+| [**textareaRef**](#textarearef)    | `HTMLRef<'textarea'>`                       | Reference to the underlying native textarea                                |
+| [**value**](#value)                | `ObservableProp<string>`                    | Current textarea value                                                     |
+| [**width**](#width-and-height)     | `ObservableProp<InjectPxValue>`             | Width of the textarea; numbers are converted to pixels                     |
+| EXTEND                             |                                             |                                                                            |
+| [**after**](#before-and-after)     | `JSX.Element`                               | Content after the textarea, usually an icon or action                      |
+| [**before**](#before-and-after)    | `JSX.Element`                               | Content before the textarea, usually an icon                               |
+| [**label**](#label)                | `ObservableProp<string>`                    | Text label rendered inside the field                                       |
+| [**size**](#size)                  | `ObservableProp<SMLSize>`                   | Field size: `'s'`, `'m'` (default) or `'l'`                                |
+| EVENTS                             |                                             |                                                                            |
+| [**onChange**](#onchange)          | `(newValue: string) => void`                | Called with the new value after input or debounce                          |
 
 In addition to the props listed above, `<Textarea>` accepts the other [\<Field>](/ui/field) props such as `color`, `view` and `interact`, plus the layout props inherited from [\<Box>](/ui/box).
 The `filled` state is set automatically from `value`, so the field receives it as soon as the textarea is not empty.
@@ -149,6 +155,44 @@ rundom(
       <Textarea placeholder='Both' resize='both' />
       <Textarea placeholder='Horizontal' resize='horizontal' />
     </Flex>
+  </Flex>
+)
+```
+
+## Width and Height
+---
+
+`width`, `height`, `minWidth`, `maxWidth`, `minHeight` and `maxHeight` size the field around the native textarea.
+Numbers are converted to pixels, while strings are used as CSS values.
+The native textarea fills the field, so the dimensions apply to the whole control, and all six props are reactive:
+
+```tsx
+//! View
+//> width
+//! Code
+import { rundom, Flex, Textarea } from 'rundom'
+
+rundom(
+  <Flex vertical gap={8}>
+    <Flex gap={8}>
+      <Textarea placeholder='width={160} height={80}' width={160} height={80} />
+      <Textarea placeholder='minWidth={160} minHeight={80}' minWidth={160} minHeight={80} />
+    </Flex>
+    <Textarea
+      placeholder='min: 80px, max: 160px'
+      minHeight={80}
+      maxHeight={160}
+    />
+    <Textarea
+      placeholder='min: 2 rows, max: 6 rows'
+      minHeight='calc(var(--box-size) + 1lh)'
+      maxHeight='calc(var(--box-size) + 5lh)'
+    />
+    <Textarea
+      label='Resize and max height'
+      maxHeight={220}
+      resize='vertical'
+    />
   </Flex>
 )
 ```
