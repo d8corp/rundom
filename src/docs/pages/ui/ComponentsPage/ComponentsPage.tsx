@@ -253,7 +253,7 @@ export default function ComponentsPage () {
           description: 'Wraps content with an optional label, icon and actions.',
           keywords: 'field input label form before after icon',
           preview: (
-            <Field label='Name' size='s' style={{ width: '150px' }}>
+            <Field label='Name' filled size='s' style={{ width: '150px' }}>
               Jane Doe
             </Field>
           ),
