@@ -268,6 +268,40 @@ describe('For', () => {
       expect(document.body.innerHTML).toBe('<ul><li>Foo</li><li>Bar</li><li>Baz</li></ul>')
     })
 
+    it('should render fallback when the list is empty', () => {
+      const values = new Slot(() => ['Foo', 'Bar', 'Baz'])
+
+      rundom(
+        <ul>
+          <For of={values} fallback={<li>Empty</li>}>
+            {(value) => <li>{value}</li>}
+          </For>
+        </ul>,
+      )
+
+      expect(document.body.innerHTML).toBe('<ul><li>Foo</li><li>Bar</li><li>Baz</li></ul>')
+
+      values.value = []
+
+      expect(document.body.innerHTML).toBe('<ul><li>Empty</li></ul>')
+
+      values.value = ['Foo', 'Bar', 'Baz']
+
+      expect(document.body.innerHTML).toBe('<ul><li>Foo</li><li>Bar</li><li>Baz</li></ul>')
+    })
+
+    it('should render fallback for a static empty list', () => {
+      rundom(
+        <ul>
+          <For of={[]} fallback={<li>Empty</li>}>
+            {(value) => <li>{value}</li>}
+          </For>
+        </ul>,
+      )
+
+      expect(document.body.innerHTML).toBe('<ul><li>Empty</li></ul>')
+    })
+
     it('should render dynamic content', () => {
       const values = new Slot(() => ['Foo', 'Bar', 'Baz'])
 

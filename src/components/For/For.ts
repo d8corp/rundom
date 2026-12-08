@@ -4,7 +4,7 @@ import { batch, unwatch } from 'rune-hub'
 import { parentContext } from '../../constants'
 import { useClear, useCtx } from '../../hooks'
 import { rundom } from '../../rundom'
-import type { JSXElement, ObservableProp } from '../../types'
+import type { JSXElement, ObservableProp, Reactive } from '../../types'
 import type { ContextData } from '../../utils'
 import {
   after,
@@ -69,6 +69,8 @@ export interface ForProps<O extends ObservableProp<Iterable<any>>> {
    * which are plain values for static lists and reactive slots for dynamic ones.
    */
   children?: (value: O extends Iterable<GetType<O>> ? GetType<O> : Slot<GetType<O>>, index: O extends Iterable<GetType<O>> ? number : Slot<number>) => JSX.Element
+  /** Content rendered when the list is empty. */
+  fallback?: JSXElement
 }
 
 /**
@@ -79,12 +81,18 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
   key,
   of: ofPropRaw,
   children,
+  fallback,
 }: ForProps<O>) {
   if (!children || !ofPropRaw) return
 
   const ofProp = observablePropToStaticOrReactive(ofPropRaw)
 
-  if (typeof ofProp !== 'function') return Array.from(ofProp).map<JSX.Element>(children as any)
+  if (typeof ofProp !== 'function') {
+    const items = Array.from(ofProp)
+    if (items.length === 0) return fallback ?? []
+
+    return items.map<JSX.Element>(children as any)
+  }
 
   let keysList: any[] = []
   const handlersMap = new Map<any, ContextData>()
@@ -93,8 +101,8 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
     handlersMap.forEach((data) => watcherContext.get(data)?.destroy())
   })
 
-  return function For () {
-    const values = ofProp()
+  function ForContent () {
+    const values = (ofProp as Reactive<Iterable<any>>)()
     const childHandler = Context.current
     const mainContent = parentContext.get()!
 
@@ -126,7 +134,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
 
         watcherContext.set(unwatch(() => {
           const deepForRender = () => {
-            deepRender(children(valueState as any, indexState as any))
+            deepRender(children!(valueState as any, indexState as any))
           }
 
           const result = new RDSlot(deepForRender)
@@ -201,7 +209,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
 
         watcherContext.set(unwatch(() => {
           const deepForRender = () => {
-            deepRender(children(valueState as any, indexState as any))
+            deepRender(children!(valueState as any, indexState as any))
           }
 
           const result = new RDSlot(deepForRender)
@@ -222,4 +230,16 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
       watcherContext.get(deepHandler)!.destroy()
     })
   }
+
+  if (fallback !== undefined) {
+    const isFallback = new RDSlot(function isForFallback () {
+      return !Array.from(ofProp()).length
+    })
+
+    return [ForContent, function ForFallback () {
+      return isFallback.value ? fallback : undefined
+    }]
+  }
+
+  return ForContent
 }
