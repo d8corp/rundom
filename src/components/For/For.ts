@@ -59,6 +59,8 @@ type GetType<O extends ObservableProp<Iterable<any>>> = O extends ObservableProp
 /** A field name or mapper function that identifies each item rendered by `<For>`. */
 export type ForKey<O extends ObservableProp<Iterable<any>>> = keyof GetType<O> | ((item: GetType<O>) => any)
 
+export type ForChildren<O extends ObservableProp<Iterable<any>>> = (value: O extends Iterable<GetType<O>> ? GetType<O> : Slot<GetType<O>>, index: O extends Iterable<GetType<O>> ? number : Slot<number>) => JSX.Element
+
 export interface ForProps<O extends ObservableProp<Iterable<any>>> {
   /** Static or reactive iterable that supplies the rendered items. */
   of: O
@@ -68,7 +70,7 @@ export interface ForProps<O extends ObservableProp<Iterable<any>>> {
    * Render function for every item. Receives the item and its index,
    * which are plain values for static lists and reactive slots for dynamic ones.
    */
-  children?: (value: O extends Iterable<GetType<O>> ? GetType<O> : Slot<GetType<O>>, index: O extends Iterable<GetType<O>> ? number : Slot<number>) => JSX.Element
+  children?: ForChildren<O>
   /** Content rendered when the list is empty. */
   fallback?: JSXElement
 }

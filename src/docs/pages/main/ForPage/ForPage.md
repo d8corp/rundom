@@ -8,6 +8,7 @@ The `<For>` component is optimized for rendering dynamic collections that change
 | [**of**](#of) | `StateProp<Iterable<T>>`                              | The collection to iterate over                            |
 | [**key**](#key-property) | `keyof T` \| `(item: T) => any`           | Unique key for each item, used for DOM optimization       |
 | [**children**](#children) | `(item: Slot<T>, index: Slot<number>) => JSX.Element` | Function that returns JSX for each item in the collection |
+| [**fallback**](#fallback) | `JSX.Element`                                   | Content rendered when the collection is empty             |
 
 Use `<For>` when working with reactive state collections.
 For static data that never changes, the standard JavaScript `map` method is sufficient.
@@ -119,34 +120,27 @@ By explicitly setting a stable `key` (like `item.id`), `<For>` recognizes the it
 It reuses the existing DOM node and only updates the changed data.
 This is crucial for performance and for preserving UI state (like input focus)
 
-## Handling Empty
+## Fallback
 ---
 
-Combine `<For>` with the `<Show>` component to display fallback content when a list is empty:
+Pass `fallback` to render content while the collection is empty.
+It appears instead of the items and swaps back automatically when the list fills up, for both static and reactive collections:
 
 ```tsx
 //! src/index.tsx
-import { rundom, For, Show } from 'rundom'
+import { rundom, For } from 'rundom'
 import { Slot } from 'rune-hub'
 
 const todos = new Slot<Array<{ id: number; text: string }>>(() => [])
 
 rundom(
-  <div>
-    <Show when={() => todos.value.length === 0}>
-      <p>No todos yet. Add your first task!</p>
-    </Show>
-    
-    <Show when={() => todos.value.length > 0}>
-      <ul>
-        <For of={todos} key='id'>
-          {(todo) => (
-            <li>{() => todo.value.text}</li>
-          )}
-        </For>
-      </ul>
-    </Show>
-  </div>
+  <ul>
+    <For of={todos} key='id' fallback={<li>No todos yet. Add your first task!</li>}>
+      {(todo) => (
+        <li>{() => todo.value.text}</li>
+      )}
+    </For>
+  </ul>
 )
 ```
 
