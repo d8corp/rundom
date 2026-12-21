@@ -28,12 +28,12 @@ export const forIndexContext = new Context<Slot<number> | undefined>(undefined)
  * Context that provides the reactive value of the current item inside `<For>`.
  * @experimental
  */
-export const forValueContext = new Context<Slot | undefined>(undefined)
+export const forValueContext = new Context<unknown>(undefined)
 
 const watcherContext = new Context<Slot | undefined>(undefined)
 
 /** Resolves the key type produced by `getForKey` for an item type and a key accessor. */
-export type GetForKey<T, K> = K extends undefined
+export type GetForKey<T, K> = undefined extends K
   ? T
   : [K] extends [(item: T) => infer R]
       ? R
@@ -45,7 +45,7 @@ export type GetForKey<T, K> = K extends undefined
  * Extracts the identity key from a list item using a field name, a mapper function,
  * or returns the item itself when no key is given.
  */
-export function getForKey<T, K> (key: K, value: T): GetForKey<T, K> {
+export function getForKey<T, K> (value: T, key: K): GetForKey<T, K> {
   if (typeof key === 'function') {
     return key(value)
   } else if (key === undefined) {
@@ -55,22 +55,37 @@ export function getForKey<T, K> (key: K, value: T): GetForKey<T, K> {
   }
 }
 
-type GetType<O extends ObservableProp<Iterable<any>>> = O extends ObservableProp<Iterable<infer T>> ? T : never
+export type ForOf = ObservableProp<Iterable<any>>
+
+export type ForType<O extends ForOf> = O extends ObservableProp<Iterable<infer T>> ? T : never
+
+export type ForValue<O extends ForOf, K extends ForKey<O> = ForKey<O>> =
+  ForKey<O> extends K ? ForType<O> : O extends Iterable<infer T> ? T : Slot<ForType<O>>
+
+export type ForIndex<O extends ForOf> = O extends Iterable<ForType<O>> ? number : Slot<number>
+
 /** A field name or mapper function that identifies each item rendered by `<For>`. */
-export type ForKey<O extends ObservableProp<Iterable<any>>> = keyof GetType<O> | ((item: GetType<O>) => any)
+export type ForKey<O extends ForOf> = keyof ForType<O> | ((item: ForType<O>) => unknown) | undefined
 
-export type ForChildren<O extends ObservableProp<Iterable<any>>> = (value: O extends Iterable<GetType<O>> ? GetType<O> : Slot<GetType<O>>, index: O extends Iterable<GetType<O>> ? number : Slot<number>) => JSX.Element
+export type ForChildren<O extends ForOf, K extends ForKey<O> = ForKey<O>> = (
+  value: ForValue<O, K>,
+  index: ForIndex<O>,
+  key: GetForKey<ForType<O>, K>
+) => JSX.Element
 
-export interface ForProps<O extends ObservableProp<Iterable<any>>> {
+export interface ForProps<
+  O extends ForOf,
+  K extends ForKey<O> = ForKey<O>,
+> {
   /** Static or reactive iterable that supplies the rendered items. */
   of: O
-  /** Field name or function that identifies items for reconciliation. */
-  key?: ForKey<O>
   /**
    * Render function for every item. Receives the item and its index,
    * which are plain values for static lists and reactive slots for dynamic ones.
    */
-  children?: ForChildren<O>
+  children: ForChildren<O, K>
+  /** Field name or function that identifies items for reconciliation. */
+  key?: K
   /** Content rendered when the list is empty. */
   fallback?: JSXElement
 }
@@ -79,21 +94,22 @@ export interface ForProps<O extends ObservableProp<Iterable<any>>> {
  * Renders an iterable as a list of DOM nodes and reconciles the result on updates.
  * Unchanged items keep their DOM through the LCS algorithm, so only moved and new items are touched.
  */
-export function For<O extends ObservableProp<Iterable<any>>> ({
+export function For<
+  O extends ForOf,
+  K extends ForKey<O> = ForKey<O>,
+> ({
   key,
   of: ofPropRaw,
   children,
   fallback,
-}: ForProps<O>) {
-  if (!children || !ofPropRaw) return
-
+}: ForProps<O, K>) {
   const ofProp = observablePropToStaticOrReactive(ofPropRaw)
 
   if (typeof ofProp !== 'function') {
     const items = Array.from(ofProp)
     if (items.length === 0) return fallback ?? []
 
-    return items.map<JSX.Element>(children as any)
+    return items.map<JSX.Element>((item, index) => children(item, index as any, getForKey(item, key) as any))
   }
 
   let keysList: any[] = []
@@ -112,7 +128,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
       let index = 0
 
       for (const value of values) {
-        const valueKey = getForKey(key, value)
+        const valueKey = getForKey(value, key)
 
         if (handlersMap.has(valueKey)) continue
 
@@ -124,9 +140,8 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
         append(parentContext.get(), deepContent)
         const currentIndex = index++
         const forIndex = () => currentIndex
-        const forValue = () => value
         const indexState = new RDSlot(forIndex)
-        const valueState = new RDSlot(forValue)
+        const valueState = key === undefined ? value : new RDSlot(function forValue () { return value })
 
         forValueContext.set(valueState, deepHandler)
         forIndexContext.set(indexState, deepHandler)
@@ -136,7 +151,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
 
         watcherContext.set(unwatch(() => {
           const deepForRender = () => {
-            deepRender(children!(valueState as any, indexState as any))
+            deepRender(children!(valueState as any, indexState as any, valueKey as any))
           }
 
           const result = new RDSlot(deepForRender)
@@ -155,7 +170,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
     keysList = []
 
     for (const value of values) {
-      keysList.push(getForKey(key, value))
+      keysList.push(getForKey(value, key))
     }
 
     const keepKeys = new Set(lcs(oldKeysList, keysList))
@@ -171,8 +186,11 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
         const deepHandler = handlersMap.get(valueKey)!
 
         batch(() => {
-          forValueContext.get(deepHandler)!.set(value)
           forIndexContext.get(deepHandler)!.set(index)
+
+          if (key !== undefined) {
+            (forValueContext.get(deepHandler) as Slot).set(value)
+          }
         })
 
         if (!keep) {
@@ -191,8 +209,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
         const deepHandler = Object.create(childHandler)
         parentContext.set(content, deepHandler)
         const forIndex = () => index
-        const forValue = () => value
-        const valueState = new RDSlot(forValue)
+        const valueState = key === undefined ? value : new RDSlot(function forValue () { return value })
         const indexState = new RDSlot(forIndex)
 
         forValueContext.set(valueState, deepHandler)
@@ -211,7 +228,7 @@ export function For<O extends ObservableProp<Iterable<any>>> ({
 
         watcherContext.set(unwatch(() => {
           const deepForRender = () => {
-            deepRender(children!(valueState as any, indexState as any))
+            deepRender(children!(valueState as any, indexState as any, valueKey))
           }
 
           const result = new RDSlot(deepForRender)

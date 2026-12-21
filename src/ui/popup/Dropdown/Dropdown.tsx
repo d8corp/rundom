@@ -1,12 +1,14 @@
 import type { PopoverProps, PopoverStyles } from '../Popover'
 import { Popover } from '../Popover'
 
-import type { ForKey } from '../../../components'
-import { useStyles } from '../../../hooks'
-import type { JSXElement, Merge, ObservableProp, SMLSize } from '../../../types'
+import type { ForKey, ForType } from '../../../components'
+import {
+  useStyles,
+} from '../../../hooks'
+import type { Assign, JSXElement } from '../../../types'
 import { addUiCSS, getSlotEvent, inject, RDSlot, use } from '../../../utils'
-import type { GetOptionValue, OptionsProps, RenderOption, SelectOnSelect } from '../../interaction'
-import { Options } from '../../interaction'
+import type { OptionsOnSelect, OptionsProps, OptionsSelected, OptionsValues } from '../../controls'
+import { Options } from '../../controls'
 
 if (import.meta.env?.RD_THEME_DROPDOWN) {
   addUiCSS(import.meta.env.RD_THEME_DROPDOWN, 'dropdown')
@@ -18,49 +20,53 @@ export const dropdownStyles = {
 
 export type DropdownStyles = typeof dropdownStyles & PopoverStyles
 
+export type DropdownPropsOptions<
+  V extends boolean = false,
+  T extends OptionsValues<V> = OptionsValues<V>,
+  M extends boolean = false,
+  K extends ForKey<T> = ForKey<T>,
+  E = undefined,
+> = Pick<OptionsProps<V, T, M, K, E>,
+  | 'virtual'
+  | 'values'
+  | 'key'
+  | 'emptyValue'
+  | 'selected'
+  | 'multiple'
+  | 'onSelect'
+  | 'children'
+  | 'size'
+>
+
 /**
  * Props forwarded to the `<Options>` list inside `<Dropdown>`.
  * The selection props are excluded because the dropdown controls them.
  */
 export type DropdownOptionsProps<
-  T = unknown,
+  V extends boolean = false,
+  T extends OptionsValues<V> = OptionsValues<V>,
   M extends boolean = false,
-  K extends ForKey<T[]> | undefined = undefined,
-> = Omit<
-  OptionsProps<T, M, K>,
-  'children' | 'values' | 'key' | 'selected' | 'size' | 'multiple' | 'onSelect'
->
+  K extends ForKey<T> = ForKey<T>,
+> = Partial<OptionsProps<V, T, M, K>>
 
 /**
  * Props for `<Dropdown>`: popover props plus the options list props.
  */
 export type DropdownProps<
-  T = unknown,
+  V extends boolean = false,
+  T extends OptionsValues<V> = OptionsValues<V>,
   M extends boolean = false,
-  K extends ForKey<T[]> | undefined = undefined,
+  K extends ForKey<T> = ForKey<T>,
+  E = undefined,
   S extends DropdownStyles = DropdownStyles,
-> = Merge<PopoverProps<S>, {
-  /** Values rendered as selectable rows inside the list. */
-  values: ObservableProp<T[]>
-  /** Field name or function that identifies each row. */
-  key?: K
-  /** Selected value, or an array of values when `multiple` is set. */
-  selected?: ObservableProp<GetOptionValue<T, M, K>>
-  /** Row size of the options list. */
-  size?: ObservableProp<SMLSize>
-  /** Allows selecting several rows at once. */
-  multiple?: ObservableProp<M>
-  /** Called after the selection changes. */
-  onSelect?: SelectOnSelect<T, M, K>
-  /** Replaces the default row renderer. */
-  children?: RenderOption<T>
+> = Assign<[PopoverProps<S>, DropdownPropsOptions<V, T, M, K, E>, {
   /** Content rendered before the list, inside the popover. */
   before?: JSXElement
   /** Content rendered after the list, inside the popover. */
   after?: JSXElement
   /** Extra props forwarded to the inner `<Options>` list. */
-  optionsProps?: DropdownOptionsProps<T, M, K>
-}>
+  optionsProps?: DropdownOptionsProps<V, T, M, K>
+}]>
 
 /**
  * Popover that contains an `<Options>` list.
@@ -68,15 +74,18 @@ export type DropdownProps<
  * and the selection behavior of `<Options>`.
  */
 export function DropdownComponent<
-  T = unknown,
+  V extends boolean = false,
+  T extends OptionsValues<V> = OptionsValues<V>,
   M extends boolean = false,
-  K extends ForKey<T[]> | undefined = undefined,
+  K extends ForKey<T> = ForKey<T>,
+  E = undefined,
   S extends DropdownStyles = DropdownStyles,
 > ({
   values,
+  virtual,
   key,
   multiple,
-  selected = new RDSlot(() => (use(multiple) ? [] : undefined) as GetOptionValue<T, M, K>),
+  selected = new RDSlot(() => (use(multiple) ? [] : undefined) as OptionsSelected<ForType<T>, M, K, E>),
   size,
   onSelect,
   children,
@@ -84,15 +93,16 @@ export function DropdownComponent<
   after,
   height,
   style,
+  emptyValue,
   optionsProps,
   opened = new RDSlot(() => false),
   onChangeOpened,
   ...props
-}: DropdownProps<T, M, K, S>) {
+}: DropdownProps<V, T, M, K, E, S>) {
   const styles = useStyles(dropdownStyles, props.class)
   const setOpened = getSlotEvent(opened, onChangeOpened)
 
-  const handleSelect: SelectOnSelect<T, M, K> = selected => {
+  const handleSelect: OptionsOnSelect<V, T, M, K> = selected => {
     onSelect?.(selected)
 
     if (!use(multiple)) {
@@ -116,11 +126,13 @@ export function DropdownComponent<
       <Options
         values={values}
         key={key}
+        virtual={virtual}
         selected={selected}
         size={size}
         multiple={multiple}
         onSelect={handleSelect}
         children={children}
+        emptyValue={emptyValue}
         {...optionsProps}
       />
       {after}

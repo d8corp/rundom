@@ -88,7 +88,7 @@
     "chalk": "^6.0.1",
     "cli-select": "^1.1.2",
     "commander": "^15.1.0",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^8.0.0",
     "cssnano": "^5.1.15",
     "dom-types": "^1.1.7",
     "dotenv": "^17.4.2",
@@ -96,10 +96,10 @@
     "html-classes": "^2.0.2",
     "postcss": "^8.5.32",
     "postcss-selector-parser": "^6.1.5",
-    "rune-hub": "^1.2.0",
+    "rune-hub": "^1.2.2",
     "sass": "^1.108.1",
     "sync-timer": "^1.0.1",
-    "vite": "^8.3.6",
+    "vite": "^8.4.2",
     "web-scroll": "^1.1.0"
   }
 }

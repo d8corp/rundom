@@ -20,9 +20,6 @@ It supports reactive values, a label, a character limit, a clear button, autofoc
 | [**type**](#type)                 | `BaseElementProps<'input'>['type']`       | Native input type, `'text'` by default                          |
 | [**value**](#value)               | `ObservableProp<string>`                  | Current input value                                             |
 | EXTEND                                  |                                           |                                                                 |
-| [**after**](#before-and-after)    | `JSX.Element`                             | Content after the input, usually an icon or action              |
-| [**before**](#before-and-after)   | `JSX.Element`                             | Content before the input, usually an icon                       |
-| [**label**](#label)               | `ObservableProp<string>`                  | Text label rendered inside the field                            |
 | [**size**](#size)                 | `ObservableProp<SMLSize>`                 | Field size: `'s'`, `'m'` (default) or `'l'`                     |
 | EVENTS                                  |                                           |                                                                 |
 | [**onChange**](#onchange)         | `(newValue: string) => void`              | Called with the new value after input or debounce               |
@@ -42,6 +39,26 @@ The `filled` state is set automatically from `value`, so the field receives it a
 import { rundom, Input } from 'rundom'
 
 rundom(<Input label='Label' />)
+```
+
+## Placeholder
+---
+
+`placeholder` is forwarded to the native input and accepts a reactive value:
+
+```tsx
+//! View
+//> placeholder
+//! Code
+import { rundom, Flex, Input } from 'rundom'
+
+rundom(
+  <Flex vertical gap={8}>
+    <Input size='s' placeholder='jane@example.com' />
+    <Input size='m' placeholder='jane@example.com' />
+    <Input size='l' placeholder='jane@example.com' />
+  </Flex>
+)
 ```
 
 ## Size
@@ -65,27 +82,6 @@ rundom(
 )
 ```
 
-## Label
----
-
-`label` is the [\<Field>](/ui/field) label.
-The field receives native focus and the `filled` state while `value` is not empty, so a theme can style the label for both states:
-
-```tsx
-//! View
-//> label
-//! Code
-import { rundom, Flex, Input } from 'rundom'
-
-rundom(
-  <Flex vertical gap={8}>
-    <Input size='s' label='Label s' />
-    <Input size='m' label='Label m' />
-    <Input size='l' label='Label l' />
-  </Flex>
-)
-```
-
 ## Value
 ---
 
@@ -105,26 +101,6 @@ rundom(
   <Flex vertical gap={8}>
     <Input label='Input 1' value={value} />
     <Input label='Input 2' value={value} />
-  </Flex>
-)
-```
-
-## Placeholder
----
-
-`placeholder` is forwarded to the native input and accepts a reactive value:
-
-```tsx
-//! View
-//> placeholder
-//! Code
-import { rundom, Flex, Input } from 'rundom'
-
-rundom(
-  <Flex vertical gap={8}>
-    <Input size='s' placeholder='jane@example.com' />
-    <Input size='m' placeholder='jane@example.com' />
-    <Input size='l' placeholder='jane@example.com' />
   </Flex>
 )
 ```

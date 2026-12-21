@@ -31,7 +31,12 @@ export default function DropdownPage () {
   const citySelected = new Slot<string>(() => 'paris')
 
   const opened = new Slot(() => false)
-  const openDropdown = () => opened.set(true)
+
+  const openDropdown = () => {
+    setTimeout(() => {
+      opened.set(true)
+    })
+  }
 
   const examples: HighlightExamples = {
     basic: (
@@ -84,9 +89,9 @@ export default function DropdownPage () {
         <Dropdown
           values={fruits}
           selected={selectedFruit}
-          children={({ value, ...props }) => (
-            <Option {...props} value={value}>
-              {() => value.value.toUpperCase()}
+          children={({ props, value }) => (
+            <Option {...props}>
+              {value.toUpperCase()}
             </Option>
           )}
         />
@@ -116,9 +121,9 @@ export default function DropdownPage () {
         <Button>
           l
           <Dropdown height={200} width={200} values={fruits} size='l'>
-            {(props, index) => (
-              <Option align='start' vertical {...props}>
-                <Text>#{index} {props.value}</Text>
+            {({ props, value, index }) => (
+              <Option {...props} align='start' vertical>
+                <Text>#{index} {value}</Text>
                 <Description>Some description</Description>
               </Option>
             )}
@@ -134,9 +139,9 @@ export default function DropdownPage () {
             values={cities}
             selected={citySelected}
             key='id'
-            children={({ value, ...props }) => (
-              <Option {...props} value={value}>
-                {() => `${value.value.name}, ${value.value.country}`}
+            children={({ props, value }) => (
+              <Option {...props}>
+                {`${value.name}, ${value.country}`}
               </Option>
             )}
           />

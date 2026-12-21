@@ -392,13 +392,6 @@ $max-width: 1280px;
     animation-name: card-right;
     animation-timeline: view(block 80% 20%);
   }
-
-  &:hover {
-    .atlasArrow {
-      color: var(--rd__primary_background);
-      transform: translate(2px, -2px);
-    }
-  }
 }
 
 .atlasControls {
@@ -420,12 +413,6 @@ $max-width: 1280px;
 .atlasSurfaces,
 .atlasContent {
   grid-column: span 6;
-}
-
-.atlasArrow {
-  color: var(--rd__root_color-dim);
-  font-size: 16px;
-  transition: transform .2s, color .2s;
 }
 
 .atlasTag {

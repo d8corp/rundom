@@ -79,8 +79,8 @@ An empty array renders an empty list. Values can also be objects — render the 
 import { rundom, Flex, Options, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
-const fruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit']
-const selected = new Slot<string>(() => 'Banana')
+const fruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit'] as const
+const selected = new Slot<typeof fruits[number]>(() => 'Banana')
 
 rundom(
   <Flex vertical gap={8}>
@@ -89,7 +89,7 @@ rundom(
       selected={selected}
       style={{ height: '180px', width: '220px' }}
     />
-    <Text>Selected: {() => selected.value ?? 'none'}</Text>
+    <Text>Selected: {selected}</Text>
   </Flex>
 )
 ```

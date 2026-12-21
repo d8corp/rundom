@@ -38,34 +38,26 @@ export default function InputPage () {
 
   const examples: HighlightExamples = {
     basic: (
-      <Input label='Label' />
+      <Input />
+    ),
+    placeholder: (
+      <Input placeholder='Enter text' />
     ),
     size: (
       <Flex vertical gap={8}>
-        <Input size='s' />
-        <Input size='m' />
-        <Input size='l' />
-      </Flex>
-    ),
-    label: (
-      <Flex vertical gap={8}>
-        <Input size='s' label='Label s' />
-        <Input size='m' label='Label m' />
-        <Input size='l' label='Label l' />
+        <Input size='s' placeholder='Enter text' />
+        <Input size='m' placeholder='Enter text' />
+        <Input size='l' placeholder='Enter text' />
       </Flex>
     ),
     value: (
       <Flex vertical gap={8}>
-        <Input label='Input 1' value={inputValue} />
-        <Input label='Input 2' value={inputValue} />
+        <Input placeholder='Input 1' value={inputValue} />
+        <Input placeholder='Input 2' value={inputValue} />
       </Flex>
     ),
-    placeholder: (
-      <Flex vertical gap={8}>
-        <Input size='s' placeholder='jane@example.com' />
-        <Input size='m' placeholder='jane@example.com' />
-        <Input size='l' placeholder='jane@example.com' />
-      </Flex>
+    clearable: (
+      <Input clearable placeholder='Enter text' />
     ),
     beforeAfter: (
       <Input
@@ -75,12 +67,9 @@ export default function InputPage () {
         clearable
       />
     ),
-    clearable: (
-      <Input clearable label='Clearable' />
-    ),
     disabled: (
       <Flex vertical gap={8}>
-        <Input label='Name' value='Mike' disabled={isDisabled} />
+        <Input placeholder='Enter your name' value='Mike' disabled={isDisabled} />
         <Flex element='label' gap={8}>
           <Toggle checked={isDisabled} />
           disabled
@@ -89,7 +78,7 @@ export default function InputPage () {
     ),
     readonly: (
       <Flex vertical gap={8}>
-        <Input label='Name' value='Mike' readonly={readonly} />
+        <Input placeholder='Enter your name' value='Mike' readonly={readonly} />
         <Flex element='label' gap={8}>
           <Toggle checked={readonly} />
           readonly
@@ -103,7 +92,7 @@ export default function InputPage () {
           Show input
         </Flex>
         <Show when={autofocus}>
-          <Input autofocus={500} label='Focused after 500 ms' />
+          <Input autofocus={500} placeholder='Focused after 500 ms' />
         </Show>
       </Flex>
     ),
@@ -115,20 +104,20 @@ export default function InputPage () {
     ),
     name: (
       <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-        <Input name='name' label='Name' />
+        <Input name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
     required: (
       <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-        <Input required name='name' label='Name' />
+        <Input required name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
     onChange: (
       <Flex vertical gap={8}>
         <Input
-          label='Name'
+          placeholder='Example: Mike Deight'
           value={() => surname.value ? `${name.value} ${surname.value}` : name.value}
           onChange={updateName}
         />
@@ -138,7 +127,7 @@ export default function InputPage () {
     ),
     inputRef: (
       <Flex gap={8} align='center'>
-        <Input inputRef={inputRef} label='Name' />
+        <Input inputRef={inputRef} placeholder='Name' />
         <Button onclick={focusInput}>Focus input</Button>
       </Flex>
     ),
@@ -146,22 +135,22 @@ export default function InputPage () {
       <Input
         maxLength={10}
         value={maxLengthValue}
-        label='Max 10 characters'
-        after={<Text box='trim-both'>{() => `${maxLengthValue.value.length}/10`}</Text>}
+        placeholder='Max 10 characters'
+        after={() => `${maxLengthValue.value.length}/10`}
       />
     ),
     type: (
       <Flex vertical gap={8}>
-        <Input type='email' label='Email' placeholder='jane@example.com' />
-        <Input type='password' label='Password' />
+        <Input type='email' placeholder='jane@example.com' />
+        <Input type='password' placeholder='Password' />
       </Flex>
     ),
     inherited: (
       <Flex vertical gap={8}>
-        <Input color='danger' label='Danger' value='Mike' />
-        <Input view='soft' color='primary' label='Soft Primary' value='Mike' />
-        <Input view='soft' color='danger' label='Soft Danger' value='Mike' />
-        <Input view='dashed' label='Dashed' value='Mike' />
+        <Input color='danger' placeholder='Danger' value='Mike' />
+        <Input view='soft' color='primary' placeholder='Soft Primary' value='Mike' />
+        <Input view='soft' color='danger' placeholder='Soft Danger' value='Mike' />
+        <Input view='dashed' placeholder='Dashed' value='Mike' />
       </Flex>
     ),
   }

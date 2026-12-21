@@ -50,6 +50,42 @@ describe('For', () => {
 
       expect(document.body.innerHTML).toBe('<ul><li>#0: 1Mike</li><li>#1: 2Alex</li><li>#2: 3Dan</li></ul>')
     })
+
+    it('should render static with key', () => {
+      const people = [
+        { id: 'mike', name: 'Mike' },
+        { id: 'alex', name: 'Alex' },
+        { id: 'dan', name: 'Dan' },
+      ]
+
+      rundom(
+        <ul>
+          <For of={people} key='id'>
+            {(value, index, key) => <li>#{index}:{key} {value.name}</li>}
+          </For>
+        </ul>,
+      )
+
+      expect(document.body.innerHTML).toBe('<ul><li>#0:mike Mike</li><li>#1:alex Alex</li><li>#2:dan Dan</li></ul>')
+    })
+
+    it('should render static with function key', () => {
+      const people = [
+        { id: 'mike', name: 'Mike' },
+        { id: 'alex', name: 'Alex' },
+        { id: 'dan', name: 'Dan' },
+      ]
+
+      rundom(
+        <ul>
+          <For of={people} key='id'>
+            {(value, index, key) => <li>#{index}:{key} {value.name}</li>}
+          </For>
+        </ul>,
+      )
+
+      expect(document.body.innerHTML).toBe('<ul><li>#0:mike Mike</li><li>#1:alex Alex</li><li>#2:dan Dan</li></ul>')
+    })
   })
 
   describe('dynamic', () => {
@@ -308,7 +344,7 @@ describe('For', () => {
       rundom(
         <ul>
           <For of={values}>
-            {(value) => () => <li>{value.value}</li>}
+            {(value) => () => <li>{value}</li>}
           </For>
         </ul>,
       )

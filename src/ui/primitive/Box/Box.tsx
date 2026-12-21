@@ -4,13 +4,14 @@ import type { FlexElement, FlexProps, FlexStyles } from '../Flex'
 import { Flex } from '../Flex'
 
 import { useStyles } from '../../../hooks'
-import type { Merge, ObservableProp, XSMLSize } from '../../../types'
+import type { Merge, ObservableProp, SMLSize } from '../../../types'
 import { addUiCSS, inject, injectAll } from '../../../utils'
 
-export type BoxSize = XSMLSize
+export type BoxSize = SMLSize
 export type BoxColor = 'primary' | 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 export type BoxView = 'filled' | 'soft' | 'surface' | 'dashed' | 'ghost'
 export type BoxInteract = 'hoverable' | 'clickable' | 'disabled' | 'auto' | 'none'
+export type BoxLevel = 'container' | 'block' | 'content' | 'inline'
 
 if (import.meta.env?.RD_THEME_BOX) {
   addUiCSS(import.meta.env.RD_THEME_BOX, 'box')
@@ -32,13 +33,13 @@ export const boxStyles = {
   circle: import.meta.env?.RD_THEME_BOX__CIRCLE,
   clickable: import.meta.env?.RD_THEME_BOX__CLICKABLE,
   hoverable: import.meta.env?.RD_THEME_BOX__HOVERABLE,
-  xxs: import.meta.env?.RD_THEME_BOX__XXS,
-  xs: import.meta.env?.RD_THEME_BOX__XS,
+  container: import.meta.env?.RD_THEME_BOX__CONTAINER,
+  block: import.meta.env?.RD_THEME_BOX__BLOCK,
+  content: import.meta.env?.RD_THEME_BOX__CONTENT,
+  inline: import.meta.env?.RD_THEME_BOX__INLINE,
   s: import.meta.env?.RD_THEME_BOX__S,
   m: import.meta.env?.RD_THEME_BOX__M,
   l: import.meta.env?.RD_THEME_BOX__L,
-  xl: import.meta.env?.RD_THEME_BOX__XL,
-  xxl: import.meta.env?.RD_THEME_BOX__XXL,
   filled: import.meta.env?.RD_THEME_BOX__FILLED,
   soft: import.meta.env?.RD_THEME_BOX__SOFT,
   surface: import.meta.env?.RD_THEME_BOX__SURFACE,
@@ -54,6 +55,7 @@ export type BoxProps<T extends FlexElement = 'div', S extends BoxStyles = BoxSty
   color?: ObservableProp<BoxColor>
   /** Size modifier that controls spacing and corner radius. */
   size?: ObservableProp<BoxSize>
+  level?: ObservableProp<BoxLevel>
   /** Visual style of the surface. */
   view?: ObservableProp<BoxView>
   /** Square corners, or only the `left`/`right` side. */
@@ -71,6 +73,7 @@ export type BoxProps<T extends FlexElement = 'div', S extends BoxStyles = BoxSty
 export function BoxComponent<T extends FlexElement = 'div', S extends BoxStyles = BoxStyles> ({
   element,
   size = 'm',
+  level = 'content',
   color = 'neutral',
   view = 'soft',
   square = false,
@@ -85,6 +88,7 @@ export function BoxComponent<T extends FlexElement = 'div', S extends BoxStyles 
     styles.root,
     inject(color, color => styles[color]),
     inject(view, view => styles[view]),
+    inject(level, level => styles[level]),
     inject(size, size => styles[size]),
     inject(interact, interact => {
       const cur = interact === 'auto' ? onclick || element === 'a' ? 'clickable' : undefined : interact

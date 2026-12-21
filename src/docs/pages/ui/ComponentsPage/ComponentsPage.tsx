@@ -3,6 +3,7 @@ import { Slot } from 'rune-hub'
 import { For, Show } from '../../../../components'
 import type { JSXElement } from '../../../../types'
 import {
+  Arrow,
   Body,
   Box,
   Button,
@@ -22,6 +23,7 @@ import {
   Preview,
   RadioBox,
   Scrollbar,
+  Select,
   Spin,
   TerminalIcon,
   Text,
@@ -281,6 +283,21 @@ export default function ComponentsPage () {
           ),
         },
         {
+          title: 'Select',
+          href: '/ui/select',
+          description: 'Picks an option from a searchable dropdown list.',
+          keywords: 'select combobox search filter options dropdown picker form',
+          preview: (
+            <Select
+              values={['Apple', 'Banana', 'Cherry']}
+              selected='Apple'
+              label='Fruit'
+              size='s'
+              style={{ width: '150px' }}
+            />
+          ),
+        },
+        {
           title: 'CheckBox',
           href: '/ui/check-box',
           description: 'Selects one or several independent options.',
@@ -338,8 +355,8 @@ export default function ComponentsPage () {
           keywords: 'option row select list menu choice',
           preview: (
             <Flex vertical gap={3} style={{ width: '150px' }}>
-              <Option value='Apple' selected size='s' />
-              <Option value='Banana' size='s' />
+              <Option children='Apple' selected size='s' />
+              <Option children='Banana' size='s' />
             </Flex>
           ),
         },
@@ -401,6 +418,20 @@ export default function ComponentsPage () {
     {
       title: 'Feedback',
       items: [
+        {
+          title: 'Arrow',
+          href: '/ui/arrow',
+          description: 'Directional arrow drawn with CSS.',
+          keywords: 'arrow direction chevron pointer',
+          preview: (
+            <Flex gap={8} align='center'>
+              <Arrow />
+              <Arrow direction='top' />
+              <Arrow direction='right' />
+              <Arrow direction='left' />
+            </Flex>
+          ),
+        },
         {
           title: 'Spin',
           href: '/ui/spin',

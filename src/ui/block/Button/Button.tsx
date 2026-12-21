@@ -5,7 +5,7 @@ import { Show } from '../../../components'
 import { useStyles } from '../../../hooks'
 import type { Merge, ObservableProp, SMLSize } from '../../../types'
 import { addUiCSS, inject, injectAll, RDSlot } from '../../../utils'
-import type { BoxProps, BoxSize, BoxStyles, FlexElement } from '../../primitive'
+import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
 import { Box, Spin } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_BUTTON) {
@@ -29,21 +29,12 @@ export const buttonStyles = {
   loading: import.meta.env?.RD_THEME_BUTTON__LOADING,
   spin: import.meta.env?.RD_THEME_BUTTON__SPIN,
   clickable: import.meta.env?.RD_THEME_BUTTON__CLICKABLE,
-  s: import.meta.env?.RD_THEME_BUTTON__S,
-  m: import.meta.env?.RD_THEME_BUTTON__M,
-  l: import.meta.env?.RD_THEME_BUTTON__L,
   filled: import.meta.env?.RD_THEME_BUTTON__FILLED,
   soft: import.meta.env?.RD_THEME_BUTTON__SOFT,
   surface: import.meta.env?.RD_THEME_BUTTON__SURFACE,
   ghost: import.meta.env?.RD_THEME_BUTTON__GHOST,
   dashed: import.meta.env?.RD_THEME_BUTTON__DASHED,
 }
-
-export const buttonSizeMap = {
-  s: 'm',
-  m: 'l',
-  l: 'xl',
-} as const satisfies Record<SMLSize, BoxSize>
 
 export type ButtonStyles = typeof buttonStyles
 
@@ -67,7 +58,6 @@ function ButtonComponent<T extends keyof HTMLElementTagNameMap = 'button', S ext
   loading = new RDSlot(() => false),
   onclick,
   children,
-  size = 'm',
   disabled,
   interact = 'clickable',
   ...props
@@ -97,10 +87,10 @@ function ButtonComponent<T extends keyof HTMLElementTagNameMap = 'button', S ext
       element='button'
       view='soft'
       color='primary'
+      level='block'
       {...(props as BoxProps<T, S & BoxStyles>)}
       interact={injectAll([interact, disabled], ([interact, disabled]) => disabled ? 'disabled' : interact)}
-      size={inject(size, size => buttonSizeMap[size])}
-      class={{ ...styles, m: styles.s, l: styles.m, xl: styles.l, root }}
+      class={{ ...styles, root }}
       onclick={handleClick}
     >
       {children}

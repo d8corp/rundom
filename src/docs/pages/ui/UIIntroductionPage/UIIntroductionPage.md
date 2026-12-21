@@ -139,9 +139,9 @@ rundom(
 |------------|--------------------------------------------------------------------------------------------------|
 | Typography | [Typography](/ui/typography), [Markdown](/ui/markdown), [Text](/ui/text), [Title](/ui/title), [Description](/ui/description), [Eyebrow](/ui/eyebrow) |
 | Layout     | [Flex](/ui/flex), [Box](/ui/box), [Divider](/ui/divider), [Scrollbar](/ui/scrollbar)              |
-| Controls   | [Button](/ui/button), [Field](/ui/field), [Input](/ui/input), [Textarea](/ui/textarea), [CheckBox](/ui/check-box), [RadioBox](/ui/radio-box), [Toggle](/ui/toggle), [Options](/ui/options), [Option](/ui/option) |
+| Controls   | [Button](/ui/button), [Field](/ui/field), [Input](/ui/input), [Textarea](/ui/textarea), [Select](/ui/select), [CheckBox](/ui/check-box), [RadioBox](/ui/radio-box), [Toggle](/ui/toggle), [Options](/ui/options), [Option](/ui/option) |
 | Inline     | [Code](/ui/code), [Link](/ui/link)                                                                |
-| Feedback   | [Message](/ui/message), [Spin](/ui/spin)                                                          |
+| Feedback   | [Arrow](/ui/arrow), [Message](/ui/message), [Spin](/ui/spin)                                                          |
 | Icons      | Stroke icons — [browse the gallery](/ui/icons)                                                    |
 | Tooling    | [Devtools](/ui/devtools)                                                                          |
 
@@ -167,6 +167,7 @@ import { Button, Divider, Flex, Spin, Text, Title } from 'rundom'
 
 - [Components](/ui/components) — searchable visual index of every component
 - [Icons](/ui/icons) — browse the stroke set and copy icon components
+- [Arrow](/ui/arrow) — directional indicator
 - [Button](/ui/button) — colors, sizes, loading, links, and theming
 - [Typography](/ui/typography) — headings, paragraphs, lists, and rich content
 - [Flex](/ui/flex) — the layout primitive behind most components

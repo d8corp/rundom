@@ -5,16 +5,16 @@ import { Box } from '../../../../primitive'
 import { devtoolsStoreContext } from '../../hooks'
 
 export interface SlotStatusProps extends Omit<BoxProps, 'slot'> {
-  slot: Slot<Slot | undefined>
+  slot: Slot | undefined
 }
 
 export function SlotStatus ({ slot, ...props }: SlotStatusProps) {
   const { ups, errors } = devtoolsStoreContext.get()!
 
   const color = () => {
-    if (!slot.value) return 'warning'
+    if (!slot) return 'warning'
 
-    return errors.value.get(slot.value) ? 'danger' : ups.value.get(slot.value) ? 'success' : 'neutral'
+    return errors.value.get(slot) ? 'danger' : ups.value.get(slot) ? 'success' : 'neutral'
   }
 
   return <Box size='xxs' view='filled' {...props} color={color} circle />

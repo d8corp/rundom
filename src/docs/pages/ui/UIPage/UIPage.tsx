@@ -97,8 +97,8 @@ export default function UIPage () {
           <div class={styles.stage}>
             <div class={styles.stageHalo} aria-hidden='true' />
             <div class={`${styles.floatChip} ${styles.floatChipTop}`}>
-              <CheckIcon size={14} />
-              <span>Signal updated</span>
+              <SunIcon size={14} />
+              <span>Light and Dark</span>
             </div>
             <div class={`${styles.floatChip} ${styles.floatChipBottom}`}>
               <TerminalIcon size={14} />
@@ -206,7 +206,6 @@ export default function UIPage () {
             <Body vertical class={styles.atlasInfo}>
               <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
                 Controls
-                <span class={styles.atlasArrow}>↗</span>
               </CardTitle>
               <Description>
                 Buttons, inputs, and choices that respond instantly to user intent.
@@ -240,7 +239,6 @@ export default function UIPage () {
             <Body vertical class={styles.atlasInfo}>
               <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
                 Layout
-                <span class={styles.atlasArrow}>↗</span>
               </CardTitle>
               <Description>
                 Flexible primitives for arranging content without fighting the browser.
@@ -269,7 +267,6 @@ export default function UIPage () {
             <Body vertical class={styles.atlasInfo}>
               <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
                 Typography
-                <span class={styles.atlasArrow}>↗</span>
               </CardTitle>
               <Description>
                 Headings, paragraphs, and rich content with consistent spacing.
@@ -302,7 +299,6 @@ export default function UIPage () {
             <Body vertical class={styles.atlasInfo}>
               <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
                 Icons
-                <span class={styles.atlasArrow}>↗</span>
               </CardTitle>
               <Description>
                 A compact stroke set that inherits color and scales with your text.
@@ -341,7 +337,6 @@ export default function UIPage () {
             <Body vertical class={styles.atlasInfo}>
               <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
                 Surfaces
-                <span class={styles.atlasArrow}>↗</span>
               </CardTitle>
               <Description>
                 Color, borders, and depth drawn from one set of theme tokens.
@@ -372,7 +367,6 @@ export default function UIPage () {
             <Body vertical class={styles.atlasInfo}>
               <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
                 Content
-                <span class={styles.atlasArrow}>↗</span>
               </CardTitle>
               <Description>
                 Code, Markdown, and inline details for documentation-grade UI.

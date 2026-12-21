@@ -26,11 +26,13 @@ export default function ButtonPage () {
         <Button flex>
           Flex button
         </Button>
-        <Button vertical gap={0}>
-          <SearchIcon />
-          <Text size='xxs'>
-            Vertical
-          </Text>
+        <Button>
+          <Flex vertical align='center'>
+            <SearchIcon size={14} />
+            <Text box='trim-both' size='xxs'>
+              Vertical
+            </Text>
+          </Flex>
         </Button>
       </Flex>
     ),
@@ -99,16 +101,16 @@ export default function ButtonPage () {
     ),
     squareCircle: (
       <Flex gap={8} align='center'>
-        <Button square>
+        <Button>
           <SearchIcon />
         </Button>
-        <Button circle color='accent'>
+        <Button color='accent'>
           Pill Button
         </Button>
-        <Button circle square>
+        <Button circle>
           <SearchIcon />
         </Button>
-        <Button circle square='left'>
+        <Button circle>
           <SearchIcon />
           Square left
         </Button>

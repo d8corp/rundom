@@ -1,7 +1,7 @@
 import { useStyles } from '../../../hooks'
-import type { ObservableProp } from '../../../types'
+import type { Merge, ObservableProp } from '../../../types'
 import { addUiCSS, inject } from '../../../utils'
-import type { BoxProps, BoxStyles } from '../../primitive'
+import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_OPTION) {
@@ -14,27 +14,23 @@ export const optionStyles = {
 
 export type OptionStyles = typeof optionStyles & BoxStyles
 
-export interface OptionProps<V = unknown> extends BoxProps {
-  /** Value represented by the option; rendered as text when there are no children. */
-  value: V
+export type OptionProps<T extends FlexElement = 'div', S extends OptionStyles = OptionStyles> = Merge<BoxProps<T, S>, {
   /** Highlights the option as selected. */
   selected?: ObservableProp<boolean>
   /** Disables the option and applies the disabled style. */
   disabled?: ObservableProp<boolean>
-}
+}>
 
 /**
  * Single selectable row. Renders `children` or the stringified `value`
  * and switches between filled and ghost views based on `selected`.
  */
-export function OptionComponent<V = unknown> ({
-  value,
+export function OptionComponent<T extends FlexElement = 'div', S extends OptionStyles = OptionStyles> ({
   selected,
   disabled,
-  children,
   color = 'neutral',
   ...props
-}: OptionProps<V>) {
+}: OptionProps<T, S>) {
   const styles = useStyles(optionStyles, props.class)
 
   return (
@@ -42,11 +38,9 @@ export function OptionComponent<V = unknown> ({
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'clickable')}
       view={inject(selected, selected => selected ? 'filled' : 'ghost')}
       color={color}
-      {...props}
+      {...props as BoxProps<T, S>}
       class={styles}
-    >
-      {children ?? inject(value, value => String(value))}
-    </Box>
+    />
   )
 }
 

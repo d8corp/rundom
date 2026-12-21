@@ -7,11 +7,7 @@ It is built on [\<Box>](/ui/box) and renders optional content before and after t
 
 | Prop                             | Type                         | Description                                            |
 |----------------------------------|------------------------------|--------------------------------------------------------|
-| [**after**](#before-and-after)   | `JSX.Element`                | Content after the main content, usually an icon        |
-| [**before**](#before-and-after)  | `JSX.Element`                | Content before the main content, usually an icon       |
 | **children**                     | `JSX.Element`                | Main content of the field                              |
-| [**filled**](#filled)            | `ObservableProp<boolean>`    | Marks the field as filled                              |
-| [**label**](#label)              | `ObservableProp<string>`     | Text label rendered inside the field                   |
 | [**size**](#size)                | `ObservableProp<SMLSize>`    | Field size; mapped to a larger box size internally     |
 
 In addition to the props listed above, `<Field>` accepts all [\<Box>](/ui/box) and [\<Flex>](/ui/flex) props such as `color`, `view`, `interact`, `padding` and `gap`, plus the native attributes of the rendered element.
@@ -48,48 +44,6 @@ rundom(
     <Field size='s'>Small field</Field>
     <Field size='m'>Medium field</Field>
     <Field size='l'>Large field</Field>
-  </Flex>
-)
-```
-
-## Label
----
-
-`label` is a text label rendered inside the field.
-The root receives native focus and the [filled](#filled) state, so a theme can style the label for both states.
-For a field that wraps a native input, use [\<Input>](/ui/input):
-
-```tsx
-//! View
-//> label
-//! Code
-import { rundom, Field } from 'rundom'
-
-rundom(<Field label='Name' filled>Jane Doe</Field>)
-```
-
-## Filled
----
-
-`filled` marks the field as filled even without focus.
-The theme can use this state to style the label and the root.
-Use it for static content or a custom control.
-[\<Input>](/ui/input) sets `filled` automatically while its value is not empty:
-
-```tsx
-//! View
-//> filled
-//! Code
-import { rundom, Button, Field, Flex } from 'rundom'
-import { Slot } from 'rune-hub'
-
-const filled = new Slot(() => false)
-const toggleFilled = () => filled.set(!filled.value)
-
-rundom(
-  <Flex vertical gap={8}>
-    <Field label='Name' filled={filled}>Jane Doe</Field>
-    <Button onclick={toggleFilled}>Toggle filled</Button>
   </Flex>
 )
 ```

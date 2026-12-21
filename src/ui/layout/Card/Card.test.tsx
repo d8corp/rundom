@@ -14,7 +14,7 @@ describe('Card', () => {
   it('should render content', () => {
     rundom(<Card>Card content</Card>)
 
-    expect(document.body.innerHTML).toBe('<div style="flex-direction: column;">Card content</div>')
+    expect(document.body.innerHTML).toBe('<div>Card content</div>')
   })
 
   it('should compose with card parts', () => {
@@ -31,6 +31,6 @@ describe('Card', () => {
     )
 
     expect(document.body.innerHTML)
-      .toBe('<div style="flex-direction: column;"><div><span>Preview</span></div><div><div>Title</div><span>Description</span></div></div>')
+      .toBe('<div><div><span>Preview</span></div><div><div>Title</div><span>Description</span></div></div>')
   })
 })

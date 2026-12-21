@@ -8,9 +8,9 @@ import { useStyles } from '../../../../../hooks'
 import type { ObservableProp } from '../../../../../types'
 import { addUiCSS, stringify, use, viewTransition } from '../../../../../utils'
 import { Button } from '../../../../block'
+import { Input, Option, Options } from '../../../../controls'
 import { CloseIcon, SearchIcon } from '../../../../icons'
 import { Divider } from '../../../../inline'
-import { Input, Option, Options } from '../../../../interaction'
 import type { CardProps, CardStyles } from '../../../../layout'
 import { Body, Card } from '../../../../layout'
 import { Header } from '../../../../popup'
@@ -122,14 +122,14 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
             flex
             selected={selected}
             values={searchSlots}
-            children={props => (
+            children={({ props, value }) => (
               <Option vertical align='start' {...props}>
                 <Flex gap={8} align='center'>
-                  <SlotStatus slot={props.value} />
-                  <Text nowrap>{props.value.value.rune.name || '—'}</Text>
+                  <SlotStatus slot={value} />
+                  <Text nowrap>{value.rune.name || '—'}</Text>
                 </Flex>
                 <Description nowrap>
-                  {() => stringify(values.value.get(props.value.value))}
+                  {() => stringify(values.value.get(value))}
                 </Description>
               </Option>
             )}

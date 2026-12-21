@@ -21,8 +21,8 @@ export default function OptionsPage () {
     `Fruit ${values.raw.length + 1}`,
   ])
 
-  const selectedFruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit']
-  const selectedFruit = new Slot<string>(() => 'Banana')
+  const selectedFruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit'] as const
+  const selectedFruit = new Slot<typeof selectedFruits[number]>(() => 'Banana')
 
   const frameworks = ['Angular', 'React', 'Svelte', 'Vue']
   const multipleSelected = new Slot<string[]>(() => ['React', 'Vue'])
@@ -30,8 +30,8 @@ export default function OptionsPage () {
   const lastSelected = new Slot<string | null>(() => 'none')
   const handleSelect = (value: string) => lastSelected.set(value)
 
-  const customValues = ['One', 'Two', 'Three']
-  const customSelected = new Slot<string>(() => 'One')
+  const customValues = ['One', 'Two', 'Three'] as const
+  const customSelected = new Slot<typeof customValues[number]>(() => 'One')
 
   const sizeSelected = new Slot<string | null>(() => null)
 
@@ -44,7 +44,7 @@ export default function OptionsPage () {
 
   const citySelected = new Slot<string>(() => 'paris')
 
-  const manyValues = [...new Array(100_000)].map((_, index) => `Item ${index + 1}`)
+  const manyValues = [...new Array(10_000)].map((_, index) => `Item ${index + 1}`)
 
   const examples: HighlightExamples = {
     values: (
@@ -68,7 +68,7 @@ export default function OptionsPage () {
           selected={selectedFruit}
           style={{ height: '180px', width: '220px' }}
         />
-        <Text>Selected: {() => selectedFruit.value ?? 'none'}</Text>
+        <Text>Selected: {selectedFruit}</Text>
       </Flex>
     ),
     multiple: (
@@ -96,9 +96,9 @@ export default function OptionsPage () {
       <Options
         values={customValues}
         selected={customSelected}
-        children={({ value, ...props }) => (
-          <Option {...props} value={value}>
-            {() => value.value.toUpperCase()}
+        children={({ props, value }) => (
+          <Option {...props}>
+            {value.toUpperCase()}
           </Option>
         )}
         style={{ height: '180px', width: '220px' }}
@@ -132,9 +132,9 @@ export default function OptionsPage () {
           values={cities}
           selected={citySelected}
           key='id'
-          children={({ value, ...props }) => (
-            <Option {...props} value={value}>
-              {() => `${value.value.name}, ${value.value.country}`}
+          children={({ props, value }) => (
+            <Option {...props}>
+              {`${value.name}, ${value.country}`}
             </Option>
           )}
           style={{ height: '180px', width: '220px' }}
@@ -145,6 +145,7 @@ export default function OptionsPage () {
     virtualization: (
       <Options
         values={manyValues}
+        virtual
         style={{ height: '180px', width: '220px' }}
       />
     ),

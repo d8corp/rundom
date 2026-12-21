@@ -1,16 +1,10 @@
 import type { HighlightExamples } from '@docs/ui'
-import { Slot } from 'rune-hub'
 
-import {
-  Button, CopyIcon, Field, Flex, SearchIcon, Text,
-} from '../../../../ui'
+import { CopyIcon, Field, Flex, SearchIcon } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './FieldPage.md'
 
 export default function FieldPage () {
-  const filled = new Slot(() => false)
-  const toggleFilled = () => filled.set(!filled.value)
-
   const examples: HighlightExamples = {
     basic: (
       <Field>Field content</Field>
@@ -22,40 +16,28 @@ export default function FieldPage () {
         <Field size='l'>Large field</Field>
       </Flex>
     ),
-    label: (
-      <Flex vertical gap={8}>
-        <Field label='Name' size='s' filled>Jane Doe</Field>
-        <Field label='Name' filled>Jane Doe</Field>
-        <Field label='Name' size='l' filled>Jane Doe</Field>
-      </Flex>
-    ),
-    filled: (
-      <Flex vertical gap={8}>
-        <Field label='Name' filled={filled}>
-          <Text>Jane Doe</Text>
-        </Field>
-        <Button onclick={toggleFilled}>Toggle filled</Button>
-      </Flex>
-    ),
     beforeAfter: (
       <Flex vertical gap={8}>
-        <Field before={<SearchIcon />} label='Search' filled>
+        <Field>
+          <SearchIcon />
           Components
         </Field>
-        <Field after={<CopyIcon />} label='Copy' filled>
+        <Field>
           rundom
+          <Flex flex />
+          <CopyIcon />
         </Field>
       </Flex>
     ),
     inherited: (
       <Flex vertical gap={8}>
-        <Field view='soft' color='primary' label='Primary' filled>
+        <Field view='soft' color='primary'>
           Primary
         </Field>
-        <Field view='soft' color='danger' label='Danger' filled>
+        <Field view='soft' color='danger'>
           Danger
         </Field>
-        <Field view='dashed' label='Dashed' filled>
+        <Field view='dashed'>
           Dashed
         </Field>
       </Flex>

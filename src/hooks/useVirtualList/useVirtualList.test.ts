@@ -2,26 +2,6 @@ import { useVirtualList } from './useVirtualList'
 
 import { Ref } from '../../utils'
 
-class MockResizeObserver {
-  static instances: MockResizeObserver[] = []
-  callback: ResizeObserverCallback
-  targets: Element[] = []
-
-  constructor (callback: ResizeObserverCallback) {
-    this.callback = callback
-    MockResizeObserver.instances.push(this)
-  }
-
-  observe (target: Element) {
-    this.targets.push(target)
-    this.callback([{ target } as ResizeObserverEntry], this as any)
-  }
-
-  disconnect () {
-    this.targets = []
-  }
-}
-
 const flush = async () => {
   for (let i = 0; i < 10; i++) {
     await Promise.resolve()
@@ -29,10 +9,6 @@ const flush = async () => {
 }
 
 describe('useVirtualList', () => {
-  beforeEach(() => {
-    ;(globalThis as any).ResizeObserver = MockResizeObserver
-  })
-
   it('updates on scroll', async () => {
     const el = document.createElement('div')
 
@@ -45,6 +21,7 @@ describe('useVirtualList', () => {
       itemHeight: 20,
       gap: 0,
       scrollbar: ref,
+      overscan: 0,
     })
 
     await flush()
@@ -75,11 +52,17 @@ describe('useVirtualList', () => {
     Object.defineProperty(el, 'scrollTop', { value: 60, writable: true })
     const ref = new Ref<HTMLElement>(el)
     const list = Array.from({ length: 20 }, (_, i) => i)
-    const { virtualList, scrollIndex } = useVirtualList({ list, itemHeight: 20, scrollbar: ref })
+
+    const { virtualList, scrollIndex } = useVirtualList({
+      list,
+      itemHeight: 20,
+      scrollbar: ref,
+      overscan: 0,
+    })
 
     await flush()
 
-    expect(scrollIndex.raw).toBe(0)
-    expect(virtualList.raw).toEqual([0, 1, 2, 3, 4, 5])
+    expect(scrollIndex.raw).toBe(3)
+    expect(virtualList.raw).toEqual([3, 4, 5, 6, 7, 8])
   })
 })

@@ -95,6 +95,23 @@ export function runNode (target: JSXNode) {
         continue
       }
 
+      if (prop.startsWith('ref:')) {
+        const val = observablePropToStaticOrReactive(target.props[prop])
+        const key = prop.slice(4) as keyof typeof element
+
+        if (typeof val !== 'function') {
+          // @ts-expect-error TODO: Check it
+          element[key] = val
+        } else {
+          new RDSlot(function refPropEffect () {
+            // @ts-expect-error TODO: Check it
+            element[key] = use(val)
+          }).on()
+        }
+
+        continue
+      }
+
       const value = target.props[prop]
 
       if (prop === 'style') {

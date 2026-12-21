@@ -105,6 +105,10 @@ export const uiMenu: MenuItem[] = [
         children: '<Textarea>',
       },
       {
+        href: '/ui/select',
+        children: '<Select>',
+      },
+      {
         href: '/ui/check-box',
         children: '<CheckBox>',
       },
@@ -146,6 +150,10 @@ export const uiMenu: MenuItem[] = [
   {
     title: 'Feedback',
     children: [
+      {
+        href: '/ui/arrow',
+        children: '<Arrow>',
+      },
       {
         href: '/ui/spin',
         children: '<Spin>',

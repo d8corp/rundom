@@ -1,24 +1,25 @@
 # Box
 
-The `<Box>` component renders a small block or inline element with a filled, soft, surface, dashed, or ghost view.
-It supports multiple semantic colors, sizes, views, shapes, and interactive states.
+The `<Box>` component is the basic surface primitive: a [\<Flex>](/ui/flex) with semantic colors, scale levels, views, shapes, and interaction states.
+It serves as the base for buttons, fields, cards, and other framed components.
 
-| Prop         | Type                                           | Description                                                                                                                        |
-|--------------|------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **class**    | `string \| BoxStyles`                          | Additional CSS class(es) to apply to the root element                                                                              |
-| [**color**](#color) | `ObservableProp<BoxColor>`                     | Sets the box color. Available: `'primary'` (default), `'accent'`, `'neutral'`, `'info'`, `'success'`, `'warning'`, `'danger'`      |
-| [**size**](#size) | `ObservableProp<BoxSize>`                      | Sets the box size. Available: `'xxs'`, `'xs'`, `'s'`, `'m'` (default), `'l'`, `'xl'`, `'xxl'`                                      |
-| [**view**](#view) | `ObservableProp<BoxView>`                      | Sets the visual style. Available: `'filled'` (default), `'soft'`, `'surface'`, `'dashed'`, `'ghost'`                               |
-| [**square**](#square) | `ObservableProp<boolean \| 'left' \| 'right'>` | Renders a square instead of the default rounded shape. `'left'` or `'right'` rounds only one side                                  |
-| [**circle**](#circle) | `ObservableProp<boolean>`                      | Renders a circle                                                                                                                   |
-| [**interact**](#interact) | `ObservableProp<BoxInteract \| undefined>`     | Enables an interactive state. Available: `'hoverable'`, `'clickable'`, `'disabled'`                                               |
+| Prop | Type | Description |
+|------|------|-------------|
+| [**circle**](#circle) | `ObservableProp<boolean>` | Renders a circle (default: `false`) |
+| **class** | `string \| BoxStyles` | Additional CSS class(es) or style overrides for the root element |
+| [**color**](#color) | `ObservableProp<BoxColor>` | Sets the semantic color. Available: `'neutral'` (default), `'primary'`, `'accent'`, `'info'`, `'success'`, `'warning'`, `'danger'` |
+| [**interact**](#interact) | `ObservableProp<BoxInteract \| undefined>` | Controls interaction. Available: `'auto'` (default), `'hoverable'`, `'clickable'`, `'disabled'`, `'none'` |
+| [**level**](#level) | `ObservableProp<BoxLevel>` | Selects the scale level. Available: `'inline'`, `'content'` (default), `'block'`, `'container'` |
+| [**size**](#size) | `ObservableProp<BoxSize>` | Selects the size step within the level. Available: `'s'`, `'m'` (default), `'l'` |
+| [**square**](#square) | `ObservableProp<boolean \| 'left' \| 'right'>` | Removes the extra horizontal padding to keep the box compact, or removes it on the `'left'`/`'right'` side only (default: `false`) |
+| [**view**](#view) | `ObservableProp<BoxView>` | Sets the visual style. Available: `'filled'`, `'soft'` (default), `'surface'`, `'dashed'`, `'ghost'` |
 
 In addition to the props listed above, `<Box>` accepts all standard element attributes such as `id`, `title`, and event handlers, as well as the layout props inherited from `<Flex>`.
 
 ## Basic usage
 ---
 
-By default, `<Box>` renders with the `filled` view, the `primary` color, and the `'m'` size:
+By default, `<Box>` renders with the `soft` view, the `neutral` color, the `'content'` level, and the `'m'` size:
 
 ```tsx
 //! View
@@ -41,8 +42,8 @@ rundom(
 
 Use the `view` prop to change the visual style of the box:
 
-- `'filled'` (default): a solid semantic background.
-- `'soft'`: a tinted background with a matching border and text.
+- `'filled'`: a solid semantic background with contrasting text.
+- `'soft'` (default): a tinted background with a matching border and text.
 - `'surface'`: a neutral background with a subtle border, intended for cards and inputs.
 - `'dashed'`: a transparent background with a dashed border.
 - `'ghost'`: a transparent background with no visible border.
@@ -67,10 +68,137 @@ rundom(
 The `surface` view ignores the background of the semantic color and only uses the color for hover and focus borders.
 It is the view used by inputs and other neutral containers.
 
+## Color
+---
+
+Use the `color` prop to give the box a semantic meaning:
+
+- `'neutral'` (default): neutral surfaces and regular content.
+- `'primary'`: primary actions and emphasis.
+- `'accent'`: highlighted or promoted elements.
+- `'info'`: informational elements.
+- `'success'`: positive and confirming states.
+- `'warning'`: cautionary states.
+- `'danger'`: destructive actions and errors.
+
+The color affects the text, border, and background depending on the `view`.
+The `surface` view keeps a neutral background and uses the color only for hover and active borders.
+
+```tsx
+//! View
+//> color
+//! Code
+import { rundom, Box, Flex } from 'rundom'
+
+const colors = ['neutral', 'primary', 'accent', 'info', 'success', 'warning', 'danger'] as const
+
+rundom(
+  <Flex vertical gap={8}>
+    <Flex gap={8} wrap>
+      filled:
+      {colors.map(color => (
+        <Box view='filled' interact='clickable' color={color}>{color}</Box>
+      ))}
+    </Flex>
+    <Flex gap={8} wrap>
+      soft:
+      {colors.map(color => (
+        <Box view='soft' interact='clickable' color={color}>{color}</Box>
+      ))}
+    </Flex>
+    <Flex gap={8} wrap>
+      surface:
+      {colors.map(color => (
+        <Box view='surface' interact='clickable' color={color}>{color}</Box>
+      ))}
+    </Flex>
+    <Flex gap={8} wrap>
+      dashed:
+      {colors.map(color => (
+        <Box view='dashed' interact='clickable' color={color}>{color}</Box>
+      ))}
+    </Flex>
+    <Flex gap={8} wrap>
+      ghost:
+      {colors.map(color => (
+        <Box view='ghost' interact='clickable' color={color}>{color}</Box>
+      ))}
+    </Flex>
+  </Flex>
+)
+```
+
+## Level
+---
+
+Use the `level` prop to choose the scale role of the box:
+
+- `'inline'`: compact elements that live inside text or controls, such as badges, chips, and inner indicators.
+- `'content'` (default): regular content blocks and controls.
+- `'block'`: larger, more prominent blocks and controls.
+- `'container'`: the largest scale for containers and display-level elements.
+
+Together with `size`, `level` selects one scale step from the theme, which sets the dimensions, font size, line height, padding, gap, and corner radius.
+Every level supports all three sizes: use `level` to express the role and `size` to adjust it within that role.
+
+```tsx
+//! View
+//> level
+//! Code
+import { rundom, Box, Flex } from 'rundom'
+
+rundom(
+  <Flex gap={8} align='center' wrap>
+    <Box level='container'>
+      container
+      <Box level='block'>
+        block
+        <Box level='content'>
+          content
+          <Box level='inline'>inline</Box>
+        </Box>
+      </Box>
+    </Box>
+  </Flex>
+)
+```
+
+## Size
+---
+
+Use the `size` prop to pick a step within the current `level`:
+
+- `'s'`: the smallest step.
+- `'m'` (default): the middle step.
+- `'l'`: the largest step.
+
+Changing the size updates the box's dimensions, typography, spacing, and corner radius together.
+
+```tsx
+//! View
+//> size
+//! Code
+import { rundom, Box, Flex } from 'rundom'
+
+rundom(
+  <Flex gap={16} align='center' wrap>
+    <Box size='s'>s</Box>
+    <Box size='m'>m</Box>
+    <Box size='l'>l</Box>
+  </Flex>
+)
+```
+
 ## Interact
 ---
 
-Set `interact` to add a hover or click effect to the box, or to disable it:
+The `interact` prop controls hover, click, and disabled feedback:
+
+- `'auto'` (default): behaves like `'clickable'` when an `onclick` handler is passed or the element is `'a'`; otherwise no interaction style is added.
+- `'hoverable'`: adds hover feedback without a pointer cursor.
+- `'clickable'`: adds a pointer cursor and hover and active feedback.
+- `'disabled'`: blocks pointer interaction and fades the box while keeping its shape and view.
+- `'none'`: disables the built-in interaction styles without blocking the element itself.
 
 ```tsx
 //! View
@@ -80,6 +208,14 @@ import { rundom, Box, Flex } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
+    <Flex gap={8} wrap>
+      none:
+      <Box interact='none' view='filled'>filled</Box>
+      <Box interact='none' view='soft'>soft</Box>
+      <Box interact='none' view='surface'>surface</Box>
+      <Box interact='none' view='dashed'>dashed</Box>
+      <Box interact='none' view='ghost'>ghost</Box>
+    </Flex>
     <Flex gap={8} wrap>
       hoverable:
       <Box interact='hoverable' view='filled'>filled</Box>
@@ -108,85 +244,20 @@ rundom(
 )
 ```
 
-The `disabled` state blocks pointer interaction and fades the box while keeping its shape and view.
-
-## Color
----
-
-Use the `color` prop to set the semantic color of the box:
+With the default `'auto'` mode, pass `onclick` to make the box clickable automatically:
 
 ```tsx
 //! View
-//> color
+//> interactAuto
 //! Code
 import { rundom, Box, Flex } from 'rundom'
 
-rundom(
-  <Flex vertical gap={8}>
-    <Flex gap={8} wrap>
-      filled:
-      <Box view='filled' interact='clickable' color='primary'>primary</Box>
-      <Box view='filled' interact='clickable' color='accent'>accent</Box>
-      <Box view='filled' interact='clickable' color='neutral'>neutral</Box>
-      <Box view='filled' interact='clickable' color='info'>info</Box>
-      <Box view='filled' interact='clickable' color='success'>success</Box>
-      <Box view='filled' interact='clickable' color='warning'>warning</Box>
-      <Box view='filled' interact='clickable' color='danger'>danger</Box>
-    </Flex>
-    <Flex gap={8} wrap>
-      soft:
-      <Box view='soft' interact='clickable' color='primary'>primary</Box>
-      <Box view='soft' interact='clickable' color='accent'>accent</Box>
-      <Box view='soft' interact='clickable' color='neutral'>neutral</Box>
-      <Box view='soft' interact='clickable' color='info'>info</Box>
-      <Box view='soft' interact='clickable' color='success'>success</Box>
-      <Box view='soft' interact='clickable' color='warning'>warning</Box>
-      <Box view='soft' interact='clickable' color='danger'>danger</Box>
-    </Flex>
-    <Flex gap={8} wrap>
-      dashed:
-      <Box view='dashed' interact='clickable' color='primary'>primary</Box>
-      <Box view='dashed' interact='clickable' color='accent'>accent</Box>
-      <Box view='dashed' interact='clickable' color='neutral'>neutral</Box>
-      <Box view='dashed' interact='clickable' color='info'>info</Box>
-      <Box view='dashed' interact='clickable' color='success'>success</Box>
-      <Box view='dashed' interact='clickable' color='warning'>warning</Box>
-      <Box view='dashed' interact='clickable' color='danger'>danger</Box>
-    </Flex>
-    <Flex gap={8} wrap>
-      ghost:
-      <Box view='ghost' interact='clickable' color='primary'>primary</Box>
-      <Box view='ghost' interact='clickable' color='accent'>accent</Box>
-      <Box view='ghost' interact='clickable' color='neutral'>neutral</Box>
-      <Box view='ghost' interact='clickable' color='info'>info</Box>
-      <Box view='ghost' interact='clickable' color='success'>success</Box>
-      <Box view='ghost' interact='clickable' color='warning'>warning</Box>
-      <Box view='ghost' interact='clickable' color='danger'>danger</Box>
-    </Flex>
-  </Flex>
-)
-```
-
-## Size
----
-
-Use the `size` prop to control the box size:
-
-```tsx
-//! View
-//> size
-//! Code
-import { rundom, Box, Flex } from 'rundom'
+const handleClick = () => alert('Box clicked')
 
 rundom(
-  <Flex gap={16} align='center' wrap>
-    <Box size='xxs'>xxs</Box>
-    <Box size='xs'>xs</Box>
-    <Box size='s'>s</Box>
-    <Box size='m'>m</Box>
-    <Box size='l'>l</Box>
-    <Box size='xl'>xl</Box>
-    <Box size='xxl'>xxl</Box>
+  <Flex gap={8} align='center' wrap>
+    <Box onclick={handleClick}>With onclick</Box>
+    <Box>Without onclick</Box>
   </Flex>
 )
 ```
@@ -194,7 +265,11 @@ rundom(
 ## Square
 ---
 
-Set `square` to `true` to render a square instead of the default rounded shape:
+Use `square` to remove the extra horizontal padding and keep the box compact, which is handy for icon-only boxes:
+
+- `true`: uses the same padding on all sides.
+- `'left'`: removes the extra padding on the left side only.
+- `'right'`: removes the extra padding on the right side only.
 
 ```tsx
 //! View
@@ -203,14 +278,12 @@ Set `square` to `true` to render a square instead of the default rounded shape:
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
-  <Flex gap={16} align='center' wrap>
-    <Box square size='xxs'>1</Box>
-    <Box square size='xs'>1</Box>
-    <Box square size='s'>1</Box>
-    <Box square size='m'>1</Box>
-    <Box square size='l'>1</Box>
-    <Box square size='xl'>1</Box>
-    <Box square size='xxl'>1</Box>
+  <Flex gap={8} align='center' wrap>
+    <Box square size='s'>s</Box>
+    <Box square size='m'>m</Box>
+    <Box square size='l'>l</Box>
+    <Box square='left' size='m'>left</Box>
+    <Box square='right' size='m'>right</Box>
   </Flex>
 )
 ```
@@ -218,7 +291,10 @@ rundom(
 ## Circle
 ---
 
-Set `circle` to `true` to render a circle:
+Use `circle` to give the box fully rounded corners:
+
+- `circle` alone makes a pill-shaped box.
+- `circle` with `square` makes a circle.
 
 ```tsx
 //! View
@@ -227,14 +303,12 @@ Set `circle` to `true` to render a circle:
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
-  <Flex gap={16} align='center' wrap>
-    <Box circle square size='xxs'>1</Box>
-    <Box circle square size='xs'>1</Box>
+  <Flex gap={8} align='center' wrap>
     <Box circle square size='s'>1</Box>
     <Box circle square size='m'>1</Box>
     <Box circle square size='l'>1</Box>
-    <Box circle square size='xl'>1</Box>
-    <Box circle square size='xxl'>1</Box>
+    <Box circle size='m'>pill</Box>
+    <Box circle size='l'>pill</Box>
   </Flex>
 )
 ```
@@ -242,7 +316,8 @@ rundom(
 ## Radiobox
 ---
 
-Combine `circle` with `view='soft'` to create a radiobutton-like element. Nest a smaller circle inside to show a selected state:
+Combine `circle` with `view='soft'` to create a radiobutton-like element.
+Nest a smaller circle with `level='inline'` inside to show a selected state:
 
 ```tsx
 //! View
@@ -254,7 +329,7 @@ rundom(
   <Flex gap={8} align='center'>
     <Box interact='clickable' circle view='soft' size='s' />
     <Box interact='clickable' circle view='soft' size='s'>
-      <Box circle size='xxs' />
+      <Box circle level='inline' size='s' />
     </Box>
   </Flex>
 )
@@ -263,7 +338,8 @@ rundom(
 ## Checkbox
 ---
 
-Use a soft box to create a checkbox-like element. Add an icon or a filled inner box to represent checked states:
+Use a soft box to create a checkbox-like element.
+Add an icon or a small inner box with `level='inline'` to represent checked states:
 
 ```tsx
 //! View
@@ -275,7 +351,7 @@ rundom(
   <Flex gap={8} align='center'>
     <Box interact='clickable' view='soft' size='s' />
     <Box interact='clickable' view='soft' size='s'>
-      <Box size='xxs' />
+      <Box level='inline' size='s' />
     </Box>
     <Box interact='clickable' view='soft' square size='s'>
       <CheckIcon stroke-width='4' />
@@ -290,31 +366,32 @@ rundom(
 ## Toggle
 ---
 
-Use a rounded box with two nested circles to build a toggle switch. Alternate a filled inner circle with a ghost one to represent the off and on states:
+Use a rounded box with two nested circles to build a toggle switch.
+Alternate a filled inner circle with a ghost one to represent the off and on states:
 
 ```tsx
 //! View
 //> toggle
 //! Code
-import { rundom, Box, Flex, CheckIcon } from 'rundom'
+import { rundom, Box, Flex } from 'rundom'
 
 rundom(
   <Flex gap={8} align='center' wrap>
-    <Box circle interact='clickable' view='soft' size='s'>
-      <Box size='xs' circle />
-      <Box size='xs' view='ghost' />
-    </Box>
     <Box circle interact='clickable' size='s'>
-      <Box size='xs' view='ghost' />
-      <Box size='xs' circle style={{ background: '#fff' }} />
+      <Box level='inline' size='m' circle view='surface' />
+      <Box level='inline' size='m' view='ghost' />
+    </Box>
+    <Box circle interact='clickable' color='primary' size='s'>
+      <Box level='inline' size='m' view='ghost' />
+      <Box level='inline' size='m' circle view='surface' color='primary' />
     </Box>
     <Box circle color='danger' interact='clickable' view='soft' size='s'>
-      <Box size='xs' circle color='danger' />
-      <Box size='xs' view='ghost' />
+      <Box level='inline' size='m' circle color='danger' />
+      <Box level='inline' size='m' view='ghost' />
     </Box>
     <Box circle color='danger' interact='clickable' size='s'>
-      <Box size='xs' view='ghost' />
-      <Box size='xs' circle color='danger' style={{ background: '#fff' }} />
+      <Box level='inline' size='m' view='ghost' />
+      <Box level='inline' size='m' circle color='danger' style={{ background: '#fff' }} />
     </Box>
     <Box circle interact='clickable' view='soft' square>
       <Box size='s' circle />
@@ -333,36 +410,36 @@ rundom(
 
 The default styles of `<Box>` come from the theme and are configured with environment variables:
 
-| Variable                     | Description                                              |
-|------------------------------|----------------------------------------------------------|
-| `RD_THEME_BOX`               | CSS of the component that is added to the page           |
-| `RD_THEME_BOX__ROOT`         | Class name(s) of the root element, always applied        |
-| `RD_THEME_BOX__PRIMARY`      | Class name(s) applied when `color` is `'primary'`        |
-| `RD_THEME_BOX__ACCENT`       | Class name(s) applied when `color` is `'accent'`         |
-| `RD_THEME_BOX__NEUTRAL`      | Class name(s) applied when `color` is `'neutral'`        |
-| `RD_THEME_BOX__INFO`         | Class name(s) applied when `color` is `'info'`           |
-| `RD_THEME_BOX__SUCCESS`      | Class name(s) applied when `color` is `'success'`        |
-| `RD_THEME_BOX__WARNING`      | Class name(s) applied when `color` is `'warning'`        |
-| `RD_THEME_BOX__DANGER`       | Class name(s) applied when `color` is `'danger'`         |
-| `RD_THEME_BOX__SQUARE`       | Class name(s) applied when `square` is `true`            |
-| `RD_THEME_BOX__SQUARE_LEFT`  | Class name(s) applied when `square` is `'left'`          |
-| `RD_THEME_BOX__SQUARE_RIGHT` | Class name(s) applied when `square` is `'right'`         |
-| `RD_THEME_BOX__CIRCLE`       | Class name(s) applied when `circle` is `true`            |
-| `RD_THEME_BOX__XXS`          | Class name(s) applied when `size` is `'xxs'`             |
-| `RD_THEME_BOX__XS`           | Class name(s) applied when `size` is `'xs'`              |
-| `RD_THEME_BOX__S`            | Class name(s) applied when `size` is `'s'`               |
-| `RD_THEME_BOX__M`            | Class name(s) applied when `size` is `'m'`               |
-| `RD_THEME_BOX__L`            | Class name(s) applied when `size` is `'l'`               |
-| `RD_THEME_BOX__XL`           | Class name(s) applied when `size` is `'xl'`              |
-| `RD_THEME_BOX__XXL`          | Class name(s) applied when `size` is `'xxl'`             |
-| `RD_THEME_BOX__FILLED`       | Class name(s) applied when `view` is `'filled'`          |
-| `RD_THEME_BOX__SOFT`         | Class name(s) applied when `view` is `'soft'`            |
-| `RD_THEME_BOX__SURFACE`      | Class name(s) applied when `view` is `'surface'`         |
-| `RD_THEME_BOX__GHOST`        | Class name(s) applied when `view` is `'ghost'`           |
-| `RD_THEME_BOX__DASHED`       | Class name(s) applied when `view` is `'dashed'`          |
-| `RD_THEME_BOX__HOVERABLE`    | Class name(s) applied when `interact` is `'hoverable'`   |
-| `RD_THEME_BOX__CLICKABLE`    | Class name(s) applied when `interact` is `'clickable'`   |
-| `RD_THEME_BOX__DISABLED`     | Class name(s) applied when `interact` is `'disabled'`    |
+| Variable | Description |
+|----------|-------------|
+| `RD_THEME_BOX` | CSS of the component that is added to the page |
+| `RD_THEME_BOX__ROOT` | Class name(s) of the root element, always applied |
+| `RD_THEME_BOX__PRIMARY` | Class name(s) applied when `color` is `'primary'` |
+| `RD_THEME_BOX__ACCENT` | Class name(s) applied when `color` is `'accent'` |
+| `RD_THEME_BOX__NEUTRAL` | Class name(s) applied when `color` is `'neutral'` |
+| `RD_THEME_BOX__INFO` | Class name(s) applied when `color` is `'info'` |
+| `RD_THEME_BOX__SUCCESS` | Class name(s) applied when `color` is `'success'` |
+| `RD_THEME_BOX__WARNING` | Class name(s) applied when `color` is `'warning'` |
+| `RD_THEME_BOX__DANGER` | Class name(s) applied when `color` is `'danger'` |
+| `RD_THEME_BOX__FILLED` | Class name(s) applied when `view` is `'filled'` |
+| `RD_THEME_BOX__SOFT` | Class name(s) applied when `view` is `'soft'` |
+| `RD_THEME_BOX__SURFACE` | Class name(s) applied when `view` is `'surface'` |
+| `RD_THEME_BOX__DASHED` | Class name(s) applied when `view` is `'dashed'` |
+| `RD_THEME_BOX__GHOST` | Class name(s) applied when `view` is `'ghost'` |
+| `RD_THEME_BOX__INLINE` | Class name(s) applied when `level` is `'inline'` |
+| `RD_THEME_BOX__CONTENT` | Class name(s) applied when `level` is `'content'` |
+| `RD_THEME_BOX__BLOCK` | Class name(s) applied when `level` is `'block'` |
+| `RD_THEME_BOX__CONTAINER` | Class name(s) applied when `level` is `'container'` |
+| `RD_THEME_BOX__S` | Class name(s) applied when `size` is `'s'` |
+| `RD_THEME_BOX__M` | Class name(s) applied when `size` is `'m'` |
+| `RD_THEME_BOX__L` | Class name(s) applied when `size` is `'l'` |
+| `RD_THEME_BOX__SQUARE` | Class name(s) applied when `square` is `true` |
+| `RD_THEME_BOX__SQUARE_LEFT` | Class name(s) applied when `square` is `'left'` |
+| `RD_THEME_BOX__SQUARE_RIGHT` | Class name(s) applied when `square` is `'right'` |
+| `RD_THEME_BOX__CIRCLE` | Class name(s) applied when `circle` is `true` |
+| `RD_THEME_BOX__HOVERABLE` | Class name(s) applied when `interact` is `'hoverable'` |
+| `RD_THEME_BOX__CLICKABLE` | Class name(s) applied when `interact` is `'clickable'` |
+| `RD_THEME_BOX__DISABLED` | Class name(s) applied when `interact` is `'disabled'` |
 
 ### Replacing the component
 
@@ -382,6 +459,6 @@ export function Box (props: BoxProps) {
 ## What's Next?
 ---
 
-- Learn about [\<Divider>](/ui/divider) for visual separation
-- Explore the [\<Link>](/ui/link) for hyperlinks
-- Discover available [\<Icons>](/ui/icons) for visual elements
+- Learn about [\<Flex>](/ui/flex) for layout and spacing
+- Explore [\<Button>](/ui/button) and [\<Field>](/ui/field) for components built on Box
+- Discover available [\<Icons>](/ui/icons) for icon-only boxes

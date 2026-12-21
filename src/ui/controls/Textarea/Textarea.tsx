@@ -1,43 +1,74 @@
+import { classes } from 'html-classes'
 import SyncTimer from 'sync-timer'
 
 import { Show } from '../../../components'
 import { useClear, useDebounceSlotEvent, useEffect, useStyles } from '../../../hooks'
-import type { BaseElementProps, HTMLRef, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, injectBoolAttr, RDSlot, Ref, use } from '../../../utils'
-import type { FieldProps, FieldStyles } from '../../block'
-import { Field } from '../../block'
+import type { HTMLRef, Merge, ObservableProp } from '../../../types'
+import type { InjectPxValue } from '../../../utils'
+import {
+  addUiCSS,
+  getSlotEvent,
+  inject,
+  injectAll,
+  injectBoolAttr,
+  injectPx,
+  RDSlot,
+  Ref,
+  use,
+} from '../../../utils'
 import { CloseIcon } from '../../icons'
+import type { BoxProps, BoxStyles } from '../../primitive'
+import { Box } from '../../primitive'
 
-if (import.meta.env?.RD_THEME_INPUT) {
-  addUiCSS(import.meta.env.RD_THEME_INPUT, 'input')
+if (import.meta.env?.RD_THEME_TEXTAREA) {
+  addUiCSS(import.meta.env.RD_THEME_TEXTAREA, 'textarea')
 }
 
-export const inputStyles = {
-  root: import.meta.env?.RD_THEME_INPUT__ROOT,
-  clear: import.meta.env?.RD_THEME_INPUT__CLEAR,
-  input: import.meta.env?.RD_THEME_INPUT__INPUT,
+export const textareaStyles = {
+  root: import.meta.env?.RD_THEME_TEXTAREA__ROOT,
+  clear: import.meta.env?.RD_THEME_TEXTAREA__CLEAR,
+  textarea: import.meta.env?.RD_THEME_TEXTAREA__TEXTAREA,
+  bothResize: import.meta.env?.RD_THEME_TEXTAREA__RESIZE_BOTH,
+  horizontalResize: import.meta.env?.RD_THEME_TEXTAREA__RESIZE_HORIZONTAL,
+  verticalResize: import.meta.env?.RD_THEME_TEXTAREA__RESIZE_VERTICAL,
 }
 
-export type InputStyles = typeof inputStyles & FieldStyles
+export type TextareaStyles = typeof textareaStyles & BoxStyles
 
 /** Options for focusing the input after mount. */
-export interface InputFocusOptions extends FocusOptions {
+export interface TextareaFocusOptions extends FocusOptions {
   /** Delay before focusing, in milliseconds. */
   timeout?: number
 }
 
+export type TextareaResize = 'none' | 'both' | 'horizontal' | 'vertical'
+
 /** Props for `<Input>`: field props plus native input behavior. */
-export type InputProps<T extends string = string, S extends InputStyles = InputStyles> = Merge<FieldProps<'label', S>, {
+export type TextareaProps<T extends string = string, S extends TextareaStyles = TextareaStyles> = Merge<BoxProps<'label', S>, {
   /** Focuses the input after mount; a number or `timeout` delays focusing. */
-  autofocus?: boolean | number | InputFocusOptions
+  autofocus?: boolean | number | TextareaFocusOptions
   /** Shows a clear button while the input has a value. */
   clearable?: ObservableProp<boolean>
+  /** Controls user resizing: `'none'`, `'both'`, `'horizontal'` or `'vertical'`. */
+  resize?: ObservableProp<TextareaResize>
+  /** Width of the textarea; numbers are converted to pixels. */
+  width?: ObservableProp<InjectPxValue>
+  /** Minimum width of the textarea; numbers are converted to pixels. */
+  minWidth?: ObservableProp<InjectPxValue>
+  /** Maximum width of the textarea; numbers are converted to pixels. */
+  maxWidth?: ObservableProp<InjectPxValue>
+  /** Height of the textarea; numbers are converted to pixels. */
+  height?: ObservableProp<InjectPxValue>
+  /** Minimum height of the textarea; numbers are converted to pixels. */
+  minHeight?: ObservableProp<InjectPxValue>
+  /** Maximum height of the textarea; numbers are converted to pixels. */
+  maxHeight?: ObservableProp<InjectPxValue>
   /** Debounces value updates; `true` uses the default delay. */
   debounce?: ObservableProp<boolean | number>
   /** Disables the input and its field interactions; the value is not submitted with the form. */
   disabled?: ObservableProp<boolean>
   /** Reference to the underlying native input. */
-  inputRef?: HTMLRef<'input'>
+  textareaRef?: HTMLRef<'textarea'>
   /** Maximum number of characters the user can enter; forwarded as the native `maxlength` attribute. */
   maxLength?: ObservableProp<string | number>
   /** Native input name used by forms. */
@@ -48,8 +79,6 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
   readonly?: ObservableProp<boolean>
   /** Marks the input as required, so native form validation blocks submission while it is empty. */
   required?: ObservableProp<boolean>
-  /** Native input type, `'text'` by default; changes the browser keyboard, validation and UI. */
-  type?: BaseElementProps<'input'>['type']
   /** Current input value. */
   value?: ObservableProp<T>
   /** Called with the new value after input or debounce. */
@@ -60,31 +89,43 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
  * Text input built on `<Field>` with a clear button, autofocus, debounce, readonly and disabled states.
  * The native `<input>` receives user input; `value` keeps it in sync reactively.
  */
-export function InputComponent<T extends string = '', S extends InputStyles = InputStyles> ({
+export function TextareaComponent<T extends string = '', S extends TextareaStyles = TextareaStyles> ({
   value = new RDSlot<T>(function inputNoValue () { return '' as T }),
-  inputRef = new Ref<HTMLInputElement>(),
+  textareaRef = new Ref<HTMLTextAreaElement>(),
   name,
   placeholder,
   autofocus,
   clearable,
   readonly,
+  resize = 'none',
   disabled,
   required,
   debounce,
   maxLength,
-  type,
+  width,
+  height,
+  minWidth,
+  maxWidth,
+  minHeight,
+  maxHeight,
+  style,
   onChange,
   ...props
-}: InputProps<T, S>) {
+}: TextareaProps<T, S>) {
   if (typeof value === 'string') {
     const defaultValue = value
 
     value = new RDSlot(function inputDefaultValue () { return defaultValue })
   }
 
-  const styles = useStyles(inputStyles, props.class)
+  const styles = useStyles(textareaStyles, props.class)
   const setValue = getSlotEvent(value, onChange)
   const setDebouncedValue = useDebounceSlotEvent(value, setValue, debounce)
+
+  const root = injectAll([
+    styles.root,
+    inject(resize, resize => resize === 'none' ? undefined : styles[`${resize}Resize`]),
+  ], classes)
 
   const handleInput = (e: any) => {
     setDebouncedValue?.(e.target.value)
@@ -92,7 +133,7 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
 
   if (autofocus) {
     const timer = new SyncTimer(() => {
-      inputRef!.value!.focus(typeof autofocus === 'object' ? autofocus : undefined)
+      textareaRef!.value!.focus(typeof autofocus === 'object' ? autofocus : undefined)
     }, typeof autofocus === 'number' ? autofocus : typeof autofocus === 'object' ? autofocus.timeout ?? 0 : 0)
 
     useClear(() => timer.cancel())
@@ -100,7 +141,7 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
 
   useEffect(() => {
     new RDSlot(function inputValueEffect () {
-      inputRef.value!.value = use(value)
+      textareaRef.value!.value = use(value)
     }).on()
   })
 
@@ -120,31 +161,40 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
   )
 
   return (
-    <Field
+    <Box
       element='label'
+      view='surface'
+      level='block'
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'hoverable')}
-      filled={() => Boolean(use(value))}
       {...props}
-      after={[clearContent, props.after]}
-      class={styles}
+      class={{ ...styles, root }}
+      style={{
+        width: injectPx(width),
+        height: injectPx(height),
+        'min-height': injectPx(minHeight),
+        'max-height': injectPx(maxHeight),
+        'min-width': injectPx(minWidth),
+        'max-width': injectPx(maxWidth),
+        ...style,
+      }}
     >
-      <input
+      <textarea
         required={injectBoolAttr(required)}
         readonly={injectBoolAttr(readonly)}
         disabled={injectBoolAttr(disabled)}
-        type={type}
         maxlength={maxLength}
-        value={value}
+        children={value}
         placeholder={placeholder}
         name={name}
-        class={styles.input}
-        ref={inputRef}
+        class={styles.textarea}
+        ref={textareaRef}
         oninput={handleInput}
       />
-    </Field>
+      {clearContent}
+    </Box>
   )
 }
 
-export const Input = import.meta.env?.RD_UI_INPUT
-  ? import.meta.require?.(import.meta.env.RD_UI_INPUT).Input as typeof InputComponent
-  : InputComponent
+export const Textarea = import.meta.env?.RD_UI_TEXTAREA
+  ? import.meta.require?.(import.meta.env.RD_UI_TEXTAREA).Textarea as typeof TextareaComponent
+  : TextareaComponent

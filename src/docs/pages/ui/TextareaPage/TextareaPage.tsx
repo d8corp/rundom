@@ -38,7 +38,7 @@ export default function TextareaPage () {
 
   const examples: HighlightExamples = {
     basic: (
-      <Textarea label='Label' maxHeight={120} />
+      <Textarea label='Label' />
     ),
     size: (
       <Flex vertical gap={8}>

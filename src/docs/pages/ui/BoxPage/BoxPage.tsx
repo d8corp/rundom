@@ -7,6 +7,8 @@ import description from './BoxPage.md'
 const colors = ['neutral', 'primary', 'accent', 'info', 'success', 'warning', 'danger'] as const
 
 export default function BoxPage () {
+  const handleClick = () => alert('Box clicked')
+
   const examples: HighlightExamples = {
     basic: (
       <Flex gap={8} align='center'>
@@ -23,34 +25,6 @@ export default function BoxPage () {
         <Box view='surface'>surface</Box>
         <Box view='dashed'>dashed</Box>
         <Box view='ghost'>ghost</Box>
-      </Flex>
-    ),
-    interact: (
-      <Flex vertical gap={8}>
-        <Flex gap={8} wrap>
-          hoverable:
-          <Box interact='hoverable' view='filled'>filled</Box>
-          <Box interact='hoverable' view='soft'>soft</Box>
-          <Box interact='hoverable' view='surface'>surface</Box>
-          <Box interact='hoverable' view='dashed'>dashed</Box>
-          <Box interact='hoverable' view='ghost'>ghost</Box>
-        </Flex>
-        <Flex gap={8} wrap>
-          clickable:
-          <Box interact='clickable' view='filled'>filled</Box>
-          <Box interact='clickable' view='soft'>soft</Box>
-          <Box interact='clickable' view='surface'>surface</Box>
-          <Box interact='clickable' view='dashed'>dashed</Box>
-          <Box interact='clickable' view='ghost'>ghost</Box>
-        </Flex>
-        <Flex gap={8} wrap>
-          disabled:
-          <Box interact='disabled' view='filled'>filled</Box>
-          <Box interact='disabled' view='soft'>soft</Box>
-          <Box interact='disabled' view='surface'>surface</Box>
-          <Box interact='disabled' view='dashed'>dashed</Box>
-          <Box interact='disabled' view='ghost'>ghost</Box>
-        </Flex>
       </Flex>
     ),
     color: (
@@ -87,86 +61,151 @@ export default function BoxPage () {
         </Flex>
       </Flex>
     ),
+    level: (
+      <Flex gap={8} align='center' wrap>
+        <Box level='container'>
+          container
+          <Box level='block'>
+            block
+            <Box level='content'>
+              content
+              <Box level='inline'>inline</Box>
+            </Box>
+          </Box>
+        </Box>
+      </Flex>
+    ),
     size: (
       <Flex gap={16} align='center' wrap>
-        <Box size='xxs'>xxs</Box>
-        <Box size='xs'>xs</Box>
-        <Box size='s'>s</Box>
-        <Box size='m'>m</Box>
-        <Box size='l'>l</Box>
-        <Box size='xl'>xl</Box>
-        <Box size='xxl'>xxl</Box>
+        <Box size='l' level='container'>
+          container l
+          <Box size='l' level='block'>
+            block
+            <Box size='l' level='content'>
+              content
+              <Box size='l' level='inline'>inline</Box>
+            </Box>
+          </Box>
+        </Box>
+        <Box size='s' level='container'>
+          container s
+          <Box size='s' level='block'>
+            block
+            <Box size='s' level='content'>
+              content
+              <Box size='s' level='inline'>inline</Box>
+            </Box>
+          </Box>
+        </Box>
+      </Flex>
+    ),
+    interact: (
+      <Flex vertical gap={8}>
+        <Flex gap={8} wrap>
+          none:
+          <Box interact='none' view='filled'>filled</Box>
+          <Box interact='none' view='soft'>soft</Box>
+          <Box interact='none' view='surface'>surface</Box>
+          <Box interact='none' view='dashed'>dashed</Box>
+          <Box interact='none' view='ghost'>ghost</Box>
+        </Flex>
+        <Flex gap={8} wrap>
+          hoverable:
+          <Box interact='hoverable' view='filled'>filled</Box>
+          <Box interact='hoverable' view='soft'>soft</Box>
+          <Box interact='hoverable' view='surface'>surface</Box>
+          <Box interact='hoverable' view='dashed'>dashed</Box>
+          <Box interact='hoverable' view='ghost'>ghost</Box>
+        </Flex>
+        <Flex gap={8} wrap>
+          clickable:
+          <Box interact='clickable' view='filled'>filled</Box>
+          <Box interact='clickable' view='soft'>soft</Box>
+          <Box interact='clickable' view='surface'>surface</Box>
+          <Box interact='clickable' view='dashed'>dashed</Box>
+          <Box interact='clickable' view='ghost'>ghost</Box>
+        </Flex>
+        <Flex gap={8} wrap>
+          disabled:
+          <Box interact='disabled' view='filled'>filled</Box>
+          <Box interact='disabled' view='soft'>soft</Box>
+          <Box interact='disabled' view='surface'>surface</Box>
+          <Box interact='disabled' view='dashed'>dashed</Box>
+          <Box interact='disabled' view='ghost'>ghost</Box>
+        </Flex>
+      </Flex>
+    ),
+    interactAuto: (
+      <Flex gap={8} align='center' wrap>
+        <Box onclick={handleClick}>With onclick</Box>
+        <Box>Without onclick</Box>
       </Flex>
     ),
     square: (
-      <Flex gap={16} align='center' wrap>
-        <Box square size='xxs'>1</Box>
-        <Box square size='xs'>1</Box>
-        <Box square size='s'>1</Box>
-        <Box square size='m'>1</Box>
-        <Box square size='l'>1</Box>
-        <Box square size='xl'>1</Box>
-        <Box square size='xxl'>1</Box>
+      <Flex gap={8} align='center' wrap>
+        <Box square size='s'>s</Box>
+        <Box square size='m'>m</Box>
+        <Box square size='l'>l</Box>
+        <Box square='left' size='m'>left</Box>
+        <Box square='right' size='m'>right</Box>
       </Flex>
     ),
     circle: (
-      <Flex gap={16} align='center' wrap>
-        <Box circle square size='xxs'>1</Box>
-        <Box circle square size='xs'>1</Box>
+      <Flex gap={8} align='center' wrap>
         <Box circle square size='s'>1</Box>
         <Box circle square size='m'>1</Box>
         <Box circle square size='l'>1</Box>
-        <Box circle square size='xl'>1</Box>
-        <Box circle square size='xxl'>1</Box>
+        <Box circle size='m'>pill</Box>
+        <Box circle size='l'>pill</Box>
       </Flex>
     ),
     radiobox: (
       <Flex gap={8} align='center'>
-        <Box interact='clickable' circle view='soft' size='s' />
-        <Box interact='clickable' circle view='soft' size='s'>
-          <Box circle size='xxs' />
+        <Box interact='clickable' circle size='s' />
+        <Box interact='clickable' color='primary' circle size='s'>
+          <Box circle level='inline' size='s' view='filled' color='primary' />
         </Box>
       </Flex>
     ),
     checkbox: (
       <Flex gap={8} align='center'>
-        <Box interact='clickable' view='soft' size='s' />
-        <Box interact='clickable' view='soft' size='s'>
-          <Box size='xxs' />
+        <Box interact='clickable' size='s' />
+        <Box interact='clickable' color='primary' size='s'>
+          <Box level='inline' size='s' color='primary' view='filled' />
         </Box>
-        <Box interact='clickable' view='soft' square size='s'>
+        <Box interact='clickable' color='primary' size='s'>
           <CheckIcon stroke-width='4' />
         </Box>
-        <Box interact='clickable' square size='s'>
+        <Box interact='clickable' color='primary' view='filled' size='s'>
           <CheckIcon stroke-width='4' />
         </Box>
       </Flex>
     ),
     toggle: (
       <Flex gap={8} align='center' wrap>
-        <Box circle interact='clickable' size='s'>
-          <Box size='xs' circle view='surface' />
-          <Box size='xs' view='ghost' />
+        <Box square gap={0} circle interact='clickable' size='s'>
+          <Box level='inline' circle view='filled' />
+          <Box level='inline' view='ghost' />
         </Box>
-        <Box circle interact='clickable' color='primary' size='s'>
-          <Box size='xs' view='ghost' />
-          <Box size='xs' circle view='surface' color='primary' />
+        <Box square gap={0} circle interact='clickable' color='primary' view='filled' size='s'>
+          <Box level='inline' view='ghost' />
+          <Box level='inline' circle view='surface' color='primary' />
         </Box>
-        <Box circle color='danger' interact='clickable' view='soft' size='s'>
-          <Box size='xs' circle color='danger' />
-          <Box size='xs' view='ghost' />
+        <Box square gap={0} circle color='danger' interact='clickable' size='s'>
+          <Box level='inline' circle color='danger' view='filled' />
+          <Box level='inline' view='ghost' />
         </Box>
-        <Box circle color='danger' interact='clickable' size='s'>
-          <Box size='xs' view='ghost' />
-          <Box size='xs' circle color='danger' style={{ background: '#fff' }} />
+        <Box square gap={0} circle color='danger' interact='clickable' size='s' view='filled'>
+          <Box level='inline' view='ghost' />
+          <Box level='inline' circle color='danger' view='surface' />
         </Box>
-        <Box circle interact='clickable' view='soft' square>
-          <Box size='s' circle />
+        <Box square gap={0} circle interact='clickable' view='soft'>
+          <Box size='s' circle view='filled' />
           <Box size='s' view='ghost' />
         </Box>
-        <Box circle interact='clickable' square>
+        <Box square gap={0} circle interact='clickable' view='filled' color='primary'>
           <Box size='s' view='ghost' />
-          <Box size='s' circle style={{ background: '#fff' }} />
+          <Box size='s' circle view='surface' />
         </Box>
       </Flex>
     ),

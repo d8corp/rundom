@@ -80,8 +80,19 @@ export interface ElementChildrenProps<T extends ElementTagName> {
   children?: T extends SelfClosingElementTagName ? never : JSXElement
 }
 
+/** @experimental */
+export type RefFieldsProps<T extends ElementTagName> = {
+  [
+  K in keyof GetTagNameElement<T> as K extends string
+    ? GetTagNameElement<T>[K] extends string | number | boolean
+      ? `ref:${K}`
+      : never
+    : never
+  ]?: ObservableProp<GetTagNameElement<T>[K]>
+}
+
 export type JSXIntrinsicElements = {
-  [T in ElementTagName]: BaseElementProps<T> & ElementChildrenProps<T> & HTMLRefProps<T>
+  [T in ElementTagName]: BaseElementProps<T> & ElementChildrenProps<T> & HTMLRefProps<T> & RefFieldsProps<T>
 }
 
 export type HTMLProps<T extends ElementTagName = ElementTagName> = JSXIntrinsicElements[T]
@@ -95,6 +106,13 @@ export class JSXNode <T extends JSXType = JSXType> {
 }
 
 export type Merge<A, B> = B & Omit<A, keyof B>
+
+export type Assign<T extends readonly object[]> =
+  T extends readonly [...infer Rest extends readonly object[], infer Last]
+    ? Merge<Assign<Rest>, Last>
+    : T extends readonly []
+      ? {}
+      : T[number]
 
 export type RDColor = 'primary' | 'accent' | 'secondary' | 'success' | 'warning' | 'danger' | 'disabled'
 export type SMLSize = 's' | 'm' | 'l'

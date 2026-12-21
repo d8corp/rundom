@@ -131,6 +131,11 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'select',
+            component: lazy(() => import('./pages/ui/SelectPage')),
+          },
+          {
+            index: true,
             path: 'description',
             component: lazy(() => import('./pages/ui/DescriptionPage')),
           },
@@ -153,6 +158,11 @@ export const routing = createRouting([
             index: true,
             path: 'dropdown',
             component: lazy(() => import('./pages/ui/DropdownPage')),
+          },
+          {
+            index: true,
+            path: 'arrow',
+            component: lazy(() => import('./pages/ui/ArrowPage')),
           },
           {
             index: true,
