@@ -22,7 +22,7 @@ export default function HomePage () {
             <Box
               circle
               view='filled'
-              level='inline'
+              level='dot'
               size='s'
               data-live
               color={version.includes('alpha') ? 'danger' : version.includes('beta') ? 'warning' : 'success'}

@@ -95,7 +95,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
     <Card size='l' vertical {...props} class={styles.root}>
       <Header>
         <Box level='inline' size='m' color='danger' view='filled' circle interact='clickable' onclick={close}>
-          <CloseIcon size={8} />
+          <CloseIcon />
         </Box>
         <Flex flex justify='center' padding={[0, 24, 0, 0]}>
           Devtools
@@ -123,7 +123,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
             selected={selected}
             values={searchSlots}
             children={({ props, value }) => (
-              <Option vertical align='start' {...props}>
+              <Option gap={0} vertical align='start' {...props}>
                 <Flex gap={8} align='center'>
                   <SlotStatus slot={value} />
                   <Text nowrap>{value.rune.name || '—'}</Text>

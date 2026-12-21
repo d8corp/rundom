@@ -411,7 +411,7 @@ button {
     border-radius: calc(var(--box-size) / 2);
   }
 
-  &_inline.box_s {
+  &_dot.box_s {
     --box-size: 8px;
     --box-line-height: 6px;
     --box-font-size: 6px;
@@ -424,7 +424,8 @@ button {
     }
   }
 
-  &_inline.box_m {
+  &_dot.box_m,
+  &_inline.box_s {
     --box-size: 12px;
     --box-line-height: 8px;
     --box-font-size: 6px;
@@ -433,7 +434,8 @@ button {
     --box-gap: 2px;
   }
 
-  &_inline.box_l,
+  &_dot.box_l,
+  &_inline.box_m,
   &_content.box_s {
     --box-size: 16px;
     --box-line-height: 12px;
@@ -443,6 +445,7 @@ button {
     --box-gap: 2px;
   }
 
+  &_inline.box_l,
   &_block.box_s,
   &_content.box_m {
     --box-size: 24px;
@@ -457,9 +460,9 @@ button {
   &_block.box_m,
   &_content.box_l {
     --box-size: 34px;
-    --box-line-height: 20px;
+    --box-line-height: 24px;
     --box-font-size: 14px;
-    --box-padding: 6px;
+    --box-padding: 4px;
     --box-border-radius: 12px;
     --box-gap: 5px;
   }
@@ -650,6 +653,7 @@ button {
 
 .card {
   padding: 0;
+  gap: 0;
   align-items: stretch;
 
   &.box_s {
@@ -1237,13 +1241,9 @@ h3.title {
     border: none;
     padding: 0;
     font: inherit;
-    width: 100%;
     resize: none;
     field-sizing: content;
     min-height: 1lh;
-    max-height: 100%;
-    min-width: 100%;
-    max-width: 100%;
 
     &:focus {
       outline: none;

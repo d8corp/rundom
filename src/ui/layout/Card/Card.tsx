@@ -41,6 +41,7 @@ export function CardComponent<T extends FlexElement = 'div', S extends CardStyle
   return (
     <Box
       view='surface'
+      level='container'
       {...props as BoxProps<T, S>}
       class={styles}
       style={{

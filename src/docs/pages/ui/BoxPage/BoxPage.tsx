@@ -69,7 +69,10 @@ export default function BoxPage () {
             block
             <Box level='content'>
               content
-              <Box level='inline'>inline</Box>
+              <Box level='inline'>
+                inline
+                <Box level='dot'>dot</Box>
+              </Box>
             </Box>
           </Box>
         </Box>
@@ -83,7 +86,10 @@ export default function BoxPage () {
             block
             <Box size='l' level='content'>
               content
-              <Box size='l' level='inline'>inline</Box>
+              <Box size='l' level='inline'>
+                inline
+                <Box size='l' level='dot'>dot</Box>
+              </Box>
             </Box>
           </Box>
         </Box>
@@ -93,7 +99,10 @@ export default function BoxPage () {
             block
             <Box size='s' level='content'>
               content
-              <Box size='s' level='inline'>inline</Box>
+              <Box size='s' level='inline'>
+                inline
+                <Box size='s' level='dot'>dot</Box>
+              </Box>
             </Box>
           </Box>
         </Box>
@@ -163,7 +172,7 @@ export default function BoxPage () {
       <Flex gap={8} align='center'>
         <Box interact='clickable' circle size='s' />
         <Box interact='clickable' color='primary' circle size='s'>
-          <Box circle level='inline' size='s' view='filled' color='primary' />
+          <Box circle level='dot' size='s' view='filled' color='primary' />
         </Box>
       </Flex>
     ),
@@ -171,7 +180,7 @@ export default function BoxPage () {
       <Flex gap={8} align='center'>
         <Box interact='clickable' size='s' />
         <Box interact='clickable' color='primary' size='s'>
-          <Box level='inline' size='s' color='primary' view='filled' />
+          <Box level='dot' size='s' color='primary' view='filled' />
         </Box>
         <Box interact='clickable' color='primary' size='s'>
           <CheckIcon stroke-width='4' />
@@ -184,20 +193,20 @@ export default function BoxPage () {
     toggle: (
       <Flex gap={8} align='center' wrap>
         <Box square gap={0} circle interact='clickable' size='s'>
-          <Box level='inline' circle view='filled' />
-          <Box level='inline' view='ghost' />
+          <Box level='dot' circle view='filled' />
+          <Box level='dot' view='ghost' />
         </Box>
         <Box square gap={0} circle interact='clickable' color='primary' view='filled' size='s'>
-          <Box level='inline' view='ghost' />
-          <Box level='inline' circle view='surface' color='primary' />
+          <Box level='dot' view='ghost' />
+          <Box level='dot' circle view='surface' color='primary' />
         </Box>
         <Box square gap={0} circle color='danger' interact='clickable' size='s'>
-          <Box level='inline' circle color='danger' view='filled' />
-          <Box level='inline' view='ghost' />
+          <Box level='dot' circle color='danger' view='filled' />
+          <Box level='dot' view='ghost' />
         </Box>
         <Box square gap={0} circle color='danger' interact='clickable' size='s' view='filled'>
-          <Box level='inline' view='ghost' />
-          <Box level='inline' circle color='danger' view='surface' />
+          <Box level='dot' view='ghost' />
+          <Box level='dot' circle color='danger' view='surface' />
         </Box>
         <Box square gap={0} circle interact='clickable' view='soft'>
           <Box size='s' circle view='filled' />

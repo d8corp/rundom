@@ -28,7 +28,6 @@ It supports reactive values, a label, a character limit, a clear button, autofoc
 | EXTEND                             |                                             |                                                                            |
 | [**after**](#before-and-after)     | `JSX.Element`                               | Content after the textarea, usually an icon or action                      |
 | [**before**](#before-and-after)    | `JSX.Element`                               | Content before the textarea, usually an icon                               |
-| [**label**](#label)                | `ObservableProp<string>`                    | Text label rendered inside the field                                       |
 | [**size**](#size)                  | `ObservableProp<SMLSize>`                   | Field size: `'s'`, `'m'` (default) or `'l'`                                |
 | EVENTS                             |                                             |                                                                            |
 | [**onChange**](#onchange)          | `(newValue: string) => void`                | Called with the new value after input or debounce                          |
@@ -67,27 +66,6 @@ rundom(
     <Textarea size='s' />
     <Textarea size='m' />
     <Textarea size='l' />
-  </Flex>
-)
-```
-
-## Label
----
-
-`label` is the [\<Field>](/ui/field) label.
-The field receives native focus and the `filled` state while `value` is not empty, so a theme can style the label for both states:
-
-```tsx
-//! View
-//> label
-//! Code
-import { rundom, Flex, Textarea } from 'rundom'
-
-rundom(
-  <Flex vertical gap={8}>
-    <Textarea size='s' label='Label s' />
-    <Textarea size='m' label='Label m' />
-    <Textarea size='l' label='Label l' />
   </Flex>
 )
 ```

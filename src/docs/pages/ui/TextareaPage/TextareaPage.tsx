@@ -47,13 +47,6 @@ export default function TextareaPage () {
         <Textarea size='l' />
       </Flex>
     ),
-    label: (
-      <Flex vertical gap={8}>
-        <Textarea size='s' placeholder='Label s' />
-        <Textarea size='m' placeholder='Label m' />
-        <Textarea size='l' placeholder='Label l' />
-      </Flex>
-    ),
     value: (
       <Flex vertical gap={8}>
         <Textarea placeholder='Textarea 1' value={textareaValue} />

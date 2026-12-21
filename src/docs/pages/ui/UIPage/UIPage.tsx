@@ -107,9 +107,9 @@ export default function UIPage () {
             <Card vertical class={styles.window}>
               <Header>
                 <Flex gap={6} align='center'>
-                  <Box color='danger' view='filled' circle level='inline' size='m' />
-                  <Box color='warning' view='filled' circle level='inline' size='m' />
-                  <Box color='success' view='filled' circle level='inline' size='m' />
+                  <Box color='danger' view='filled' circle level='dot' />
+                  <Box color='warning' view='filled' circle level='dot' />
+                  <Box color='success' view='filled' circle level='dot' />
                 </Flex>
                 <Flex flex justify='center'>ui-kit.tsx</Flex>
                 <MoonIcon size={13} />
@@ -408,7 +408,7 @@ export default function UIPage () {
           <Card vertical size='l' class={styles.playground}>
             <Header justify='space-between' align='center' class={styles.playgroundHead}>
               <Flex align='center' gap={8}>
-                <Box color='success' level='inline' size='s' view='filled' circle data-live />
+                <Box color='success' level='dot' size='s' view='filled' circle data-live />
                 <Text size='xxs' weight='700' color='dim'>LIVE PREVIEW</Text>
               </Flex>
               <Text size='xxs' weight='600' color='dim'>@rundom/ui</Text>

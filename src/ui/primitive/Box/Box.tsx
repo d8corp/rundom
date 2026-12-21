@@ -11,7 +11,7 @@ export type BoxSize = SMLSize
 export type BoxColor = 'primary' | 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 export type BoxView = 'filled' | 'soft' | 'surface' | 'dashed' | 'ghost'
 export type BoxInteract = 'hoverable' | 'clickable' | 'disabled' | 'auto' | 'none'
-export type BoxLevel = 'container' | 'block' | 'content' | 'inline'
+export type BoxLevel = 'container' | 'block' | 'content' | 'inline' | 'dot'
 
 if (import.meta.env?.RD_THEME_BOX) {
   addUiCSS(import.meta.env.RD_THEME_BOX, 'box')
@@ -37,6 +37,7 @@ export const boxStyles = {
   block: import.meta.env?.RD_THEME_BOX__BLOCK,
   content: import.meta.env?.RD_THEME_BOX__CONTENT,
   inline: import.meta.env?.RD_THEME_BOX__INLINE,
+  dot: import.meta.env?.RD_THEME_BOX__DOT,
   s: import.meta.env?.RD_THEME_BOX__S,
   m: import.meta.env?.RD_THEME_BOX__M,
   l: import.meta.env?.RD_THEME_BOX__L,
