@@ -27,13 +27,13 @@ export default function OptionsPage () {
   const frameworks = ['Angular', 'React', 'Svelte', 'Vue']
   const multipleSelected = new Slot<string[]>(() => ['React', 'Vue'])
 
-  const lastSelected = new Slot<string | null>(() => 'none')
+  const lastSelected = new Slot<string>(() => 'none')
   const handleSelect = (value: string) => lastSelected.set(value)
 
   const customValues = ['One', 'Two', 'Three'] as const
   const customSelected = new Slot<typeof customValues[number]>(() => 'One')
 
-  const sizeSelected = new Slot<string | null>(() => null)
+  const sizeSelected = new Slot<string | undefined>(() => undefined)
 
   const cities: City[] = [
     { id: 'tokyo', name: 'Tokyo', country: 'Japan' },

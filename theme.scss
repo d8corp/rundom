@@ -652,7 +652,7 @@ button {
   padding: 0;
   align-items: stretch;
 
-  &_s {
+  &.box_s {
     & > .header {
       padding: 0 10px;
       min-height: 28px;
@@ -663,7 +663,7 @@ button {
     }
   }
 
-  &_m {
+  &.box_m {
     & > .header {
       padding: 0 12px;
       min-height: 32px;
@@ -674,7 +674,7 @@ button {
     }
   }
 
-  &_l {
+  &.box_l {
     & > .header {
       padding: 0 14px;
       min-height: 38px;

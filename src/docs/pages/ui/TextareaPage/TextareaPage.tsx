@@ -4,7 +4,7 @@ import { Slot } from 'rune-hub'
 import { Show } from '../../../../components'
 import { message } from '../../../../helpers'
 import {
-  Button, CopyIcon, Flex, SearchIcon, Text, Textarea, Toggle,
+  Button, Flex, Text, Textarea, Toggle,
 } from '../../../../ui'
 import { Ref } from '../../../../utils'
 import { MarkdownTemplate } from '../../../templates'
@@ -38,7 +38,7 @@ export default function TextareaPage () {
 
   const examples: HighlightExamples = {
     basic: (
-      <Textarea label='Label' />
+      <Textarea placeholder='Label' />
     ),
     size: (
       <Flex vertical gap={8}>
@@ -49,15 +49,15 @@ export default function TextareaPage () {
     ),
     label: (
       <Flex vertical gap={8}>
-        <Textarea size='s' label='Label s' />
-        <Textarea size='m' label='Label m' />
-        <Textarea size='l' label='Label l' />
+        <Textarea size='s' placeholder='Label s' />
+        <Textarea size='m' placeholder='Label m' />
+        <Textarea size='l' placeholder='Label l' />
       </Flex>
     ),
     value: (
       <Flex vertical gap={8}>
-        <Textarea label='Textarea 1' value={textareaValue} />
-        <Textarea label='Textarea 2' value={textareaValue} />
+        <Textarea placeholder='Textarea 1' value={textareaValue} />
+        <Textarea placeholder='Textarea 2' value={textareaValue} />
       </Flex>
     ),
     placeholder: (
@@ -94,26 +94,24 @@ export default function TextareaPage () {
           maxHeight='calc(var(--box-size) + 5lh)'
         />
         <Textarea
-          label='Resize and max height'
+          placeholder='Resize and max height'
           maxHeight={220}
           resize='vertical'
         />
       </Flex>
     ),
     clearable: (
-      <Textarea clearable label='Clearable' />
+      <Textarea clearable placeholder='Clearable' />
     ),
     beforeAfter: (
       <Textarea
-        after={<CopyIcon />}
-        before={<SearchIcon />}
         placeholder='Search components'
         clearable
       />
     ),
     disabled: (
       <Flex vertical gap={8}>
-        <Textarea label='Name' value='Mike' disabled={isDisabled} />
+        <Textarea placeholder='Name' value='Mike' disabled={isDisabled} />
         <Flex element='label' gap={8}>
           <Toggle checked={isDisabled} />
           disabled
@@ -122,7 +120,7 @@ export default function TextareaPage () {
     ),
     readonly: (
       <Flex vertical gap={8}>
-        <Textarea label='Name' value='Mike' readonly={readonly} />
+        <Textarea placeholder='Name' value='Mike' readonly={readonly} />
         <Flex element='label' gap={8}>
           <Toggle checked={readonly} />
           readonly
@@ -136,7 +134,7 @@ export default function TextareaPage () {
           Show textarea
         </Flex>
         <Show when={autofocus}>
-          <Textarea autofocus={500} label='Focused after 500 ms' />
+          <Textarea autofocus={500} placeholder='Focused after 500 ms' />
         </Show>
       </Flex>
     ),
@@ -148,20 +146,20 @@ export default function TextareaPage () {
     ),
     name: (
       <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-        <Textarea name='name' label='Name' />
+        <Textarea name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
     required: (
       <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-        <Textarea required name='name' label='Name' />
+        <Textarea required name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
     onChange: (
       <Flex vertical gap={8}>
         <Textarea
-          label='Name'
+          placeholder='Name'
           value={() => surname.value ? `${name.value} ${surname.value}` : name.value}
           onChange={updateName}
         />
@@ -179,20 +177,15 @@ export default function TextareaPage () {
       <Textarea
         maxLength={10}
         value={maxLengthValue}
-        label='Max 10 characters'
-        after={(
-          <Text lineHeight='1em'>
-            {() => `${maxLengthValue.value.length}/10`}
-          </Text>
-        )}
+        placeholder='Max 10 characters'
       />
     ),
     inherited: (
       <Flex vertical gap={8}>
-        <Textarea color='danger' label='Danger' value='Mike' />
-        <Textarea view='soft' color='primary' label='Soft Primary' value='Mike' />
-        <Textarea view='soft' color='danger' label='Soft Danger' value='Mike' />
-        <Textarea view='dashed' label='Dashed' value='Mike' />
+        <Textarea color='danger' placeholder='Danger' value='Mike' />
+        <Textarea view='soft' color='primary' placeholder='Soft Primary' value='Mike' />
+        <Textarea view='soft' color='danger' placeholder='Soft Danger' value='Mike' />
+        <Textarea view='dashed' placeholder='Dashed' value='Mike' />
       </Flex>
     ),
   }

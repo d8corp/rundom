@@ -1,8 +1,8 @@
 import { useStyles } from '../../../hooks'
 import type { Merge, ObservableProp, SMLSize } from '../../../types'
 import type { InjectPxValue } from '../../../utils'
-import { addUiCSS, inject, injectPx } from '../../../utils'
-import type { BoxProps, BoxSize, BoxStyles, FlexElement } from '../../primitive'
+import { addUiCSS, injectPx } from '../../../utils'
+import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_CARD) {
@@ -11,16 +11,7 @@ if (import.meta.env?.RD_THEME_CARD) {
 
 export const cardStyles = {
   root: import.meta.env?.RD_THEME_CARD__ROOT,
-  m: import.meta.env?.RD_THEME_CARD__M,
-  s: import.meta.env?.RD_THEME_CARD__S,
-  l: import.meta.env?.RD_THEME_CARD__L,
 }
-
-export const cardSizeMap = {
-  s: 'm',
-  m: 'l',
-  l: 'xl',
-} as const satisfies Record<SMLSize, BoxSize>
 
 export type CardStyles = typeof cardStyles & BoxStyles
 
@@ -40,7 +31,6 @@ export type CardProps<T extends FlexElement = 'div', S extends CardStyles = Card
  * `Content` and `CardTitle`.
  */
 export function CardComponent<T extends FlexElement = 'div', S extends CardStyles = CardStyles> ({
-  size = 'm',
   width,
   height,
   style,
@@ -52,8 +42,7 @@ export function CardComponent<T extends FlexElement = 'div', S extends CardStyle
     <Box
       view='surface'
       {...props as BoxProps<T, S>}
-      size={inject(size, size => cardSizeMap[size])}
-      class={{ ...styles, m: styles.s, l: styles.m, xl: styles.l }}
+      class={styles}
       style={{
         width: injectPx(width),
         height: injectPx(height),

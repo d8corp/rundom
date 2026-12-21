@@ -267,11 +267,6 @@ The default styles of `<Card>` and its parts come from the theme and are configu
 |---------------------------------|------------------------------------------------------|
 | `RD_THEME_CARD`                 | CSS of the card that is added to the page            |
 | `RD_THEME_CARD__ROOT`           | Class name(s) of the card, always applied            |
-| `RD_THEME_CARD__S`              | Applied when `size` is `'s'`                         |
-| `RD_THEME_CARD__M`              | Applied when `size` is `'m'`                         |
-| `RD_THEME_CARD__L`              | Applied when `size` is `'l'`                         |
-| `RD_THEME_CARD__CLICKABLE`      | Applied when `clickable` is `true`                   |
-| `RD_THEME_CARD__HOVERABLE`      | Applied when `hoverable` is `true`                   |
 | `RD_THEME_CARD_HEADER`          | CSS of the header that is added to the page          |
 | `RD_THEME_CARD_HEADER__ROOT`    | Class name(s) of the header, always applied          |
 | `RD_THEME_CARD_PREVIEW`         | CSS of the preview area that is added to the page    |

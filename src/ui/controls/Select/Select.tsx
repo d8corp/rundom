@@ -93,7 +93,7 @@ export type SelectProps<
   searchDebounce?: ObservableProp<boolean | number>
   /** Content shown in the field while nothing is selected. */
   placeholder?: ObservableProp<string>
-  /** Renders the selected value inside the field. */
+  /** Content rendered in the field for the selected value. */
   children?: JSXElement
   /** Extra props forwarded to the inner dropdown. */
   dropdownProps?: SelectDropdownProps<V, T, M, K, E>
@@ -122,11 +122,12 @@ export function SelectComponent<
   multiple,
   selected = new RDSlot(() => (use(multiple) ? [] : undefined)) as ObservableProp<OptionsSelected<ForType<T>, M, K, E>>,
   size = 'm',
-  placeholder,
+  placeholder = 'Select',
   search = '',
   renderOption,
   onSearch,
   debounce,
+  searchDebounce,
   clearable,
   searchable = Boolean(search || onSearch),
   onSelect,
@@ -142,7 +143,7 @@ export function SelectComponent<
   const styles = useStyles(selectStyles, props.class)
   const setSearch = getSlotEvent(search, onSearch)
   const setSelected = getSlotEvent(selected, onSelect)
-  const setDebounceSearch = search ? useDebounceSlotEvent(search, setSearch, debounce) : undefined
+  const setDebounceSearch = useDebounceSlotEvent(search, setSearch, searchDebounce ?? debounce)
   const setOpened = getSlotEvent(opened, onChangeOpened)
 
   const filled = new RDSlot(function selectFilled () {
@@ -150,7 +151,7 @@ export function SelectComponent<
       return Boolean((use(selected) as GetForKey<ForType<T>, K>[]).length)
     }
 
-    return use(selected) !== undefined
+    return use(selected) !== emptyValue
   })
 
   const handleChangeOpened = (opened: boolean) => {
@@ -182,18 +183,16 @@ export function SelectComponent<
     }
   }
 
-  const content = searchable
+  const searchContent = searchable
     ? (
-      <Show when={opened} fallback={renderPlaceholder}>
-        <input
-          ref:value={search}
-          class={styles.input}
-          placeholder={placeholder}
-          oninput={(e: any) => setDebounceSearch?.(e.target.value)}
-        />
-      </Show>
+      <input
+        ref:value={search}
+        class={styles.input}
+        placeholder={placeholder}
+        oninput={(e: any) => setDebounceSearch?.(e.target.value)}
+      />
       )
-    : renderPlaceholder
+    : undefined
 
   const clearContent = inject(clearable, clearable => clearable
     ? (
@@ -229,7 +228,7 @@ export function SelectComponent<
       class={{ ...styles, root: injectAll([styles.root, inject(opened, opened => opened && styles.opened)], classes) }}
     >
       {children}
-      {content}
+      {renderPlaceholder()}
       {clearContent}
       <Arrow
         direction={inject(opened, opened => opened ? 'top' : 'down')}
@@ -250,6 +249,7 @@ export function SelectComponent<
         onSelect={setSelected}
         opened={opened}
         onChangeOpened={handleChangeOpened}
+        before={searchContent}
         children={renderOption}
         class={styles.popover}
         emptyValue={emptyValue}

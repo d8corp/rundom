@@ -107,9 +107,9 @@ export default function UIPage () {
             <Card vertical class={styles.window}>
               <Header>
                 <Flex gap={6} align='center'>
-                  <Box color='danger' view='filled' circle size='xs' />
-                  <Box color='warning' view='filled' circle size='xs' />
-                  <Box color='success' view='filled' circle size='xs' />
+                  <Box color='danger' view='filled' circle level='inline' size='m' />
+                  <Box color='warning' view='filled' circle level='inline' size='m' />
+                  <Box color='success' view='filled' circle level='inline' size='m' />
                 </Flex>
                 <Flex flex justify='center'>ui-kit.tsx</Flex>
                 <MoonIcon size={13} />
@@ -320,16 +320,16 @@ export default function UIPage () {
           >
             <Preview class={styles.atlasPreview}>
               <Flex gap={10} align='center'>
-                <Box view='filled' color='accent' size='xl' circle>
+                <Box view='filled' color='accent' level='container' size='m' circle>
                   <SunIcon size={20} />
                 </Box>
-                <Box view='soft' color='primary' size='xl' circle>
+                <Box view='soft' color='primary' level='container' size='m' circle>
                   <MoonIcon size={20} />
                 </Box>
-                <Box view='dashed' color='success' size='xl' circle>
+                <Box view='dashed' color='success' level='container' size='m' circle>
                   <SearchIcon size={20} />
                 </Box>
-                <Box view='ghost' color='warning' size='xl' circle>
+                <Box view='ghost' color='warning' level='container' size='m' circle>
                   <TerminalIcon size={20} />
                 </Box>
               </Flex>
@@ -408,7 +408,7 @@ export default function UIPage () {
           <Card vertical size='l' class={styles.playground}>
             <Header justify='space-between' align='center' class={styles.playgroundHead}>
               <Flex align='center' gap={8}>
-                <Box color='success' size='xxs' view='filled' circle data-live />
+                <Box color='success' level='inline' size='s' view='filled' circle data-live />
                 <Text size='xxs' weight='700' color='dim'>LIVE PREVIEW</Text>
               </Flex>
               <Text size='xxs' weight='600' color='dim'>@rundom/ui</Text>

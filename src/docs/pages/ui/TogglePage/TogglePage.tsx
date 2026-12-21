@@ -79,7 +79,7 @@ export default function TogglePage () {
           <Flex element='label' gap={8} align='center'><Toggle color='danger' />danger</Flex>
         </Flex>
         <Flex gap={16} align='center' wrap>
-          <Flex element='label' gap={8} align='center'><Toggle size='xs' />xs</Flex>
+          <Flex element='label' gap={8} align='center'><Toggle size='s' />s</Flex>
           <Flex element='label' gap={8} align='center'><Toggle size='m' />m</Flex>
           <Flex element='label' gap={8} align='center'><Toggle size='l' />l</Flex>
         </Flex>

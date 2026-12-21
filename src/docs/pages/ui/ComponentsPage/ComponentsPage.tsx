@@ -255,7 +255,7 @@ export default function ComponentsPage () {
           description: 'Wraps content with an optional label, icon and actions.',
           keywords: 'field input label form before after icon',
           preview: (
-            <Field label='Name' filled size='s' style={{ width: '150px' }}>
+            <Field size='s' style={{ width: '150px' }}>
               Jane Doe
             </Field>
           ),
@@ -291,7 +291,6 @@ export default function ComponentsPage () {
             <Select
               values={['Apple', 'Banana', 'Cherry']}
               selected='Apple'
-              label='Fruit'
               size='s'
               style={{ width: '150px' }}
             />

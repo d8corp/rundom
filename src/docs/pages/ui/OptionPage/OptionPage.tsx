@@ -53,7 +53,7 @@ export default function OptionPage () {
       <Options
         values={values}
         selected={optionsSelected}
-        children={(props, value) => (
+        children={({ props, value }) => (
           <Option {...props}>
             {() => `${icons[value] ?? '•'} ${value}`}
           </Option>

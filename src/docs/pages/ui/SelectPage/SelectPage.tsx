@@ -48,14 +48,14 @@ export default function SelectPage () {
   const examples: HighlightExamples = {
     basic: (
       <Select
-        label='Fruit'
+        placeholder='Pick a fruit'
         values={['Apple', 'Banana', 'Cherry']}
       />
     ),
     clearable: (
       <Select
         clearable
-        label='Fruit'
+        placeholder='Pick a fruit'
         values={['Apple', 'Banana', 'Cherry']}
       />
     ),
@@ -63,22 +63,19 @@ export default function SelectPage () {
       <Select
         values={searchValues}
         search={search}
-        label='Fruit'
+        placeholder='Pick a fruit'
       />
     ),
-    label: (
+    placeholder: (
       <Flex vertical gap={8}>
-        <Select values={fruits} label='Fruit' clearable />
+        <Select values={fruits} clearable />
         <Select values={fruits} placeholder='Pick a fruit' clearable />
-        <Select values={fruits} label='Fruit' placeholder='Pick a fruit' clearable />
-        <Select values={fruits} onSearch={() => {}} label='Fruit' clearable />
-        <Select values={fruits} onSearch={() => {}} placeholder='Pick a fruit' clearable />
-        <Select values={fruits} onSearch={() => {}} label='Fruit' placeholder='Pick a fruit' clearable />
+        <Select values={fruits} onSearch={() => {}} placeholder='Search or pick a fruit' clearable />
       </Flex>
     ),
     multiple: (
       <Flex vertical gap={8} align='start'>
-        <Select onSearch={() => {}} values={frameworks} selected={selectedFrameworks} multiple label='Frameworks' />
+        <Select onSearch={() => {}} values={frameworks} selected={selectedFrameworks} multiple />
         <Text>Selected: {() => selectedFrameworks.value.join(', ') || 'none'}</Text>
       </Flex>
     ),

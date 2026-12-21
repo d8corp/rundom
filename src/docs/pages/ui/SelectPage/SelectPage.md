@@ -1,39 +1,35 @@
 # Select
 
-`<Select>` is a select field built on [\<Field>](/ui/field) and [\<Dropdown>](/ui/dropdown).
+`<Select>` is a select field built on [\<Box>](/ui/box) and [\<Dropdown>](/ui/dropdown).
 The field shows the current selection and opens a dropdown with a search input and an [\<Options>](/ui/options) list.
 
 The search is external: `<Select>` reports the query through `onSearch` and renders the `values` it receives.
 The component never filters or loads anything by itself, so the same API covers local filtering, a remote request, or lazy loading.
 The dropdown clears the query and calls `onSearch` with an empty string every time it opens, so the list can return to its initial state.
 
-**Extends: [\<Field>](/ui/field)**
+**Extends: [\<Box>](/ui/box)**
 
 | Prop                                  | Type                                      | Description                                                       |
 |---------------------------------------|-------------------------------------------|-------------------------------------------------------------------|
-| [**children**](#custom-value-and-rows) | `RenderOption<T>`                        | Replaces the default row renderer                                 |
-| [**dropdownProps**](#dropdown-props)  | `SelectDropdownProps<T, M, K>`            | Extra props forwarded to the inner dropdown                       |
+| [**children**](#custom-value-and-rows) | `JSXElement`                             | Content rendered in the field for the selected value              |
+| [**clearable**](#clearable)           | `ObservableProp<boolean>`                 | Shows a clear button while a value is selected                    |
+| **dropdownProps**                     | `SelectDropdownProps<T, M, K>`            | Extra props forwarded to the inner dropdown                       |
 | [**key**](#custom-value-and-rows)     | `ForKey<T[]>`                             | Option identity: a field name or a function                       |
 | [**multiple**](#multiple-selection)   | `ObservableProp<M>`                       | Allows selecting several values at once                           |
-| [**placeholder**](#label-and-placeholder) | `ObservableProp<string>`              | Text shown in the field while nothing is selected                 |
-| [**renderValue**](#custom-value-and-rows) | `(value: GetForKey<T, K>) => JSXElement` | Renders the selected value inside the field                   |
+| [**placeholder**](#placeholder)       | `ObservableProp<string>`                  | Text shown in the field while nothing is selected                 |
+| [**renderOption**](#custom-value-and-rows) | `RenderOption<T>`                    | Renders every row of the list                                     |
 | [**search**](#search)                 | `ObservableProp<string>`                  | Current query of the search field                                 |
-| [**searchDebounce**](#async-search)   | `ObservableProp<boolean \| number>`       | Debounces the query and `onSearch`; `true` uses the default delay |
-| [**searchPlaceholder**](#searchplaceholder) | `ObservableProp<string>`            | Placeholder of the search field                                   |
-| [**searchProps**](#searchprops)       | `SelectSearchProps`                       | Extra props forwarded to the search input                         |
-| [**selected**](#selected)             | `ObservableProp<GetOptionValue<T, M, K>>` | Selection: a single value, or an array when `multiple` is `true`  |
-| [**values**](#values)                 | `ObservableProp<T[]>`                     | Values to display; every value becomes a row                      |
+| **searchable**                        | `ObservableProp<boolean>`                 | Enables the search input; detected from `search` or `onSearch`    |
+| [**searchDebounce**](#search)         | `ObservableProp<boolean \| number>`       | Debounces the query and `onSearch`; `true` uses the default delay |
+| **selected**                          | `ObservableProp<GetOptionValue<T, M, K>>` | Selection: a single value, or an array when `multiple` is `true`  |
+| **values**                            | `ObservableProp<T[]>`                     | Values to display; every value becomes a row                      |
 | EXTEND                                |                                           |                                                                   |
-| [**after**](#inheritance)             | `JSX.Element`                             | Content after the value; the dropdown arrow is used by default    |
-| [**before**](#inheritance)            | `JSX.Element`                             | Content before the value, usually an icon                         |
-| [**label**](#label-and-placeholder)   | `ObservableProp<string>`                  | Text label rendered inside the field                              |
-| [**size**](#size)                     | `ObservableProp<SMLSize>`                 | Field and row size: `'s'`, `'m'` (default) or `'l'`               |
+| **size**                              | `ObservableProp<SMLSize>`                 | Field and row size: `'s'`, `'m'` (default) or `'l'`               |
 | EVENTS                                |                                           |                                                                   |
 | [**onSearch**](#search)               | `(query: string) => void`                 | Called with the query after typing or debounce                    |
-| [**onSelect**](#selected)             | `SelectOnSelect<T, M, K>`                 | Called after the selection changes                                |
+| **onSelect**                          | `SelectOnSelect<T, M, K>`                 | Called after the selection changes                                |
 
-In addition to the props listed above, `<Select>` accepts the other [\<Field>](/ui/field) props such as `color`, `view` and `interact`, plus the layout props inherited from [\<Box>](/ui/box).
-The field always stays in the filled state, so the label does not overlap the selected value or the placeholder.
+In addition to the props listed above, `<Select>` accepts the other [\<Box>](/ui/box) props such as `color`, `view`, `level` and `interact`, plus the layout props inherited from [\<Flex>](/ui/flex).
 
 ## Basic usage
 ---
@@ -46,7 +42,7 @@ import { rundom, Select } from 'rundom'
 
 rundom(
   <Select
-    label='Fruit'
+    placeholder='Pick a fruit'
     values={['Apple', 'Banana', 'Cherry']}
   />
 )
@@ -64,27 +60,31 @@ import { rundom, Select } from 'rundom'
 rundom(
   <Select
     clearable
-    label='Fruit'
+    placeholder='Pick a fruit'
     values={['Apple', 'Banana', 'Cherry']}
   />
 )
 ```
 
-## renderValue
+## Placeholder
 ---
+
+The `placeholder` is shown while nothing is selected. The default placeholder is `Select`:
 
 ```tsx
 //! View
-//> keyRenderValue
+//> placeholder
 //! Code
-import { rundom, Select } from 'rundom'
+import { rundom, Flex, Select } from 'rundom'
+
+const fruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit', 'Elderberry', 'Fig', 'Grape', 'Kiwi', 'Lemon', 'Mango']
 
 rundom(
-  <Select
-    clearable
-    label='Fruit'
-    values={['Apple', 'Banana', 'Cherry']}
-  />
+  <Flex vertical gap={8}>
+    <Select values={fruits} clearable />
+    <Select values={fruits} placeholder='Pick a fruit' clearable />
+    <Select values={fruits} onSearch={() => {}} placeholder='Search or pick a fruit' clearable />
+  </Flex>
 )
 ```
 
@@ -113,34 +113,85 @@ rundom(
   <Select
     values={searchValues}
     search={search}
-    label='Fruit'
+    placeholder='Pick a fruit'
   />
 )
 ```
 
-## Label and placeholder
+Passing `search` or `onSearch` enables the search input automatically; set `searchable` explicitly to control it yourself.
+Use `searchDebounce` or `debounce` to delay query updates.
+
+## Custom value and rows
 ---
 
-`label` is forwarded to the field and stays visible above the value.
-`placeholder` is shown while nothing is selected:
+By default the field renders the selected values as text and every row as a stringified value.
+Pass `key` when values are objects, `renderOption` to customize the rows and `children` to customize the content shown in the field:
 
 ```tsx
 //! View
-//> label
+//> keyRenderValue
 //! Code
-import { rundom, Flex, Select } from 'rundom'
+import { rundom, Box, CloseIcon, Flex, For, Option, Select, Text } from 'rundom'
+import { Slot } from 'rune-hub'
 
-const fruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit']
+interface City {
+  id: string
+  name: string
+  country: string
+}
+
+const cities: City[] = [
+  { id: 'amsterdam', name: 'Amsterdam', country: 'Netherlands' },
+  { id: 'berlin', name: 'Berlin', country: 'Germany' },
+  { id: 'lisbon', name: 'Lisbon', country: 'Portugal' },
+  { id: 'london', name: 'London', country: 'UK' },
+  { id: 'madrid', name: 'Madrid', country: 'Spain' },
+  { id: 'paris', name: 'Paris', country: 'France' },
+  { id: 'prague', name: 'Prague', country: 'Czechia' },
+  { id: 'rome', name: 'Rome', country: 'Italy' },
+  { id: 'tokyo', name: 'Tokyo', country: 'Japan' },
+  { id: 'vienna', name: 'Vienna', country: 'Austria' },
+]
+
+const cityMap: Record<string, City> = cities.reduce((r, v) => {
+  r[v.id] = v
+
+  return r
+}, {} as Record<string, City>)
+
+const selectedCity = new Slot<string[]>(() => [])
 
 rundom(
-  <Flex vertical gap={8}>
-    <Select values={fruits} label='Fruit' />
-    <Select values={fruits} placeholder='Pick a fruit' />
+  <Flex vertical gap={8} align='start'>
+    <Select
+      values={cities}
+      selected={selectedCity}
+      multiple
+      placeholder='Select City'
+      key='id'
+      searchable
+      clearable
+      renderOption={({ props, value }) => <Option {...props} children={() => value.name} />}
+    >
+      <For of={selectedCity}>
+        {(id) => (
+          <Box gap={2}>
+            {cityMap[id].name}
+            <CloseIcon
+              onclick={e => {
+                e.preventDefault()
+                e.stopPropagation()
+                selectedCity.set(selectedCity.raw.filter(v => v !== id))
+              }}
+            />
+          </Box>
+        )}
+      </For>
+    </Select>
+    <Text>Selected: [{() => selectedCity.value.join(', ')}]</Text>
   </Flex>
 )
 ```
-
-The default placeholder is `Select`. Both props are reactive, so the label or the placeholder can change with the state.
 
 ## Multiple selection
 ---
@@ -159,17 +210,14 @@ const selected = new Slot<string[]>(() => ['React', 'Vue'])
 
 rundom(
   <Flex vertical gap={8} align='start'>
-    <Select values={frameworks} selected={selected} multiple label='Frameworks' />
+    <Select values={frameworks} selected={selected} multiple onSearch={() => {}} />
     <Text>Selected: {() => selected.value.join(', ') || 'none'}</Text>
   </Flex>
 )
 ```
 
 The dropdown stays open in multiple mode, so several rows can be toggled without reopening it.
-The field shows the selected values separated by commas; use [renderValue](#custom-value-and-rows) to change how each value is displayed.
-
-## Inheritance
----
+The field shows the selected values separated by commas; use `children` to change how the selected value is displayed.
 
 ## Theme
 ---

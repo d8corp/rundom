@@ -159,7 +159,7 @@ export default function CheckBoxPage () {
           <Flex element='label' gap={8} align='center'><CheckBox color='danger' />danger</Flex>
         </Flex>
         <Flex gap={16} align='center' wrap>
-          <Flex element='label' gap={8} align='center'><CheckBox size='xs' />xs</Flex>
+          <Flex element='label' gap={8} align='center'><CheckBox size='s' />s</Flex>
           <Flex element='label' gap={8} align='center'><CheckBox view='dashed' />dashed</Flex>
         </Flex>
       </Flex>

@@ -45,12 +45,10 @@ describe('Select', () => {
       <Select
         values={['Apple', 'Banana']}
         selected='Apple'
-        label='Fruit'
         onSearch={query => queries.push(query)}
       />,
     )
 
-    expect(document.body.textContent).toContain('Fruit')
     expect(document.body.textContent).toContain('Apple')
 
     const { card } = await open()
@@ -83,7 +81,7 @@ describe('Select', () => {
 
   it('keeps the selection internally when selected is omitted', async () => {
     rundom(
-      <Select values={['Apple', 'Banana']} label='Fruit' />,
+      <Select values={['Apple', 'Banana']} />,
     )
 
     const { trigger, card } = await open()
@@ -98,7 +96,7 @@ describe('Select', () => {
 
   it('toggles values internally in multiple mode', async () => {
     rundom(
-      <Select values={['Apple', 'Banana']} multiple label='Fruit' />,
+      <Select values={['Apple', 'Banana']} multiple />,
     )
 
     const { trigger, card } = await open()
@@ -142,11 +140,12 @@ describe('Select', () => {
         values={cities}
         selected={selected}
         key='id'
-        children={({ value, props }) => (
+        renderOption={({ value, props }) => (
           <Option {...props}>
             {value.name}
           </Option>
         )}
+        children={() => cities.find(city => city.id === selected.value)?.name}
       />,
     )
 

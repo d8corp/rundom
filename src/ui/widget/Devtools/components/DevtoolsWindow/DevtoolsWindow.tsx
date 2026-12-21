@@ -94,7 +94,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
   return (
     <Card size='l' vertical {...props} class={styles.root}>
       <Header>
-        <Box size='xs' color='danger' view='filled' circle interact='clickable' onclick={close}>
+        <Box level='inline' size='m' color='danger' view='filled' circle interact='clickable' onclick={close}>
           <CloseIcon size={8} />
         </Box>
         <Flex flex justify='center' padding={[0, 24, 0, 0]}>

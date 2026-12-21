@@ -67,7 +67,7 @@ rundom(
 ## Size
 ---
 
-`size` sets the arrow dimensions in pixels. The default is `18`.
+`size` sets the arrow dimensions in pixels. The default is `1em`.
 
 ```tsx
 //! View

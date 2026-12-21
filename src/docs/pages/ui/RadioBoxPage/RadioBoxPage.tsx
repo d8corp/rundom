@@ -140,7 +140,7 @@ export default function RadioBoxPage () {
         </Flex>
         <Flex gap={16} align='center' wrap>
           <Flex element='label' gap={8} align='center'>
-            <RadioBox name='inherited' size='xs' />xs
+            <RadioBox name='inherited' size='s' />s
           </Flex>
           <Flex element='label' gap={8} align='center'>
             <RadioBox name='inherited' view='dashed' />dashed
