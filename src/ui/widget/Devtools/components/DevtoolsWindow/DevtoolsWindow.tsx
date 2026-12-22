@@ -94,7 +94,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
   return (
     <Card size='l' vertical {...props} class={styles.root}>
       <Header>
-        <Box level='inline' size='m' color='danger' view='filled' circle interact='clickable' onclick={close}>
+        <Box level='dot' size='m' color='danger' view='filled' circle interact='clickable' onclick={close}>
           <CloseIcon />
         </Box>
         <Flex flex justify='center' padding={[0, 24, 0, 0]}>
@@ -114,12 +114,13 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
               value={search}
               name='search'
               before={<SearchIcon />}
-              after={<Text lineHeight='1em'>{() => `${searchSlots.value.length} / ${slots.value.size}`}</Text>}
+              after={() => `${searchSlots.value.length} / ${slots.value.size}`}
             />
           </div>
           <Options
             size='l'
             flex
+            virtual
             selected={selected}
             values={searchSlots}
             children={({ props, value }) => (

@@ -4,7 +4,17 @@ import { Slot } from 'rune-hub'
 import { Show } from '../../../../components'
 import { message } from '../../../../helpers'
 import {
-  Button, CopyIcon, Flex, Input, SearchIcon, Text, Toggle,
+  Body,
+  Button,
+  Card,
+  CopyIcon,
+  Description,
+  Divider, Field,
+  Flex,
+  Input, Label,
+  SearchIcon,
+  Text,
+  Toggle,
 } from '../../../../ui'
 import { Ref } from '../../../../utils'
 import { MarkdownTemplate } from '../../../templates'
@@ -143,6 +153,35 @@ export default function InputPage () {
       <Flex vertical gap={8}>
         <Input type='email' placeholder='jane@example.com' />
         <Input type='password' placeholder='Password' />
+      </Flex>
+    ),
+    field: (
+      <Flex gap={16} vertical>
+        <Field>
+          <Label>API Key</Label>
+          <Input placeholder='sk-...' />
+          <Description>Your API key is encrypted and stored securely.</Description>
+        </Field>
+        <Divider />
+        <Card size='l'>
+          <Body vertical>
+            <Flex align='start'>
+              <Flex flex vertical>
+                <Label>API Key</Label>
+                <Description>Your API key is encrypted and stored securely.</Description>
+              </Flex>
+              <Input placeholder='sk-...    ' />
+            </Flex>
+            <Divider />
+            <Flex align='start'>
+              <Flex flex vertical>
+                <Label>API Key</Label>
+                <Description>Your API key is encrypted and stored securely.</Description>
+              </Flex>
+              <Input placeholder='                ' />
+            </Flex>
+          </Body>
+        </Card>
       </Flex>
     ),
     inherited: (

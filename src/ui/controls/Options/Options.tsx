@@ -120,6 +120,8 @@ export interface OptionsProps<
   /** Replaces the default row renderer. */
   children?: RenderOption<V, T, K>
   virtual?: V
+  /** Extra rows rendered above and below the viewport. */
+  overscan?: ObservableProp<number>
 }
 
 /**
@@ -144,6 +146,7 @@ export function OptionsComponent<
   selected = new Slot(() => (use(multiple) ? [] : emptyValue) as OptionsSelected<ForType<T>, M, K, E>),
   onSelect,
   virtual,
+  overscan,
   ...props
 }: OptionsProps<V, T, M, K, E, S>) {
   const styles = useStyles(optionsStyles, props.class)
@@ -181,6 +184,7 @@ export function OptionsComponent<
         gap={inject(size, size => optionGapMap[size])}
         key={key}
         class={styles.options}
+        overscan={overscan}
       >
         {({ data, value, index, key }) => children({
           props: getOptionProps(key),

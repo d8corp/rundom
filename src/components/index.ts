@@ -1,4 +1,5 @@
 export * from './Delay'
+export * from './Dynamic'
 export * from './For'
 export * from './Hide'
 export * from './HubProvider'

@@ -17,5 +17,5 @@ export function SlotStatus ({ slot, ...props }: SlotStatusProps) {
     return errors.value.get(slot) ? 'danger' : ups.value.get(slot) ? 'success' : 'neutral'
   }
 
-  return <Box level='inline' size='s' view='filled' {...props} color={color} circle />
+  return <Box level='dot' size='s' view='filled' {...props} color={color} circle />
 }

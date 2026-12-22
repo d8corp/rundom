@@ -425,6 +425,23 @@ rundom(
 
 Like the other props, it accepts a reactive value.
 
+## Field
+
+```tsx
+//! View
+//> field
+//! Code
+import { rundom, Flex, Input } from 'rundom'
+
+rundom(
+  <Flex vertical gap={8}>
+    <Input size='s' />
+    <Input size='m' />
+    <Input size='l' />
+  </Flex>
+)
+```
+
 ## Inheritance
 ---
 

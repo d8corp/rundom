@@ -1,8 +1,7 @@
-import { useStyles } from '../../../hooks'
-import type { Merge, ObservableProp, SMLSize } from '../../../types'
+import { type HTMLStyleProps, useStyles } from '../../../hooks'
 import { addUiCSS } from '../../../utils'
-import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
-import { Box } from '../../primitive'
+import type { FlexProps, FlexStyles } from '../../primitive'
+import { Flex } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_FIELD) {
   addUiCSS(import.meta.env.RD_THEME_FIELD, 'field')
@@ -12,34 +11,23 @@ export const fieldStyles = {
   root: import.meta.env?.RD_THEME_FIELD__ROOT,
 }
 
-export type FieldStyles = typeof fieldStyles & BoxStyles
+export type FieldStyles = typeof fieldStyles & FlexStyles
 
-/** Props for `<Field>`: box props plus label and side slots. */
-export type FieldProps<T extends FlexElement = 'label', S extends FieldStyles = FieldStyles> = Merge<BoxProps<T, S>, {
-  /** Field size; mapped to a larger box size internally. */
-  size?: ObservableProp<SMLSize>
-}>
+export type FieldProps<
+  T extends keyof HTMLElementTagNameMap = 'div',
+  S extends FieldStyles = FieldStyles,
+> = HTMLStyleProps<T, S>
 
-/**
- * Label-like container for form controls, based on `<Box>`.
- * Composes optional `before`/`after` slots around the main content and a text label.
- */
-export function FieldComponent<T extends keyof HTMLElementTagNameMap = 'label', S extends FieldStyles = FieldStyles> ({
-  children,
-  ...props
-}: FieldProps<T, S>) {
+export function FieldComponent<T extends keyof HTMLElementTagNameMap = 'div', S extends FieldStyles = FieldStyles> (
+  props: FieldProps<T, S>,
+) {
   const styles = useStyles(fieldStyles, props.class)
 
   return (
-    <Box
-      element='label'
-      view='surface'
-      level='block'
-      {...(props as BoxProps<T, S>)}
+    <Flex
+      {...(props as FlexProps)}
       class={styles}
-    >
-      {children}
-    </Box>
+    />
   )
 }
 
