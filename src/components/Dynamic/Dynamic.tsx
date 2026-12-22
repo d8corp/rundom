@@ -2,9 +2,10 @@ import { Slot } from 'rune-hub'
 
 import { parentContext } from '../../constants'
 import type { HTMLStyleProps, Styles } from '../../hooks'
+import { useClear } from '../../hooks'
 import { rundom } from '../../rundom'
 import type { Component, HTMLElementTagName, Merge } from '../../types'
-import { Content, Context, RDSlot } from '../../utils'
+import { append, Content, Context, virtualRemove } from '../../utils'
 
 export type DynamicType = HTMLElementTagName | Component
 
@@ -29,16 +30,23 @@ export function Dynamic<T extends DynamicType = 'div', S extends Styles = Styles
     }
   }
 
-  const context = Context.current
+  const context = Context.nest()
   const content = new Content()
 
-  new RDSlot(() => {
+  const Children = () => {
+    append(parentContext.get(), content)
+    useClear(() => virtualRemove(content))
+  }
+
+  parentContext.set(content, context)
+
+  rundom(function dynamicRender () {
     const Component = Element.get()
 
-    Context.use(() => {
-      rundom(<Component {...props} children={content} />)
-    }, context)
-  }).on()
+    return <Component {...props} children={<Children />} />
+  })
 
-  return <Context.Provider for={parentContext} set={content}>{props.children}</Context.Provider>
+  Context.use(() => {
+    rundom(props.children)
+  }, context)
 }
