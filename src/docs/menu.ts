@@ -46,6 +46,10 @@ export const menu: MenuItem[] = [
         children: '<Hide>',
       },
       {
+        href: '/dynamic',
+        children: '<Dynamic>',
+      },
+      {
         href: '/for',
         children: '<For>',
       },

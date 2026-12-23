@@ -304,6 +304,11 @@ export const routing = createRouting([
             path: 'ref',
             component: lazy(() => import('./pages/main/RefPage')),
           },
+          {
+            index: true,
+            path: 'dynamic',
+            component: lazy(() => import('./pages/main/DynamicPage')),
+          },
         ],
       },
       {
