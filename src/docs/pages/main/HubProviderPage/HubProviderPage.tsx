@@ -1,35 +1,40 @@
 import type { HighlightExamples } from '@docs/ui'
-import { Hub, Slot } from 'rune-hub'
+import { Hub, slot } from 'rune-hub'
 
 import { HubProvider } from '../../../../components'
 import { useAction } from '../../../../hooks'
-import { Button, Flex, Text } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './HubProviderPage.md'
 
-const hub = new Hub()
-
-function Counter () {
-  const count = new Slot(() => 0)
-
-  const increment = useAction(() => {
-    count.value++
-  })
-
-  return (
-    <Flex gap={8} align='center'>
-      <Text>{() => `Count: ${count.value}`}</Text>
-      <Button onclick={increment}>Increment</Button>
-    </Flex>
-  )
-}
-
 export default function HubProviderPage () {
+  const hub = new Hub()
+
+  const count = () => 0
+
+  const increment = () => {
+    slot(count).value++
+  }
+
+  function Counter () {
+    const handleInc = useAction(increment)
+
+    return (
+      <div>
+        <div>Children Hub count: {slot(count)}</div>
+        <button onclick={handleInc}>Increment</button>
+      </div>
+    )
+  }
+
   const examples: HighlightExamples = {
     basic: (
-      <HubProvider hub={hub}>
-        <Counter />
-      </HubProvider>
+      <div>
+        <div>Parent Hub count: {slot(count)}</div>
+        <button onclick={increment}>Increment</button>
+        <HubProvider hub={hub}>
+          <Counter />
+        </HubProvider>
+      </div>
     ),
   }
 

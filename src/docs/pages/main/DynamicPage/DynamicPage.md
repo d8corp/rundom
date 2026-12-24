@@ -38,6 +38,38 @@ rundom(
 )
 ```
 
+## Children
+---
+
+When the `Slot` in `element` changes, the outer element is replaced, but the children stay the same. They are not created again.
+
+Type something into the field, then toggle the frame:
+
+```tsx
+//! View
+//> children
+//! Code
+import { rundom, Dynamic } from 'rundom'
+import { Slot } from 'rune-hub'
+
+const wrapper = new Slot<'div' | 'fieldset'>(() => 'div')
+
+const toggleWrapper = () => {
+  wrapper.set(wrapper.value === 'div' ? 'fieldset' : 'div')
+}
+
+rundom(
+  <>
+    <button onclick={toggleWrapper}>Toggle frame</button>
+    <Dynamic element={wrapper}>
+      <input placeholder='Type something' />
+    </Dynamic>
+  </>
+)
+```
+
+*The text stays in the field, because the field was moved into the new element.*
+
 ## Element
 ---
 
@@ -131,38 +163,6 @@ rundom(
 ```
 
 The component receives the other props of `<Dynamic>` and decides where to put `children`.
-
-## Children
----
-
-When the `Slot` in `element` changes, the outer element is replaced, but the children stay the same. They are not created again.
-
-Type something into the field, then toggle the frame:
-
-```tsx
-//! View
-//> children
-//! Code
-import { rundom, Dynamic } from 'rundom'
-import { Slot } from 'rune-hub'
-
-const wrapper = new Slot<'div' | 'fieldset'>(() => 'div')
-
-const toggleWrapper = () => {
-  wrapper.set(wrapper.value === 'div' ? 'fieldset' : 'div')
-}
-
-rundom(
-  <>
-    <button onclick={toggleWrapper}>Toggle frame</button>
-    <Dynamic element={wrapper}>
-      <input placeholder='Type something' />
-    </Dynamic>
-  </>
-)
-```
-
-*The text stays in the field, because the field was moved into the new element.*
 
 ## What's Next?
 ---

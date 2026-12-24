@@ -17,29 +17,36 @@ Create a hub and pass it to the provider. Slots created while the children rende
 //! View
 //> basic
 //! Code
-import { rundom, HubProvider, useAction, Flex, Button, Text } from 'rundom'
-import { Hub, Slot } from 'rune-hub'
+import { rundom, HubProvider, useAction } from 'rundom'
+import { Hub, slot } from 'rune-hub'
 
 const hub = new Hub()
 
+const count = () => 0
+
+const increment = () => {
+  slot(count).value++
+}
+
 function Counter () {
-  const count = new Slot(() => 0)
-  const increment = useAction(() => {
-    count.value++
-  })
+  const inc = useAction(increment)
 
   return (
-    <Flex gap={8} align='center'>
-      <Text>{() => `Count: ${count.value}`}</Text>
-      <Button onclick={increment}>Increment</Button>
-    </Flex>
+    <div>
+      <div>Children Hub count: {slot(count)}</div>
+      <button onclick={inc}>Increment</button>
+    </div>
   )
 }
 
 rundom(
-  <HubProvider hub={hub}>
-    <Counter />
-  </HubProvider>
+  <div>
+    <div>Parent Hub count: {slot(count)}</div>
+    <button onclick={increment}>Increment</button>
+    <HubProvider hub={hub}>
+      <Counter />
+    </HubProvider>
+  </div>
 )
 ```
 
@@ -49,18 +56,20 @@ rundom(
 `hub` is a `Hub` from `rune-hub`. Its context receives all effects and slots created during the render of the children, and cleanup happens when the provider is unmounted.
 
 ```tsx
-import { HubProvider } from 'rundom'
+import { rundom, HubProvider } from 'rundom'
 import { Hub } from 'rune-hub'
 
 const hub = new Hub()
 
-hub.on('destroy', () => {
-  console.log('the hub and its slots are destroyed')
-})
+function Test () {
+  console.log(Hub.cur === hub)
+}
 
-<HubProvider hub={hub}>
-  <Counter />
-</HubProvider>
+rundom(
+  <HubProvider hub={hub}>
+    <Test />
+  </HubProvider>
+)
 ```
 
 ## Children
@@ -69,22 +78,32 @@ hub.on('destroy', () => {
 `children` is rendered synchronously inside the hub context, so hooks such as `useAction` pick up this hub instead of the root one.
 
 ```tsx
+import { rundom, HubProvider, useAction } from 'rundom'
+import { Hub, slot } from 'rune-hub'
+
+const hub = new Hub()
+
+const count = () => 0
+
+const increment = () => {
+  slot(count).value++
+}
+
 function Counter () {
-  const count = new Slot(() => 0)
-  const increment = useAction(() => {
-    count.value++
-  })
+  const inc = useAction(increment)
 
   return (
-    <button onclick={increment}>
-      Count: {() => count.value}
+    <button onclick={inc}>
+      Count: {slot(count)}
     </button>
   )
 }
 
-<HubProvider hub={hub}>
-  <Counter />
-</HubProvider>
+rundom(
+  <HubProvider hub={hub}>
+    <Counter />
+  </HubProvider>
+)
 ```
 
 ## What's Next?

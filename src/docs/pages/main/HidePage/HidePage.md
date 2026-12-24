@@ -92,10 +92,10 @@ const clearItems = () => count.set(0)
 rundom(
   <>
     <div>Items in the cart: {count}</div>
+    <button onclick={clearItems}>Clear</button>
     <Hide when={isFull}>
       <button onclick={addItem}>Add item</button>
     </Hide>
-    <button onclick={clearItems}>Clear</button>
   </>
 )
 ```
