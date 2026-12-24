@@ -1,11 +1,11 @@
 import { classes } from 'html-classes'
 import { Slot } from 'rune-hub'
 
+import type { DynamicType } from '../../../components'
 import { Show } from '../../../components'
-import { useStyles } from '../../../hooks'
-import type { Merge, ObservableProp, SMLSize } from '../../../types'
+import type { Merge, ObservableProp } from '../../../types'
 import { addUiCSS, inject, injectAll, RDSlot } from '../../../utils'
-import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
+import type { BoxProps } from '../../primitive'
 import { Box, Spin } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_BUTTON) {
@@ -14,34 +14,15 @@ if (import.meta.env?.RD_THEME_BUTTON) {
 
 export const buttonStyles = {
   root: import.meta.env?.RD_THEME_BUTTON__ROOT,
-  primary: import.meta.env?.RD_THEME_BUTTON__PRIMARY,
-  accent: import.meta.env?.RD_THEME_BUTTON__ACCENT,
-  neutral: import.meta.env?.RD_THEME_BUTTON__NEUTRAL,
-  info: import.meta.env?.RD_THEME_BUTTON__INFO,
-  success: import.meta.env?.RD_THEME_BUTTON__SUCCESS,
-  warning: import.meta.env?.RD_THEME_BUTTON__WARNING,
-  danger: import.meta.env?.RD_THEME_BUTTON__DANGER,
   disabled: import.meta.env?.RD_THEME_BUTTON__DISABLED,
-  square: import.meta.env?.RD_THEME_BUTTON__SQUARE,
-  squareLeft: import.meta.env?.RD_THEME_BUTTON__SQUARE_LEFT,
-  squareRight: import.meta.env?.RD_THEME_BUTTON__SQUARE_RIGHT,
-  circle: import.meta.env?.RD_THEME_BUTTON__CIRCLE,
   loading: import.meta.env?.RD_THEME_BUTTON__LOADING,
   spin: import.meta.env?.RD_THEME_BUTTON__SPIN,
-  clickable: import.meta.env?.RD_THEME_BUTTON__CLICKABLE,
-  filled: import.meta.env?.RD_THEME_BUTTON__FILLED,
-  soft: import.meta.env?.RD_THEME_BUTTON__SOFT,
-  surface: import.meta.env?.RD_THEME_BUTTON__SURFACE,
-  ghost: import.meta.env?.RD_THEME_BUTTON__GHOST,
-  dashed: import.meta.env?.RD_THEME_BUTTON__DASHED,
 }
 
 export type ButtonStyles = typeof buttonStyles
 
 /** Props for `<Button>`: box props plus button-specific behavior. */
-export type ButtonProps<T extends FlexElement = 'button', S extends ButtonStyles = ButtonStyles> = Merge<BoxProps<T, S & BoxStyles>, {
-  /** Button size; mapped to a larger box size internally. */
-  size?: ObservableProp<SMLSize>
+export type ButtonProps<T extends DynamicType = 'button'> = Merge<BoxProps<T>, {
   /** Shows a spinner and blocks interaction while set. */
   loading?: ObservableProp<boolean>
   /** Disables the button and applies the disabled style. */
@@ -54,20 +35,20 @@ export type ButtonProps<T extends FlexElement = 'button', S extends ButtonStyles
  * Action button based on `<Box>` and `<Spin>`.
  * Supports colors, sizes, shapes, a loading state and async click handlers.
  */
-function ButtonComponent<T extends keyof HTMLElementTagNameMap = 'button', S extends ButtonStyles = ButtonStyles> ({
+function ButtonComponent<T extends DynamicType = 'button'> ({
   loading = new RDSlot(() => false),
   onclick,
   children,
   disabled,
   interact = 'clickable',
+  class: className,
   ...props
-}: ButtonProps<T, S>) {
-  const styles = useStyles(buttonStyles, props.class)
-
+}: ButtonProps<T>) {
   const root = injectAll([
-    styles.root,
-    inject(loading, loading => loading && styles.loading),
-    inject(disabled, disabled => disabled && styles.disabled),
+    buttonStyles.root,
+    inject(loading, loading => loading && buttonStyles.loading),
+    inject(disabled, disabled => disabled && buttonStyles.disabled),
+    className,
   ], classes)
 
   function handleClick (e: MouseEvent) {
@@ -84,18 +65,18 @@ function ButtonComponent<T extends keyof HTMLElementTagNameMap = 'button', S ext
 
   return (
     <Box
-      element='button'
+      as='button'
       view='soft'
       color='primary'
       level='block'
-      {...(props as BoxProps<T, S & BoxStyles>)}
+      {...(props as BoxProps<T>)}
       interact={injectAll([interact, disabled], ([interact, disabled]) => disabled ? 'disabled' : interact)}
-      class={{ ...styles, root }}
+      class={root}
       onclick={handleClick}
     >
       {children}
       <Show when={loading}>
-        <Spin class={styles.spin} />
+        <Spin class={buttonStyles.spin} />
       </Show>
     </Box>
   )

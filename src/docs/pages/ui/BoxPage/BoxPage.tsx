@@ -192,27 +192,27 @@ export default function BoxPage () {
     ),
     toggle: (
       <Flex gap={8} align='center' wrap>
-        <Box square gap={0} circle interact='clickable' size='s'>
+        <Box square circle interact='clickable' size='s'>
           <Box level='dot' circle view='filled' />
           <Box level='dot' view='ghost' />
         </Box>
-        <Box square gap={0} circle interact='clickable' color='primary' view='filled' size='s'>
+        <Box square circle interact='clickable' color='primary' view='filled' size='s'>
           <Box level='dot' view='ghost' />
           <Box level='dot' circle view='surface' color='primary' />
         </Box>
-        <Box square gap={0} circle color='danger' interact='clickable' size='s'>
+        <Box square circle color='danger' interact='clickable' size='s'>
           <Box level='dot' circle color='danger' view='filled' />
           <Box level='dot' view='ghost' />
         </Box>
-        <Box square gap={0} circle color='danger' interact='clickable' size='s' view='filled'>
+        <Box square circle color='danger' interact='clickable' size='s' view='filled'>
           <Box level='dot' view='ghost' />
           <Box level='dot' circle color='danger' view='surface' />
         </Box>
-        <Box square gap={0} circle interact='clickable' view='soft'>
+        <Box square circle interact='clickable' view='soft'>
           <Box size='s' circle view='filled' />
           <Box size='s' view='ghost' />
         </Box>
-        <Box square gap={0} circle interact='clickable' view='filled' color='primary'>
+        <Box square circle interact='clickable' view='filled' color='primary'>
           <Box size='s' view='ghost' />
           <Box size='s' circle view='surface' />
         </Box>

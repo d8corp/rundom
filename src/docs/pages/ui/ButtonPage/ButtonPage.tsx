@@ -1,7 +1,9 @@
+/* eslint-disable */
 import type { HighlightExamples } from '@docs/ui'
 import { Slot } from 'rune-hub'
 
-import { Button, Flex, SearchIcon, Text } from '../../../../ui'
+import { message } from '../../../../helpers'
+import { Link, Button, Flex, SearchIcon, Text } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './ButtonPage.md'
 
@@ -18,12 +20,12 @@ export default function ButtonPage () {
     await new Promise(resolve => setTimeout(resolve, 5000))
   }
 
-  const handleAlert = () => alert('Clicked!')
+  const handleAlert = () => message('Clicked!')
 
   const examples: HighlightExamples = {
     flexProps: (
       <Flex gap={8} wrap>
-        <Button flex>
+        <Button>
           Flex button
         </Button>
         <Button>
@@ -116,12 +118,12 @@ export default function ButtonPage () {
         </Button>
       </Flex>
     ),
-    element: (
+    asProperty: (
       <Flex gap={8}>
-        <Button element='a' href='/quick-start' color='accent'>
+        <Button as={Link} href='/quick-start' color='accent'>
           Get Started
         </Button>
-        <Button element='a' href='https://github.com/d8corp/rundom'>
+        <Button as={Link} href='https://github.com/d8corp/rundom'>
           GitHub
         </Button>
       </Flex>

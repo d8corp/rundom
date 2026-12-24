@@ -145,6 +145,7 @@ button {
   --box-surface-color: light-dark(#fff, #{$color-neutral-20});
   --box-surface-border-color: #{$color-border};
 
+  display: flex;
   align-items: center;
   justify-content: center;
   min-height: var(--box-size);
@@ -531,6 +532,7 @@ button {
   display: inline-flex;
   background-clip: border-box;
   font-weight: bold;
+  user-select: none;
 
   &_loading {
     &, &:hover, &:active {
@@ -549,11 +551,11 @@ button {
     font-size: var(--box-font-size);
   }
 
-  &.button_filled &_spin {
+  &.box_filled &_spin {
     color: var(--box-second-color);
   }
 
-  &_accent:is(&_filled) {
+  &.box_accent:is(.box_filled) {
     color: white;
     border-color: transparent;
     background: linear-gradient(135deg, $color-primary, $color-accent) 0 0 / 100% 100% border-box;
@@ -571,17 +573,11 @@ button {
     }
   }
 
-  &_accent:is(&_filled, &_soft) &_spin {
+  &.box_accent:is(.box_filled, .box_soft) &_spin {
     color: var(--box-second-color);
   }
 
-  &_accent:is(&_filled, &_soft):not(&_disabled) {
-    &:hover, &:active {
-      color: white;
-    }
-  }
-
-  &_accent.button_soft {
+  &.box_accent.button_soft {
     --box-light-color: light-dark(#{$color-accent-95}, #{$color-accent-10});
 
     border: 1px solid transparent;
@@ -596,7 +592,7 @@ button {
     }
   }
 
-  &_accent.button_soft:not(&_disabled) {
+  &.box_accent.button_soft:not(.box_disabled) {
     &:hover {
       --box-light-color: light-dark(#{$color-accent-90}, #{$color-accent-15});
       color: light-dark(var(--box-main-color), white);
@@ -607,8 +603,8 @@ button {
     }
   }
 
-  &_soft {
-    &.button_hoverable {
+  &.box_soft {
+    &.box_hoverable {
       &:after {
         content: '';
         position: absolute;
@@ -626,11 +622,11 @@ button {
     }
   }
 
-  &_dashed {
+  &.box_dashed {
     background: transparent;
   }
 
-  &_loading:is(&_filled, &_soft):not(&_disabled) {
+  &_loading:is(.box_filled, .box_soft):not(.box_disabled) {
     &, &:hover, &:active {
       color: transparent;
     }
@@ -657,6 +653,7 @@ button {
   line-height: normal;
   align-items: stretch;
   font-size: 16px;
+  background: light-dark(#fff, #{$color-neutral-20});
 
   &.box_s {
     & > .header {

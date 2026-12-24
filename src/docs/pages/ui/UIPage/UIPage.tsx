@@ -2,6 +2,7 @@ import { classes } from 'html-classes'
 import { get, set, slot } from 'rune-hub'
 
 import { message } from '../../../../helpers'
+import type { FlexProps } from '../../../../ui'
 import {
   Body,
   Box,
@@ -17,7 +18,7 @@ import {
   Eyebrow,
   Flex,
   Header,
-  Input,
+  Input, Link,
   MoonIcon,
   Preview,
   RadioBox,
@@ -81,10 +82,10 @@ export default function UIPage () {
               </p>
             </Typography>
             <Flex gap={12} wrap class={styles.heroButtons}>
-              <Button element='a' href='/ui/introduction' size='l' view='filled' color='accent'>
+              <Button as={Link} href='/ui/introduction' size='l' view='filled' color='accent'>
                 Start building
               </Button>
-              <Button element='a' href='/ui/components' size='l' view='soft'>
+              <Button as={Link} href='/ui/components' size='l' view='soft'>
                 Browse components
               </Button>
             </Flex>
@@ -104,7 +105,7 @@ export default function UIPage () {
               <TerminalIcon size={14} />
               <span>0 VDOM</span>
             </div>
-            <Card vertical class={styles.window}>
+            <Card as={Flex} vertical class={styles.window}>
               <Header>
                 <Flex gap={6} align='center'>
                   <Box color='danger' view='filled' circle level='dot' />
@@ -183,7 +184,7 @@ export default function UIPage () {
         </div>
         <Flex class={styles.atlas}>
           <Card
-            element='a'
+            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
             href='/ui/button'
             size='l'
             vertical
@@ -220,7 +221,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            element='a'
+            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
             href='/ui/flex'
             size='l'
             vertical
@@ -252,7 +253,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            element='a'
+            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
             href='/ui/typography'
             size='l'
             vertical
@@ -280,7 +281,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            element='a'
+            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
             href='/ui/icons'
             size='l'
             vertical
@@ -312,7 +313,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            element='a'
+            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
             href='/ui/box'
             size='l'
             vertical
@@ -350,7 +351,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            element='a'
+            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
             href='/ui/markdown'
             size='l'
             vertical
@@ -405,7 +406,7 @@ export default function UIPage () {
             </Flex>
           </div>
 
-          <Card vertical size='l' class={styles.playground}>
+          <Card as={Flex} vertical size='l' class={styles.playground}>
             <Header justify='space-between' align='center' class={styles.playgroundHead}>
               <Flex align='center' gap={8}>
                 <Box color='success' level='dot' size='s' view='filled' circle data-live />
@@ -498,7 +499,7 @@ export default function UIPage () {
       </section>
 
       <section class={styles.ctaSection}>
-        <Card vertical size='l' class={classes([styles.cta, styles.reveal])}>
+        <Card as={Flex} vertical size='l' class={classes([styles.cta, styles.reveal])}>
           <div class={styles.ctaGlow} aria-hidden='true' />
           <Eyebrow style={kickerStyle}>Ready when you are</Eyebrow>
           <h2 class={styles.ctaTitle}>Build the next screen with Rundom UI.</h2>
@@ -506,10 +507,10 @@ export default function UIPage () {
             Start with the introduction, then jump into the component reference or copy the install command and go.
           </p>
           <Flex gap={12} wrap justify='center' class={styles.ctaActions}>
-            <Button element='a' href='/ui/introduction' size='l' view='filled' color='accent'>
+            <Button as={Link} href='/ui/introduction' size='l' view='filled' color='accent'>
               Get Started
             </Button>
-            <Button element='a' href='/ui/icons' size='l' view='soft'>
+            <Button as={Link} href='/ui/icons' size='l' view='soft'>
               Explore icons
             </Button>
           </Flex>

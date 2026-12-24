@@ -1,13 +1,14 @@
 import type { HighlightExamples } from '@docs/ui'
 
+import type { BoxProps } from '../../../../ui'
 import {
-  Body,
+  Body, Box,
   Card,
   CardTitle,
   CopyIcon,
   Description,
   Flex,
-  Header,
+  Header, Link,
   Preview,
   SearchIcon,
   SunIcon,
@@ -32,7 +33,7 @@ export default function CardPage () {
       </Card>
     ),
     preview: (
-      <Card vertical width={220}>
+      <Card as={Flex} vertical width={220}>
         <Preview>
           <SearchIcon size={24} />
         </Preview>
@@ -43,7 +44,7 @@ export default function CardPage () {
       </Card>
     ),
     header: (
-      <Card vertical width={260}>
+      <Card as={Flex} vertical width={260}>
         <Header>
           Card header
         </Header>
@@ -54,7 +55,7 @@ export default function CardPage () {
     ),
     size: (
       <Flex gap={16} align='center' wrap>
-        <Card vertical size='s' width={180}>
+        <Card as={Flex} vertical size='s' width={180}>
           <Preview>
             <SunIcon size={20} />
           </Preview>
@@ -62,7 +63,7 @@ export default function CardPage () {
             <CardTitle>Small</CardTitle>
           </Body>
         </Card>
-        <Card vertical size='m' width={220}>
+        <Card as={Flex} vertical size='m' width={220}>
           <Preview>
             <CopyIcon size={24} />
           </Preview>
@@ -70,7 +71,7 @@ export default function CardPage () {
             <CardTitle>Medium</CardTitle>
           </Body>
         </Card>
-        <Card vertical size='l' width={260}>
+        <Card as={Flex} vertical size='l' width={260}>
           <Preview>
             <SearchIcon size={28} />
           </Preview>
@@ -89,7 +90,7 @@ export default function CardPage () {
       </Card>
     ),
     hoverable: (
-      <Card interact='hoverable' width={220}>
+      <Card as={Box} interact='hoverable' width={220}>
         <Preview>
           <SunIcon size={24} />
         </Preview>
@@ -107,7 +108,12 @@ export default function CardPage () {
       </Card>
     ),
     link: (
-      <Card element='a' href='/ui/components' interact='clickable' width={220}>
+      <Card
+        as={(props: BoxProps<typeof Link>) => <Box as={Link} {...props} />}
+        href='/ui/components'
+        interact='clickable'
+        width={220}
+      >
         <Preview>
           <SearchIcon size={24} />
         </Preview>

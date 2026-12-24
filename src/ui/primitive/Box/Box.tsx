@@ -1,9 +1,7 @@
 import { classes } from 'html-classes'
 
-import type { FlexElement, FlexProps, FlexStyles } from '../Flex'
-import { Flex } from '../Flex'
-
-import { useStyles } from '../../../hooks'
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
 import type { Merge, ObservableProp, SMLSize } from '../../../types'
 import { addUiCSS, inject, injectAll } from '../../../utils'
 
@@ -48,10 +46,10 @@ export const boxStyles = {
   dashed: import.meta.env?.RD_THEME_BOX__DASHED,
 }
 
-export type BoxStyles = typeof boxStyles & FlexStyles
+export type BoxStyles = typeof boxStyles
 
 /** Props for `<Box>`: flex props plus surface styling props. */
-export type BoxProps<T extends FlexElement = 'div', S extends BoxStyles = BoxStyles> = Merge<FlexProps<T, S>, {
+export type BoxProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   /** Semantic color of the surface. */
   color?: ObservableProp<BoxColor>
   /** Size modifier that controls spacing and corner radius. */
@@ -71,8 +69,7 @@ export type BoxProps<T extends FlexElement = 'div', S extends BoxStyles = BoxSty
  * Basic surface primitive: a `<Flex>` with color, size, view, shape and interaction modifiers.
  * Serves as the base for buttons, fields and other framed components.
  */
-export function BoxComponent<T extends FlexElement = 'div', S extends BoxStyles = BoxStyles> ({
-  element,
+export function BoxComponent<T extends DynamicType = 'div'> ({
   size = 'm',
   level = 'content',
   color = 'neutral',
@@ -81,28 +78,28 @@ export function BoxComponent<T extends FlexElement = 'div', S extends BoxStyles 
   circle = false,
   interact = 'auto',
   onclick,
+  class: className,
   ...props
-}: BoxProps<T, S>) {
-  const styles = useStyles(boxStyles, props.class)
-
+}: BoxProps<T>) {
   const root = injectAll([
-    styles.root,
-    inject(color, color => styles[color]),
-    inject(view, view => styles[view]),
-    inject(level, level => styles[level]),
-    inject(size, size => styles[size]),
+    boxStyles.root,
+    inject(color, color => boxStyles[color]),
+    inject(view, view => boxStyles[view]),
+    inject(level, level => boxStyles[level]),
+    inject(size, size => boxStyles[size]),
     inject(interact, interact => {
-      const cur = interact === 'auto' ? onclick || element === 'a' ? 'clickable' : undefined : interact
+      const cur = interact === 'auto' ? onclick ? 'clickable' : undefined : interact
 
       if (cur && cur !== 'none') {
-        return styles[cur]
+        return boxStyles[cur]
       }
     }),
-    inject(square, square => square === 'left' ? styles.squareLeft : square === 'right' ? styles.squareRight : square && styles.square),
-    inject(circle, circle => circle && styles.circle),
+    inject(square, square => square === 'left' ? boxStyles.squareLeft : square === 'right' ? boxStyles.squareRight : square && boxStyles.square),
+    inject(circle, circle => circle && boxStyles.circle),
+    className,
   ], classes)
 
-  return <Flex {...props as FlexProps<T, S>} element={element} onclick={onclick} class={root} />
+  return <Dynamic {...props as DynamicProps<T>} onclick={onclick} class={root} />
 }
 
 export const Box = import.meta.env?.RD_UI_BOX

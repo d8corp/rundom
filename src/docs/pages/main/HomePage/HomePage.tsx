@@ -1,4 +1,4 @@
-import { Box, Button, Divider, Flex, HtmlIcon, TypeScriptIcon, Typography } from '../../../../ui'
+import { Box, Button, Divider, Flex, HtmlIcon, Link, TypeScriptIcon, Typography } from '../../../../ui'
 import { Meta, Page, Title } from '../../../ui'
 import {
   ComponentsExample,
@@ -40,10 +40,10 @@ export default function HomePage () {
             </p>
           </Typography>
           <div class={styles.buttons}>
-            <Button color='accent' view='filled' style={{ width: '150px' }} element='a' size='l' href='/quick-start'>
+            <Button as={Link} color='accent' view='filled' style={{ width: '150px' }} size='l' href='/quick-start'>
               Get Started
             </Button>
-            <Button view='soft' size='l' element='a' style={{ width: '150px' }} href='/ui'>
+            <Button as={Link} view='soft' size='l' style={{ width: '150px' }} href='/ui'>
               Rundom UI
             </Button>
           </div>

@@ -1,7 +1,8 @@
-import { useStyles } from '../../../hooks'
+import { classes } from 'html-classes'
+
 import type { ObservableProp } from '../../../types'
-import { addUiCSS } from '../../../utils'
-import type { BoxProps, BoxStyles } from '../../primitive'
+import { addUiCSS, inject } from '../../../utils'
+import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_CODE) {
@@ -12,18 +13,16 @@ export const codeStyles = {
   root: import.meta.env?.RD_THEME_CODE__ROOT,
 }
 
-export type CodeStyles = typeof codeStyles
-
-export interface CodeProps<S extends CodeStyles = CodeStyles> extends BoxProps<'code', S & BoxStyles> {
+export interface CodeProps extends BoxProps<'code'> {
   /** Inline code text. */
   children?: ObservableProp<string | undefined>
 }
 
 /** Inline code element rendered as a soft `<Box element="code">`. */
-export function CodeComponent<S extends CodeStyles> (props: CodeProps<S>) {
-  const styles = useStyles(codeStyles, props.class)
+export function CodeComponent (props: CodeProps) {
+  const className = inject(props.class, c => classes([codeStyles.root, c]))
 
-  return <Box element='code' square view='soft' {...props} class={styles} />
+  return <Box as='code' square view='soft' {...props} class={className} />
 }
 
 export const Code = import.meta.env?.RD_UI_CODE

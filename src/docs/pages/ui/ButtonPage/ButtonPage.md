@@ -28,10 +28,10 @@ Pass a function to `onclick` to handle clicks:
 //! View
 //> onclick
 //! Code
-import { rundom, Button } from 'rundom'
+import { rundom, Button, message } from 'rundom'
 
 rundom(
-  <Button onclick={() => alert('Clicked!')}>
+  <Button onclick={() => message('Clicked!')}>
     Click Me
   </Button>
 )
@@ -207,24 +207,24 @@ rundom(
 )
 ```
 
-## element
+## As property
 ---
 
-Use the `element` prop to change the rendered HTML tag.
-With `element="a"`, `<Button>` works like the [\<Link>](/ui/link) component: pass `href`, and internal links use client-side navigation.
+Use the `as` prop to change the rendered HTML tag.
+With `as="a"`, `<Button>` works like the [\<Link>](/ui/link) component: pass `href`, and internal links use client-side navigation.
 
 ```tsx
 //! View
-//> element
+//> asProperty
 //! Code
-import { rundom, Button, Flex } from 'rundom'
+import { rundom, Button, Flex, Link } from 'rundom'
 
 rundom(
   <Flex gap={8}>
-    <Button element="a" href="/quick-start" color="accent">
+    <Button as={Link} href="/quick-start" color="accent">
       Get Started
     </Button>
-    <Button element="a" href="https://github.com/d8corp/rundom">
+    <Button as={Link} href="https://github.com/d8corp/rundom">
       GitHub
     </Button>
   </Flex>
@@ -260,28 +260,6 @@ rundom(
 )
 ```
 
-## class
----
-
-Customize the styling with a regular CSS class name, or pass an object to override the styles of specific parts and states of the button.
-The object keys are `root`, `primary`, `accent`, `neutral`, `info`, `success`, `warning`, `danger`, `disabled`, `square`, `soft`, `surface`, `filled`, `dashed`, `ghost`, `circle`, `loading`, `spin`, `s`, `m` and `l`:
-
-```tsx
-//! src/index.tsx
-import { rundom, Button } from 'rundom'
-
-const customStyles = {
-  root: 'my-button',
-  accent: 'my-button-accent',
-}
-
-rundom(
-  <Button class={customStyles} color="accent">
-    Custom Theme Button
-  </Button>
-)
-```
-
 ## Inherited from Flex
 ---
 
@@ -296,14 +274,16 @@ import { rundom, Button, SearchIcon, Flex, Text } from 'rundom'
 
 rundom(
   <Flex gap={8} wrap>
-    <Button flex>
+    <Button>
       Flex button
     </Button>
-    <Button vertical gap={0}>
-      <SearchIcon />
-      <Text size={10}>
-        Vertical
-      </Text>
+    <Button>
+      <Flex vertical align='center'>
+        <SearchIcon size={14} />
+        <Text box='trim-both' size='xxs'>
+          Vertical
+        </Text>
+      </Flex>
     </Button>
   </Flex>
 )
