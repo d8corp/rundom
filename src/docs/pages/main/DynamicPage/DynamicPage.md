@@ -1,12 +1,12 @@
 # Dynamic
 
-The `<Dynamic>` component renders a tag or a component that is chosen by the `element` prop.
+The `<Dynamic>` component renders a tag or a component that is chosen by the `as` prop.
 Use it when you do not know in advance what to render. It saves you from repeating the same markup for every option.
 
 | Prop                      | Type                          | Description                                  |
 |---------------------------|-------------------------------|----------------------------------------------|
 | [**children**](#children) | `JSX.Element`                 | Content placed inside the rendered element   |
-| [**element**](#element)   | `string` \| `Component` \| `Slot` | What to render (default: `'div'`)        |
+| [**as**](#as)   | `HTMLElementTagName` \| `Component` \| `Slot<HTMLElementTagName \| Component>` | What to render (default: `'div'`)        |
 
 All other props are passed to the rendered tag or component.
 
@@ -27,7 +27,7 @@ interface PriceProps {
 }
 
 function Price ({ value, isOld }: PriceProps) {
-  return <Dynamic element={isOld ? 's' : 'b'}>{value}</Dynamic>
+  return <Dynamic as={isOld ? 's' : 'b'}>{value}</Dynamic>
 }
 
 rundom(
@@ -41,7 +41,7 @@ rundom(
 ## Children
 ---
 
-When the `Slot` in `element` changes, the outer element is replaced, but the children stay the same. They are not created again.
+When the `Slot` in `as` changes, the outer element is replaced, but the children stay the same. They are not created again.
 
 Type something into the field, then toggle the frame:
 
@@ -61,7 +61,7 @@ const toggleWrapper = () => {
 rundom(
   <>
     <button onclick={toggleWrapper}>Toggle frame</button>
-    <Dynamic element={wrapper}>
+    <Dynamic as={wrapper}>
       <input placeholder='Type something' />
     </Dynamic>
   </>
@@ -70,21 +70,21 @@ rundom(
 
 *The text stays in the field, because the field was moved into the new element.*
 
-## Element
+## As
 ---
 
-`element` accepts a tag name, a component, or a `Slot` that holds one of them.
+`as` accepts a tag name, a component, or a `Slot` that holds one of them.
 
-Props of the chosen tag go right next to `element`:
+Props of the chosen tag go right next to `as`:
 
 ```tsx
 //! View
-//> props
+//> as
 //! Code
 import { rundom, Dynamic } from 'rundom'
 
 rundom(
-  <Dynamic element='progress' value={70} max={100} />
+  <Dynamic as='progress' value={70} max={100} />
 )
 ```
 
@@ -109,7 +109,7 @@ const toggleList = () => {
 rundom(
   <>
     <button onclick={toggleList}>Toggle numbers</button>
-    <Dynamic element={list}>
+    <Dynamic as={list}>
       <li>Bread</li>
       <li>Milk</li>
     </Dynamic>
@@ -117,7 +117,7 @@ rundom(
 )
 ```
 
-*Pass the `Slot` itself. A plain function in `element` is treated as a component, not as a reactive value.*
+*Pass the `Slot` itself. A plain function in `as` is treated as a component, not as a reactive value.*
 
 ### Components
 
@@ -155,7 +155,7 @@ const toggleLayout = () => {
 rundom(
   <>
     <button onclick={toggleLayout}>Toggle layout</button>
-    <Dynamic element={layout}>
+    <Dynamic as={layout}>
       <input placeholder='Address' />
     </Dynamic>
   </>

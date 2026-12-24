@@ -23,7 +23,7 @@ describe('Dynamic', () => {
     })
 
     it('should render a tag with props', () => {
-      rundom(<Dynamic element='span' class='foo'>test</Dynamic>)
+      rundom(<Dynamic as='span' class='foo'>test</Dynamic>)
 
       expect(document.body.innerHTML).toBe('<span class="foo">test</span>')
     })
@@ -31,7 +31,7 @@ describe('Dynamic', () => {
     it('should render a component with props', () => {
       const Test = ({ name }: { name: string }) => <b>{name}</b>
 
-      rundom(<Dynamic element={Test} name='foo' />)
+      rundom(<Dynamic as={Test} name='foo' />)
 
       expect(document.body.innerHTML).toBe('<b>foo</b>')
     })
@@ -41,7 +41,7 @@ describe('Dynamic', () => {
     it('should switch tags', () => {
       const element = new Slot<'div' | 'span'>(() => 'div')
 
-      rundom(<Dynamic element={element} class='foo' />)
+      rundom(<Dynamic as={element} class='foo' />)
       expect(document.body.innerHTML).toBe('<div class="foo"></div>')
 
       element.set('span')
@@ -51,7 +51,7 @@ describe('Dynamic', () => {
     it('should switch components', () => {
       const element = new Slot<any>(() => Section)
 
-      rundom(<Dynamic element={element} />)
+      rundom(<Dynamic as={element} />)
       expect(document.body.innerHTML).toBe('<section></section>')
 
       element.set(Article)
@@ -61,7 +61,7 @@ describe('Dynamic', () => {
     it('should keep its position among siblings', () => {
       const element = new Slot<'b' | 'i'>(() => 'b')
 
-      rundom(<div><Dynamic element={element} /><hr /></div>)
+      rundom(<div><Dynamic as={element} /><hr /></div>)
 
       element.set('i')
       expect(document.body.innerHTML).toBe('<div><i></i><hr></div>')
@@ -72,7 +72,7 @@ describe('Dynamic', () => {
     it('should switch tags and keep props', () => {
       const element = new Slot<'div' | 'span'>(() => 'div')
 
-      rundom(<Dynamic element={element} class='foo'>test</Dynamic>)
+      rundom(<Dynamic as={element} class='foo'>test</Dynamic>)
       expect(document.body.innerHTML).toBe('<div class="foo">test</div>')
 
       element.set('span')
@@ -85,7 +85,7 @@ describe('Dynamic', () => {
     it('should switch components', () => {
       const element = new Slot<any>(() => Section)
 
-      rundom(<Dynamic element={element}>test</Dynamic>)
+      rundom(<Dynamic as={element}>test</Dynamic>)
       expect(document.body.innerHTML).toBe('<section>test</section>')
 
       element.set(Article)
@@ -104,7 +104,7 @@ describe('Dynamic', () => {
         return <input />
       }
 
-      rundom(<Dynamic element={element}><Child /></Dynamic>)
+      rundom(<Dynamic as={element}><Child /></Dynamic>)
       const input = document.querySelector('input')
 
       element.set('span')
@@ -118,7 +118,7 @@ describe('Dynamic', () => {
       const element = new Slot<'div' | 'span'>(() => 'div')
       const text = new Slot(() => 'foo')
 
-      rundom(<Dynamic element={element}>{text}</Dynamic>)
+      rundom(<Dynamic as={element}>{text}</Dynamic>)
 
       element.set('span')
       text.set('bar')
@@ -133,7 +133,7 @@ describe('Dynamic', () => {
       const show = new Slot(() => false)
 
       rundom(
-        <Dynamic element={element}>
+        <Dynamic as={element}>
           <b />
           <Show when={show}><i /></Show>
           <u />
@@ -148,7 +148,7 @@ describe('Dynamic', () => {
     it('should keep its position among siblings', () => {
       const element = new Slot<'b' | 'i'>(() => 'b')
 
-      rundom(<div><Dynamic element={element}>test</Dynamic><hr /></div>)
+      rundom(<div><Dynamic as={element}>test</Dynamic><hr /></div>)
 
       element.set('i')
       expect(document.body.innerHTML).toBe('<div><i>test</i><hr></div>')
@@ -161,7 +161,7 @@ describe('Dynamic', () => {
 
       rundom(
         <Context.Provider for={theme} set='dark'>
-          <Dynamic element={element}>test</Dynamic>
+          <Dynamic as={element}>test</Dynamic>
         </Context.Provider>,
       )
 
@@ -187,7 +187,7 @@ describe('Dynamic', () => {
         return 'test'
       }
 
-      rundom(<Show when={show}><Dynamic element={element}><Child /></Dynamic></Show>)
+      rundom(<Show when={show}><Dynamic as={element}><Child /></Dynamic></Show>)
 
       show.set(false)
       expect(document.body.innerHTML).toBe('')

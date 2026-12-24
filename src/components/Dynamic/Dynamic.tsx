@@ -11,11 +11,11 @@ export type DynamicType = HTMLElementTagName | Component
 
 export type DynamicProps<T extends DynamicType = 'div', S extends Styles = Styles> = Merge<
   T extends HTMLElementTagName ? HTMLStyleProps<T, S> : T extends Component<infer P> ? P : never,
-  { element?: Slot<T> | T }
+  { as?: Slot<T> | T }
 >
 
 export function Dynamic<T extends DynamicType = 'div', S extends Styles = Styles> ({
-  element: Element = 'div' as T,
+  as: Element = 'div' as T,
   ...props
 }: DynamicProps<T, S>) {
   if (!(Element instanceof Slot)) {

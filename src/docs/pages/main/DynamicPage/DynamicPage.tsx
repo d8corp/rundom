@@ -11,7 +11,7 @@ interface PriceProps {
 }
 
 function Price ({ value, isOld }: PriceProps) {
-  return <Dynamic element={isOld ? 's' : 'b'}>{value}</Dynamic>
+  return <Dynamic as={isOld ? 's' : 'b'}>{value}</Dynamic>
 }
 
 function Plain ({ children }: { children?: JSX.Element }) {
@@ -54,13 +54,13 @@ export default function DynamicPage () {
         <Price value='$5' />
       </>
     ),
-    props: (
-      <Dynamic element='progress' value={70} max={100} />
+    as: (
+      <Dynamic as='progress' value={70} max={100} />
     ),
     slot: (
       <>
         <button onclick={toggleList}>Toggle numbers</button>
-        <Dynamic element={list}>
+        <Dynamic as={list}>
           <li>Bread</li>
           <li>Milk</li>
         </Dynamic>
@@ -69,7 +69,7 @@ export default function DynamicPage () {
     component: (
       <>
         <button onclick={toggleLayout}>Toggle layout</button>
-        <Dynamic element={layout}>
+        <Dynamic as={layout}>
           <input placeholder='Address' />
         </Dynamic>
       </>
@@ -77,7 +77,7 @@ export default function DynamicPage () {
     children: (
       <>
         <button onclick={toggleWrapper}>Toggle frame</button>
-        <Dynamic element={wrapper}>
+        <Dynamic as={wrapper}>
           <input placeholder='Type something' />
         </Dynamic>
       </>
