@@ -12,8 +12,6 @@ export const fieldStyles = {
   root: import.meta.env?.RD_THEME_FIELD__ROOT,
 }
 
-export type FieldStyles = typeof fieldStyles
-
 /** Props for `<Field>`: native props of the rendered element. */
 export type FieldProps<T extends DynamicType = 'div'> = DynamicProps<T>
 

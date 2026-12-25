@@ -22,8 +22,6 @@ export const virtualListStyles = {
   root: import.meta.env?.RD_THEME_VIRTUAL_LIST__ROOT,
 }
 
-export type VirtualListStyles = typeof virtualListStyles
-
 export interface VirtualListRenderParams<
   L extends VirtualListList = VirtualListListBase,
   K extends ForKey<L> = ForKey<L>,

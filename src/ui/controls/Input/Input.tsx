@@ -19,8 +19,6 @@ export const inputStyles = {
   input: import.meta.env?.RD_THEME_INPUT__INPUT,
 }
 
-export type InputStyles = typeof inputStyles
-
 /** Options for focusing the input after mount. */
 export interface InputFocusOptions extends FocusOptions {
   /** Delay before focusing, in milliseconds. */

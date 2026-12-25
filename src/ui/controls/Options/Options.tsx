@@ -77,8 +77,6 @@ export const optionsStyles = {
   l: import.meta.env?.RD_THEME_OPTIONS__L,
 }
 
-export type OptionsStyles = typeof optionsStyles
-
 export const optionSizeMap = {
   s: Number(import.meta.env?.RD_UI_OPTIONS__S ?? 34),
   m: Number(import.meta.env?.RD_UI_OPTIONS__M ?? 34),

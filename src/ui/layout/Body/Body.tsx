@@ -12,8 +12,6 @@ export const bodyStyles = {
   root: import.meta.env?.RD_THEME_BODY__ROOT,
 }
 
-export type BodyStyles = typeof bodyStyles
-
 /** Props for `<Body>`: native props of the rendered element. */
 export type BodyProps<T extends DynamicType = 'div'> = DynamicProps<T>
 

@@ -11,8 +11,6 @@ export const typographyStyles = {
   root: import.meta.env?.RD_THEME_TYPOGRAPHY__ROOT,
 }
 
-export type TypographyStyles = typeof typographyStyles
-
 export interface TypographyProps extends HTMLProps<'article'> {
   /** Makes the typography block flexible; `true` behaves like `1`. */
   flex?: ObservableProp<number | boolean>

@@ -42,8 +42,6 @@ export const textStyles = {
   xxl: import.meta.env?.RD_THEME_TEXT__XXL,
 }
 
-export type TextStyles = typeof textStyles
-
 export interface TextProps extends HTMLProps<'span'> {
   /** Horizontal alignment (`text-align`). */
   align?: ObservableProp<TextAlign | undefined>

@@ -22,8 +22,6 @@ export const messageStyles = {
   hide: import.meta.env?.RD_THEME_MESSAGE__HIDE,
 }
 
-export type MessageStyles = typeof messageStyles
-
 /** Props for `<Message>`: native props of the rendered element plus message semantics. */
 export type MessageProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   /** Semantic type that selects the color scheme; defaults to `'info'`. */

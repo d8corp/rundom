@@ -45,8 +45,6 @@ export const boxStyles = {
   dashed: import.meta.env?.RD_THEME_BOX__DASHED,
 }
 
-export type BoxStyles = typeof boxStyles
-
 /** Props for `<Box>`: flex props plus surface styling props. */
 export type BoxProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   /** Semantic color of the surface. */

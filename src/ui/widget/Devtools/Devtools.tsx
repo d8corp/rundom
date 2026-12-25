@@ -19,8 +19,6 @@ export const devtoolsStyles = {
   root: import.meta.env?.RD_THEME_DEVTOOLS__ROOT,
 }
 
-export type DevtoolsStyles = typeof devtoolsStyles
-
 export interface DevtoolsProps {
   /** Hides the hub and slot names in the panel. */
   anon?: boolean

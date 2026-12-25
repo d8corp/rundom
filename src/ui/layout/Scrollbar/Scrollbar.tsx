@@ -14,8 +14,6 @@ export const scrollbarStyles = {
   stable: import.meta.env?.RD_THEME_SCROLLBAR__STABLE,
 }
 
-export type ScrollbarStyles = typeof scrollbarStyles
-
 export type ScrollbarOverflowBase = 'auto' | 'hidden' | 'scroll' | 'visible' | 'clip' | GlobalCSSValue
 export type ScrollbarOverflow = ScrollbarOverflowBase | `${ScrollbarOverflowBase} ${ScrollbarOverflowBase}`
 

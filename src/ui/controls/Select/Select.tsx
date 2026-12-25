@@ -30,8 +30,6 @@ export const selectStyles = {
   clear: import.meta.env?.RD_THEME_SELECT__CLEAR,
 }
 
-export type SelectStyles = typeof selectStyles
-
 export type SelectOnSelect<
   V extends boolean = false,
   T extends OptionsValues<V> = OptionsValues<V>,

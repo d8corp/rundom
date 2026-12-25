@@ -40,8 +40,6 @@ export const devtoolsWindowStyles = {
   filterOffButton: import.meta.env?.RD_THEME_DEVTOOLS_WINDOW__FILTER_OFF_BUTTON,
 }
 
-export type DevtoolsWindowStyles = typeof devtoolsWindowStyles
-
 export type DevtoolsWindowProps = CardProps
 
 export function DevtoolsWindowComponent ({

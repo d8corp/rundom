@@ -11,8 +11,6 @@ export const iconStyles = {
   root: import.meta.env?.RD_THEME_ICON__ROOT,
 }
 
-export type IconStyle = typeof iconStyles
-
 export interface IconProps extends HTMLProps<'svg'> {
   /** Icon size applied as width and height; numbers are treated as pixels. Defaults to `'1em'`. */
   size?: ObservableProp<number | string | undefined>

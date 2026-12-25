@@ -12,8 +12,6 @@ export const headerStyles = {
   root: import.meta.env?.RD_THEME_HEADER__ROOT,
 }
 
-export type HeaderStyles = typeof headerStyles
-
 /** Props for `<Header>`: native props of the rendered element. */
 export type HeaderProps<T extends DynamicType = 'header'> = DynamicProps<T>
 

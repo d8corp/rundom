@@ -11,8 +11,6 @@ export const labelStyles = {
   root: import.meta.env?.RD_THEME_LABEL__ROOT,
 }
 
-export type LabelStyles = typeof labelStyles
-
 export type LabelProps = HTMLProps<'span'>
 
 export function LabelComponent ({ class: className, ...props }: LabelProps) {

@@ -13,8 +13,6 @@ export const descriptionStyles = {
   root: import.meta.env?.RD_THEME_DESCRIPTION__ROOT,
 }
 
-export type DescriptionStyles = typeof descriptionStyles
-
 /** Props for `<Description>`: all `<Text>` props. */
 export interface DescriptionProps extends TextProps {}
 

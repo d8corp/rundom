@@ -22,8 +22,6 @@ export const devtoolsSlotPanelStyles = {
   codeBlock: import.meta.env?.RD_THEME_DEVTOOLS_SLOT_PANEL__CODE_BLOCK,
 }
 
-export type DevtoolsSlotPanelStyles = typeof devtoolsSlotPanelStyles
-
 export type DevtoolsSlotPanelProps = HTMLProps<'div'>
 
 export function DevtoolsSlotPanelComponent ({ class: className, ...props }: DevtoolsSlotPanelProps) {

@@ -16,8 +16,6 @@ export const dividerStyles = {
   l: import.meta.env?.RD_THEME_DIVIDER__L,
 }
 
-export type DividerStyle = typeof dividerStyles
-
 export interface DividerProps extends HTMLProps<'hr'> {
   /** Spacing size of the divider. */
   size?: ObservableProp<SMLSize>

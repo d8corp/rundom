@@ -16,8 +16,6 @@ export const controlBoxStyles = {
   input: import.meta.env?.RD_THEME_CONTROL_BOX__INPUT,
 }
 
-export type ControlBoxStyles = typeof controlBoxStyles
-
 /** Props for `<Toggle>`: box props plus native switch behavior. */
 export type ControlBoxProps<T extends DynamicType = 'div'> = Omit<Merge<BoxProps<T>, {
   /** Checked state of the component. */
