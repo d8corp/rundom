@@ -7,7 +7,6 @@ It serves as the base for buttons, fields, cards, and other framed components.
 |------|------|-------------|
 | [**as**](#as) | `HTMLElementTagName \| Component \| Slot` | Tag name or component to render, e.g. `'div'` or `<Link>` (default: `'div'`) |
 | [**circle**](#circle) | `ObservableProp<boolean>` | Renders a circle (default: `false`) |
-| **class** | `ObservableProp<string>` | Additional CSS class(es) of the root element |
 | [**color**](#color) | `ObservableProp<BoxColor>` | Sets the semantic color. Available: `'neutral'` (default), `'primary'`, `'accent'`, `'info'`, `'success'`, `'warning'`, `'danger'` |
 | [**interact**](#interact) | `ObservableProp<BoxInteract \| undefined>` | Controls interaction. Available: `'auto'` (default), `'hoverable'`, `'clickable'`, `'disabled'`, `'none'` |
 | [**level**](#level) | `ObservableProp<BoxLevel>` | Selects the scale level. Available: `'inline'`, `'content'` (default), `'block'`, `'container'` |

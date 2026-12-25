@@ -5,9 +5,8 @@ It supports a stable scrollbar gutter and overflow modes.
 
 | Prop         | Type                                | Description                                                                                                                                                |
 |--------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **class**    | `ObservableProp<string>`            | Additional CSS class(es) to apply to the root element                                                                                                      |
-| [**stable**](#stable-gutter) | `ObservableProp<boolean>`           | Reserves space for the [scrollbar gutter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-gutter) to prevent layout shifts |
 | [**overflow**](#overflow) | `ObservableProp<ScrollbarOverflow>` | Sets the CSS [overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow) behavior.                                          |
+| [**stable**](#stable-gutter) | `ObservableProp<boolean>`           | Reserves space for the [scrollbar gutter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-gutter) to prevent layout shifts |
 
 In addition to the props listed above, `<Scrollbar>` accepts all standard `<div>` element attributes such as `id`, `title`, and event handlers.
 

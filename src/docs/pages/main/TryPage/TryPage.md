@@ -6,7 +6,6 @@ The handler receives the error and a `retry` function that renders the children 
 | Prop         | Type                                          | Description                                        |
 |--------------|-----------------------------------------------|----------------------------------------------------|
 | [**catch**](#catch) | `(props: ErrorProps) => JSXElement`    | Renders instead of `children` when rendering fails |
-| [**children**](#children) | `JSXElement`                         | Content that is rendered inside the error boundary |
 
 The `ErrorProps` object contains:
 

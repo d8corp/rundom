@@ -17,6 +17,7 @@ The popover renders the card through [\<Portal>](/portal), so the list is not cl
 | [**size**](#size)                   | `ObservableProp<SMLSize>`                 | Row size: `'s'`, `'m'` (default), or `'l'`                        |
 | [**values**](#values)               | `ObservableProp<T[]>`                     | Values to display; every value becomes a row                      |
 | [**optionsProps**](#optionsprops)   | `DropdownOptionsProps<T, M, K>`           | Extra props forwarded to the inner options list                   |
+| EVENTS                              |                                           |                                                                   |
 | [**onSelect**](#onselect)           | `SelectOnSelect<T, M, K>`                 | Called after the selection changes                                |
 
 In addition to the props listed above, `<Dropdown>` accepts all [\<Popover>](/ui/popover) props, including `placement`, `opened`, `adapter`, `target` and `trigger`, as well as the inherited [\<Card>](/ui/card) props such as `width` and `class`.

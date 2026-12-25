@@ -6,7 +6,6 @@ This is essential for building UI elements that need to break out of their paren
 | Prop          | Type                                  | Description                                               |
 |---------------|---------------------------------------|-----------------------------------------------------------|
 | [**to**](#to) | `TargetElement` \| `DocumentFragment` | The element where the child content will be rendered      |
-| [**children**](#children) | `JSX.Element`           | The content to render inside the specified parent element |
 
 ## Basic Usage
 ---

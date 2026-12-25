@@ -6,14 +6,15 @@ Every entry in `values` is rendered as an [\<Option>](/ui/option) by default. Th
 
 | Prop                                | Type                                          | Description                                                       |
 |-------------------------------------|-----------------------------------------------|-------------------------------------------------------------------|
-| [**values**](#values)               | `ObservableProp<V[]>`                         | Values to display; every value becomes a row                      |
-| [**selected**](#selected)           | `ObservableProp<GetOptionValue<V, M, K>>`     | Selection: a single value, or an array when `multiple` is `true`  |
-| [**multiple**](#multiple-selection) | `ObservableProp<M>`                           | Allows selecting several values at once                           |
-| [**onSelect**](#onselect)           | `(selected: GetOptionValue<V, M, K>) => void` | Called after the selection changes                                |
 | [**children**](#children)           | `RenderOption<V>`                             | Replaces the default row renderer                                 |
-| [**size**](#size)                   | `ObservableProp<SMLSize>`                     | Row size: `'s'`, `'m'` (default), or `'l'`                        |
 | [**key**](#key)                     | `ForKey<V[]>`                                 | Row identity for the internal `<For>`: a field name or a function |
+| [**multiple**](#multiple-selection) | `ObservableProp<M>`                           | Allows selecting several values at once                           |
+| [**selected**](#selected)           | `ObservableProp<GetOptionValue<V, M, K>>`     | Selection: a single value, or an array when `multiple` is `true`  |
+| [**size**](#size)                   | `ObservableProp<SMLSize>`                     | Row size: `'s'`, `'m'` (default), or `'l'`                        |
+| [**values**](#values)               | `ObservableProp<V[]>`                         | Values to display; every value becomes a row                      |
 | **scrollbarProps**                  | `Partial<ScrollbarProps>`                     | Extra props forwarded to the inner [`<Scrollbar>`](/ui/scrollbar) |
+| EVENTS                              |                                               |                                                                   |
+| [**onSelect**](#onselect)           | `(selected: GetOptionValue<V, M, K>) => void` | Called after the selection changes                                |
 
 In addition to the props listed above, `<Options>` accepts native `<div>` attributes such as `style` and `class`. It renders a [`<Scrollbar>`](/ui/scrollbar) internally, so use `scrollbarProps` for its props such as `overflow` and `stable`.
 

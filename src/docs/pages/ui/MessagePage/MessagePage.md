@@ -5,9 +5,8 @@ It renders a small pill with a semantic color and an optional auto-hide indicato
 
 | Prop         | Type            | Description                                                     |
 |--------------|-----------------|-----------------------------------------------------------------|
-| [**type**](#type) | `MessageType` | Semantic color: `'success'`, `'error'`, `'warning'` or `'info'` |
 | [**timeout**](#timeout) | `number` | Timeout in seconds used to render the auto-hide indicator      |
-| **children** | `JSX.Element`   | Message text or content                                         |
+| [**type**](#type) | `MessageType` | Semantic color: `'success'`, `'error'`, `'warning'` or `'info'` |
 
 ## The message helper
 ---

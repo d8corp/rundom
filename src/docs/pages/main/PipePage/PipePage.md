@@ -5,8 +5,8 @@ It is useful when a component chain has to be built from index-based siblings, f
 
 | Prop         | Type                                                    | Description                                                       |
 |--------------|---------------------------------------------------------|-------------------------------------------------------------------|
-| [**deep**](#deep) | `number`                                          | Current nesting depth, starting at `0`                            |
 | [**children**](#children) | `(children: JSX.Element, deep: number) => JSX.Element` | Render function that receives the next `<Pipe>` and the depth |
+| [**deep**](#deep) | `number`                                          | Current nesting depth, starting at `0`                            |
 
 ## Basic usage
 ---

@@ -2,10 +2,9 @@
 
 | Prop         | Type                 | Description                                        |
 |--------------|----------------------|----------------------------------------------------|
-| [**show**](#show) | `number`         | Delay before showing the content (in milliseconds) |
 | [**hide**](#hide) | `number`         | Delay before hiding the content (in milliseconds)  |
 | [**ref**](#ref)   | `Ref<Slot<boolean>>` | Reference to the visibility state              |
-| [**children**](#children) | `JSX.Element` | Content to render with delay                   |
+| [**show**](#show) | `number`         | Delay before showing the content (in milliseconds) |
 
 You can show or hide elements with a delay.
 

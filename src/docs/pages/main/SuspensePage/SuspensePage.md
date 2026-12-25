@@ -3,7 +3,6 @@
 | Prop         | Type          | Description                                                          |
 |--------------|---------------|----------------------------------------------------------------------|
 | [**fallback**](#fallback) | `JSX.Element` | Element to display while waiting for asynchronous content to resolve |
-| [**children**](#children) | `JSX.Element` | Content to render when asynchronous operations are complete          |
 
 The `<Suspense>` component coordinates asynchronous rendering in your application.
 It displays a fallback element (such as a loading spinner or skeleton placeholder) while waiting for asynchronous components or promises to resolve.

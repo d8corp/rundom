@@ -6,7 +6,6 @@ Every slot and update created inside the children belongs to that hub, which mak
 | Prop         | Type         | Description                                          |
 |--------------|--------------|------------------------------------------------------|
 | [**hub**](#hub) | `Hub`      | Hub instance that owns the reactive context of the children |
-| [**children**](#children) | `JSXElement` | Content rendered inside the hub context      |
 
 ## Basic usage
 ---

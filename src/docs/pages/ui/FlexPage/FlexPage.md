@@ -6,7 +6,6 @@ It supports alignment, justification, gap, wrapping, direction, padding, and mor
 | Prop                       | Type                                             | Description                                                                                                      |
 |----------------------------|--------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | [**align**](#align)        | `ObservableProp<FlexAlign \| undefined>`         | Sets cross-axis alignment via [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)        |
-| **class**                  | `ObservableProp<string>`                         | Additional CSS class(es) to apply to the root element                                                            |
 | [**as**](#as)              | `DynamicType`                                    | HTML tag or component to render as the root element (default: `'div'`)                                           |
 | [**flex**](#flex-property) | `ObservableProp<number \| boolean \| undefined>` | Sets `flex` on the container. `true` becomes `1`                                                                 |
 | [**gap**](#gap)            | `ObservableProp<FlexGap \| undefined>`           | Sets `gap`. A number means a single value, an array is `row` and `column`                                        |
@@ -14,7 +13,6 @@ It supports alignment, justification, gap, wrapping, direction, padding, and mor
 | [**justify**](#justify)    | `ObservableProp<FlexJustify \| undefined>`       | Sets main-axis alignment via [justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content) |
 | [**padding**](#padding)    | `ObservableProp<FlexPadding \| undefined>`       | Sets `padding` in pixels                                                                                         |
 | [**reverse**](#reverse)    | `ObservableProp<boolean \| undefined>`           | Reverses the flex direction                                                                                      |
-| **style**                  | `HTMLStyleProp`                                  | Inline styles to apply to the root element                                                                       |
 | [**vertical**](#vertical)  | `ObservableProp<boolean \| undefined>`           | Sets `flex-direction: column` when `true`                                                                        |
 | [**wrap**](#wrap)          | `ObservableProp<boolean \| undefined>`           | Enables `flex-wrap: wrap`                                                                                        |
 

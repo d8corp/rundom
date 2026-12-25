@@ -7,7 +7,6 @@ It is a preset of [\<Text>](/ui/text): `color='muted'` and `size='xs'` by defaul
 |--------------|--------------------------------------------|----------------------------------------------|
 | [**color**](#color) | `ObservableProp<TextColor>`        | Text color; defaults to `'muted'`            |
 | [**size**](#size) | `ObservableProp<TextSize>`           | Font size; defaults to `'xs'`                |
-| **children** | `JSX.Element`                              | Description text                             |
 
 `<Description>` also accepts every other [\<Text>](/ui/text) prop and all standard `<span>` attributes.
 

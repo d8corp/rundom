@@ -5,7 +5,6 @@ When the condition is reactive, only the content of `<Show>` is replaced. The co
 
 | Prop                      | Type                          | Description                                  |
 |---------------------------|-------------------------------|----------------------------------------------|
-| [**children**](#children) | `JSX.Element`                 | Content rendered while `when` is truthy      |
 | [**fallback**](#fallback) | `JSX.Element`                 | Content rendered while `when` is falsy       |
 | [**when**](#when)         | `Slot<T>` \| `() => T` \| `T` | Condition that selects what to render        |
 

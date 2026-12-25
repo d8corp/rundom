@@ -2,11 +2,11 @@
 
 | Prop                 | Type                                                         | Description                                                               |
 |----------------------|--------------------------------------------------------------|---------------------------------------------------------------------------|
+| [**cache**](#cache)         | `Map<LazyResult, Component>`                                 | Optional cache map of already loaded components                           |
 | [**component**](#component) | `Reactive<LazyResult<C> \| C>` \| `Slot<LazyResult<C> \| C>` | Reactive slot or function returning a component or promise of a component |
 | [**fallback**](#fallback)   | `JSX.Element`                                                | Element to render while the component is loading                          |
-| [**show**](#show)           | `ObservableProp<boolean>`                                    | Condition to determine whether to load and render the component           |
 | [**render**](#render)       | `(Component: C) => JSX.Element`                              | Custom render function for the loaded component                           |
-| [**cache**](#cache)         | `Map<LazyResult, Component>`                                 | Optional cache map of already loaded components                           |
+| [**show**](#show)           | `ObservableProp<boolean>`                                    | Condition to determine whether to load and render the component           |
 
 The `<Lazy>` component enables code-splitting and dynamic component loading.
 It defers loading a component's code until it is actually needed, reducing the initial bundle size and improving startup performance.

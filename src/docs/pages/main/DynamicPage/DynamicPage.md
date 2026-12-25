@@ -5,7 +5,6 @@ Use it when you do not know in advance what to render. It saves you from repeati
 
 | Prop                      | Type                          | Description                                  |
 |---------------------------|-------------------------------|----------------------------------------------|
-| [**children**](#children) | `JSX.Element`                 | Content placed inside the rendered element   |
 | [**as**](#as)   | `HTMLElementTagName` \| `Component` \| `Slot<HTMLElementTagName \| Component>` | What to render (default: `'div'`)        |
 
 All other props are passed to the rendered tag or component.

@@ -8,7 +8,6 @@ It supports font size, weight, color, decoration, alignment, wrapping, word brea
 | [**align**](#align) | `ObservableProp<TextAlign>`         | Sets the [text alignment](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align#values)                                     |
 | [**box**](#box) | `ObservableProp<TextBox>`           | Controls text box trimming and edge using [text-box](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box)                   |
 | [**break**](#break) | `ObservableProp<TextBreak>`         | Controls how long words break across lines using [word-break](https://developer.mozilla.org/en-US/docs/Web/CSS/word-break#values) |
-| **children**   | `JSX.Element`                       | Text content to render                                                                                                            |
 | [**color**](#color) | `ObservableProp<TextColor>`         | Sets the text color. Available values: `primary`, `accent`, `secondary`, `success`, `warning`, `danger`, `disabled`, `text`, `muted`, `dim` |
 | [**cursor**](#cursor) | `ObservableProp<string>`            | Sets the CSS cursor style for the text                                                                                            |
 | [**decoration**](#decoration) | `ObservableProp<TextDecoration>`    | Sets the [text decoration](https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-line#values) style                    |

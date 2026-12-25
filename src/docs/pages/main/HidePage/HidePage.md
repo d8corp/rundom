@@ -5,7 +5,6 @@ Use it when the condition describes why something should disappear: a banner is 
 
 | Prop                      | Type                          | Description                                  |
 |---------------------------|-------------------------------|----------------------------------------------|
-| [**children**](#children) | `JSX.Element`                 | Content rendered while `when` is falsy       |
 | [**fallback**](#fallback) | `JSX.Element`                 | Content rendered while `when` is truthy      |
 | [**when**](#when)         | `Slot<T>` \| `() => T` \| `T` | Condition that hides the children            |
 

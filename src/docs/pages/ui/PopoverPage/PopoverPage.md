@@ -17,6 +17,7 @@ The component inherits all [\<Card>](/ui/card) props, which means it can carry a
 | [**rect**](#rect)                   | `ObservableProp<DOMRect>`             | Target rectangle used for positioning. Defaults to an empty `DOMRect`                                           |
 | [**target**](#target)               | `PopoverTarget`                       | Element to position the card near: a `Ref`, `'parent'`, `'before'` or `'after'`. Defaults to `'parent'`         |
 | [**trigger**](#trigger)             | `PopoverTarget`                       | Element whose events control the popover. Defaults to `target`                                                  |
+| EVENTS                              |                                       |                                                                                                                 |
 | [**onChangeOpened**](#controlled-state) | `(opened: boolean) => void`       | Called when the popover changes its open state                                                                  |
 | [**onChangeRect**](#rect)           | `(rect: DOMRect) => void`             | Called when an adapter writes a new target rectangle                                                            |
 

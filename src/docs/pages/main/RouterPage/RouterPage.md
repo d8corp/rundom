@@ -4,8 +4,8 @@ You can render content based on the current URL.
 
 | Prop               | Type                     | Description                                          |
 |--------------------|--------------------------|------------------------------------------------------|
-| [**routing**](#routing) | `StateProp<Routing>`     | Routing object that defines the route structure      |
 | [**permissions**](#permissions) | `StateProp<Set<string>>` | Set of permissions required to access certain routes |
+| [**routing**](#routing) | `StateProp<Routing>`     | Routing object that defines the route structure      |
 
 Use `component` to specify the component for a route.
 Use `path` to define URL path segments.
