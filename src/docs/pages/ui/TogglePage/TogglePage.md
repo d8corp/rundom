@@ -158,20 +158,6 @@ rundom(
 )
 ```
 
-## class
----
-
-Customize the styling with a regular CSS class name:
-
-```tsx
-//! src/index.tsx
-import { rundom, Toggle } from 'rundom'
-
-rundom(
-  <Toggle class='my-toggle' />
-)
-```
-
 ## Inheritance
 ---
 
