@@ -505,6 +505,7 @@ export default function ComponentsPage () {
                     {item => (
                       <Card
                         as={Link}
+                        clickable
                         href={() => item.value.href}
                       >
                         <Preview height={140}>{() => item.value.preview}</Preview>
