@@ -1,9 +1,7 @@
 import { get, Slot, slot } from 'rune-hub'
 
 import { For, Show } from '../../../components'
-import type { ObservableProp } from '../../../types'
 import { Eyebrow, Flex, Input, Link, Scrollbar, SearchIcon } from '../../../ui'
-import { locationURL, use } from '../../../utils'
 import { menuContext } from '../../constants'
 import { hideSide, isMobile } from '../../state'
 import type { MenuItem } from '../../types'
@@ -13,21 +11,6 @@ export const sideSearch = () => ''
 
 function getTitle (children: unknown) {
   return typeof children === 'string' ? children : ''
-}
-
-function itemClass (href: ObservableProp<string | undefined>) {
-  return () => {
-    const current = locationURL.value
-    const url = use(href)
-
-    const active = url
-      ? url === '/'
-        ? current === '/'
-        : current === url || current.startsWith(`${url}/`) || current.startsWith(`${url}?`) || current.startsWith(`${url}#`)
-      : false
-
-    return active ? `${styles.item} ${styles.itemSelected}` : styles.item
-  }
 }
 
 export function Side () {
@@ -77,7 +60,7 @@ export function Side () {
               <Eyebrow color='text'>{() => group.value.title}</Eyebrow>
               <Flex vertical gap={4}>
                 <For of={() => group.value.children} key='href'>
-                  {item => <Link {...item.value} onclick={hideSide} class={itemClass(item.value.href)} />}
+                  {item => <Link {...item.value} onclick={hideSide} class={styles.item} />}
                 </For>
               </Flex>
             </Flex>
