@@ -1388,12 +1388,10 @@ h3.title {
   &_s .option {
     --box-size: 22px;
     padding: 0 6px;
-    justify-content: left;
   }
 
   &_m .option {
     --box-size: 32px;
-    justify-content: left;
     padding: 0 10px;
   }
 
@@ -1425,6 +1423,8 @@ h3.title {
 }
 
 .option {
+  justify-content: left;
+
   .description {
     color: var(--box-border-color);
   }

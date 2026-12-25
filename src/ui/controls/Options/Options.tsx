@@ -97,7 +97,7 @@ export type OptionsProps<
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-> = Merge<DynamicProps<'div'>, {
+> = Merge<DynamicProps, {
   /** Values rendered as selectable rows. */
   values: T
   /** Field name or function that identifies each row. */
