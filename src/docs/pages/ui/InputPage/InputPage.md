@@ -393,7 +393,7 @@ rundom(
     maxLength={10}
     value={value}
     placeholder='Max 10 characters'
-    after={<Text box='trim-both'>{() => `${maxLengthValue.value.length}/10`}</Text>}
+    after={() => `${maxLengthValue.value.length}/10`}
   />
 )
 ```
