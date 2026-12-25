@@ -105,14 +105,14 @@
   &:before {
     display: none;
   }
-}
 
-.itemSelected {
-  background: var(--rd--alpha-color);
-  color: var(--rd__primary_background_hover);
-  border-color: light-dark(#7C3AED1F, #8B5CF61F);
+  &[aria-current='page'] {
+    background: var(--rd--alpha-color);
+    color: var(--rd__primary_background_hover);
+    border-color: light-dark(#7C3AED1F, #8B5CF61F);
 
-  &:before {
-    display: block;
+    &:before {
+      display: block;
+    }
   }
 }

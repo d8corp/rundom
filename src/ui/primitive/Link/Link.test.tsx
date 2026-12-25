@@ -29,7 +29,7 @@ describe('BaseLink', () => {
       </Link>,
     )
 
-    expect(document.body.innerHTML).toBe('<a class="test" href="/">CANT inc.</a>')
+    expect(document.body.innerHTML).toBe('<a class="test" href="/" aria-current="page">CANT inc.</a>')
   })
 
   it('should keep class prop', () => {
@@ -39,7 +39,7 @@ describe('BaseLink', () => {
       </Link>,
     )
 
-    expect(document.body.innerHTML).toBe('<a class="test1 test2" href="/">CANT inc.</a>')
+    expect(document.body.innerHTML).toBe('<a class="test1 test2" href="/" aria-current="page">CANT inc.</a>')
   })
 
   it('should work with any search', async () => {
@@ -53,7 +53,8 @@ describe('BaseLink', () => {
 
     pushHistory('/test?phone=+7%20(999)%20999-99-99')
 
-    expect(document.body.innerHTML).toBe('<a class="test" href="/test?phone=+7%20(999)%20999-99-99">CANT inc.</a>')
+    expect(document.body.innerHTML)
+      .toBe('<a class="test" href="/test?phone=+7%20(999)%20999-99-99" aria-current="page">CANT inc.</a>')
   })
 
   it('should match the path boundary', () => {
@@ -69,10 +70,26 @@ describe('BaseLink', () => {
 
     pushHistory('/ui/option')
 
-    expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option">Option</a>')
+    expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option" aria-current="page">Option</a>')
+
+    pushHistory('/ui/option/group')
+
+    expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option" aria-current="page">Option</a>')
+  })
+
+  it('should respect exact matching for aria-current', () => {
+    rundom(
+      <Link class='test' href='/ui/option' exact>
+        Option
+      </Link>,
+    )
 
     pushHistory('/ui/option/group')
 
     expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option">Option</a>')
+
+    pushHistory('/ui/option')
+
+    expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option" aria-current="page">Option</a>')
   })
 })

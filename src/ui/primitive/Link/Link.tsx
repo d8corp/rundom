@@ -87,10 +87,12 @@ export function LinkComponent (props: LinkProps) {
   const linkReg = () => new RegExp(regString.value)
   const reg = new RDSlot(linkReg)
 
+  const active = () => reg.value.test(locationURL.value)
+
   const linkClass = () => {
     return classes([
       linkStyles.root,
-      reg.value.test(locationURL.value) && linkStyles.active,
+      active() && linkStyles.active,
       use(className),
     ])
   }
@@ -127,7 +129,15 @@ export function LinkComponent (props: LinkProps) {
     }
   }
 
-  return <a {...rest} class={root} href={getHref} onclick={handleClick} />
+  return (
+    <a
+      {...rest}
+      class={root}
+      href={getHref}
+      aria-current={() => active() ? 'page' : undefined}
+      onclick={handleClick}
+    />
+  )
 }
 
 export const Link = import.meta.env?.RD_UI_LINK

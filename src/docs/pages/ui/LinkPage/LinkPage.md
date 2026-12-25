@@ -75,7 +75,7 @@ export const Content = () => (
 ## exact
 ---
 
-By default, the active theme class is added if the URL starts with the `href` prop value, but use `exact` to compare exactly.
+By default, the active link gets `aria-current="page"` and the active theme class if the URL starts with the `href` prop value. Use `exact` to compare exactly.
 
 ```tsx
 import { Link } from 'rundom'
