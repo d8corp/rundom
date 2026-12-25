@@ -1,37 +1,22 @@
 # Option
 
-`<Option>` is a single selectable row. It is the building block of [\<Options>](/ui/options): the list handles virtualization, the selected value, and click handling, while `<Option>` renders the row and its visual state.
+`<Option>` is a single selectable row. It is the building block of [\<Options>](/ui/options): the list handles virtualization, selection, and click handling, while `<Option>` renders the row content and its visual state.
 
 It extends [\<Box>](/ui/box), so layout, colors, sizes, views, and interaction props are inherited. By default the row takes the full width, switches to the filled view when `selected` is `true`, and exposes a clickable cursor unless `disabled` is set.
 
 **Extends: [\<Box>](/ui/box)**
 
-| Prop         | Type                                              | Description                                                |
-|--------------|---------------------------------------------------|------------------------------------------------------------|
-| [**disabled**](#states) | `ObservableProp<boolean>`                         | Blocks clicks and removes the clickable interaction         |
-| [**selected**](#states) | `ObservableProp<boolean>`                         | Switches the row to the filled view                         |
-| [**value**](#value) | `V`                                               | Value represented by the row; used as the default content   |
+| Prop | Type | Description |
+|------|------|-------------|
+| [**disabled**](#states) | `ObservableProp<boolean>` | Blocks clicks and removes the clickable interaction |
+| [**selected**](#states) | `ObservableProp<boolean>` | Switches the row to the filled view |
 
-In addition to the props listed above, `<Option>` accepts all [\<Box>](/ui/box) props, including `onclick`, `style`, `color`, `size`, and `view`.
-
-## Value
----
-
-The `value` prop is the data represented by the row. When no children are provided, the value is rendered as the row content. The list passes the raw value to `onSelect` and uses it to compare the current selection.
-
-```tsx
-import { Option } from 'rundom'
-
-<Option value='Apple' />
-<Option value={{ id: 2, name: 'Banana' }}>
-  🍌 Banana
-</Option>
-```
+In addition to the props listed above, `<Option>` accepts all [\<Box>](/ui/box) props, including `onclick`, `style`, `color`, `size`, and `view`. Pass the row content as `children`; the component has no separate data or value prop.
 
 ## States
 ---
 
-`selected` and `disabled` only change the presentation and interaction. The value and the selection are controlled by the parent — either [\<Options>](/ui/options) or your own handler:
+`selected` and `disabled` only change the presentation and interaction. The row content and selection are controlled by the parent — either [\<Options>](/ui/options) or your own handler:
 
 ```tsx
 //! View
@@ -41,10 +26,10 @@ import { rundom, Flex, Option } from 'rundom'
 
 rundom(
   <Flex vertical gap={4} style={{ width: '220px' }}>
-    <Option value='Default' />
-    <Option value='Selected' selected />
-    <Option value='Disabled' disabled />
-    <Option value='Selected and disabled' selected disabled />
+    <Option>Default</Option>
+    <Option selected>Selected</Option>
+    <Option disabled>Disabled</Option>
+    <Option selected disabled>Selected and disabled</Option>
   </Flex>
 )
 ```
@@ -52,7 +37,7 @@ rundom(
 ## Manual selection
 ---
 
-When you render `<Option>` directly, pass `selected` and handle `onclick` yourself. This example keeps the selected value in a `Slot`:
+When you render `<Option>` directly, pass `selected` and handle `onclick` yourself. This example keeps the selected option in a `Slot`:
 
 ```tsx
 //! View
@@ -69,14 +54,12 @@ const selectBanana = () => selected.set('Banana')
 rundom(
   <Flex vertical gap={4} style={{ width: '220px' }}>
     <Option
-      value='Apple'
       selected={() => selected.value === 'Apple'}
       onclick={selectApple}
     >
       Apple
     </Option>
     <Option
-      value='Banana'
       selected={() => selected.value === 'Banana'}
       onclick={selectBanana}
     >
@@ -90,7 +73,7 @@ rundom(
 ## Inside Options
 ---
 
-`<Options>` passes `selected` and `onclick` to every row. Use `renderOption` to add custom content while keeping that behavior:
+`<Options>` passes `selected`, `onclick`, and the row content to every default row. Use its `children` renderer to add custom content while keeping that behavior:
 
 ```tsx
 //! View
@@ -105,18 +88,14 @@ const icons: Record<string, string> = {
   Banana: '🍌',
   Cherry: '🍒',
 }
-const options = [
-  { value: 'Apple' },
-  { value: 'Banana' },
-  { value: 'Cherry' },
-]
+const values = ['Apple', 'Banana', 'Cherry']
 
 rundom(
   <Options
-    options={options}
+    values={values}
     selected={selected}
-    renderOption={({ value, ...props }) => (
-      <Option {...props} value={value}>
+    children={({ props, value }) => (
+      <Option {...props}>
         {`${icons[value] ?? '•'} ${value}`}
       </Option>
     )}
@@ -125,7 +104,7 @@ rundom(
 )
 ```
 
-Spread the renderer props into the custom `<Option>` so selection and clicks keep working.
+The renderer receives the row props and the raw value. Spread the props into `<Option>` so selection and clicks keep working.
 
 ## Inheritance
 ---
@@ -140,11 +119,11 @@ import { rundom, Flex, Option } from 'rundom'
 
 rundom(
   <Flex vertical gap={4} style={{ width: '220px' }}>
-    <Option value='Primary' selected color='primary' />
-    <Option value='Accent' selected color='accent' />
-    <Option value='Success' selected color='success' />
-    <Option value='Warning' selected color='warning' />
-    <Option value='Danger' selected color='danger' />
+    <Option selected color='primary'>Primary</Option>
+    <Option selected color='accent'>Accent</Option>
+    <Option selected color='success'>Success</Option>
+    <Option selected color='warning'>Warning</Option>
+    <Option selected color='danger'>Danger</Option>
   </Flex>
 )
 ```
@@ -153,7 +132,6 @@ rundom(
 ---
 
 The default styles of `<Option>` come from the theme and are configured with environment variables. Every variable is optional — set only the ones you need.
-Inside `<Options>`, the row also reads the list's `--rd-options-item-size`, `--rd-options-gap`, and `--rd-options-font-size` custom properties.
 
 | Variable                    | Description                                          |
 |-----------------------------|------------------------------------------------------|
@@ -178,6 +156,6 @@ export function Option (props: OptionProps) {
 ## What's Next?
 ---
 
-- Explore [\<Options>](/ui/options) to render a virtualized list of options
-- Explore [\<Options>](/ui/options) to build a selectable list
+- Explore [\<Options>](/ui/options) to render a virtualized list and manage selection
+- Explore [\<Dropdown>](/ui/dropdown) and [\<Select>](/ui/select) for select menus
 - Explore [\<Box>](/ui/box) to understand the inherited layout and colors
