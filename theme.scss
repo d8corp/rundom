@@ -577,7 +577,7 @@ button {
     color: var(--box-second-color);
   }
 
-  &.box_accent.button_soft {
+  &.box_accent.box_soft {
     --box-light-color: light-dark(#{$color-accent-95}, #{$color-accent-10});
 
     border: 1px solid transparent;
@@ -592,7 +592,7 @@ button {
     }
   }
 
-  &.box_accent.button_soft:not(.box_disabled) {
+  &.box_accent.box_soft:not(.box_disabled) {
     &:hover {
       --box-light-color: light-dark(#{$color-accent-90}, #{$color-accent-15});
       color: light-dark(var(--box-main-color), white);
