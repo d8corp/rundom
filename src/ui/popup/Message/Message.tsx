@@ -1,11 +1,10 @@
+import { classes } from 'html-classes'
 import type { Slot } from 'rune-hub'
 
-import { Delay } from '../../../components'
-import { useStyles } from '../../../hooks'
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Delay, Dynamic } from '../../../components'
 import type { Merge } from '../../../types'
-import { addUiCSS, Ref } from '../../../utils'
-import type { FlexElement, FlexProps, FlexStyles } from '../../primitive'
-import { Flex } from '../../primitive'
+import { addUiCSS, injectAll, Ref } from '../../../utils'
 
 export type MessageType = 'success' | 'error' | 'warning' | 'info'
 
@@ -23,10 +22,10 @@ export const messageStyles = {
   hide: import.meta.env?.RD_THEME_MESSAGE__HIDE,
 }
 
-export type MessageStyles = typeof messageStyles & FlexStyles
+export type MessageStyles = typeof messageStyles
 
-/** Props for `<Message>`: flex props plus message semantics. */
-export type MessageProps<T extends FlexElement = 'div', S extends MessageStyles = MessageStyles> = Merge<FlexProps<T, S>, {
+/** Props for `<Message>`: native props of the rendered element plus message semantics. */
+export type MessageProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   /** Semantic type that selects the color scheme; defaults to `'info'`. */
   type?: MessageType
   /** Timeout in seconds used to render the auto-hide indicator. */
@@ -34,28 +33,30 @@ export type MessageProps<T extends FlexElement = 'div', S extends MessageStyles 
 }>
 
 /** Notification surface used by the `message()` helper. */
-export function MessageComponent<T extends keyof HTMLElementTagNameMap = 'div', S extends MessageStyles = MessageStyles> ({
+export function MessageComponent<T extends DynamicType = 'div'> ({
   type = 'info',
   timeout,
+  class: className,
+  style,
   ...props
-}: MessageProps<T, S>) {
-  const styles = useStyles(messageStyles, props.class)
+}: MessageProps<T>) {
   const hideRef = new Ref<Slot<boolean>>()
 
-  const root = () => [
-    styles.root,
-    type && styles[type],
-    timeout && styles.timeout,
-    hideRef.value?.value && styles.hide,
-  ]
+  const root = injectAll([
+    messageStyles.root,
+    type && messageStyles[type],
+    timeout && messageStyles.timeout,
+    () => hideRef.value?.value && messageStyles.hide,
+    className,
+  ], classes)
 
   return (
     <Delay ref={hideRef} hide={Number(import.meta.env?.RD_UI_MESSAGE__HIDE_DELAY ?? 200)}>
-      <Flex<T, S>
-        {...props as FlexProps<T, S>}
+      <Dynamic
+        {...props as DynamicProps<T>}
         class={root}
         style={{
-          ...(props.style as any),
+          ...(style as any),
           '--rd-message-timeout': timeout ? `${timeout}s` : undefined,
         }}
       />

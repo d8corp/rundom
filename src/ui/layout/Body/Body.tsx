@@ -1,7 +1,8 @@
-import { useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
-import type { FlexElement, FlexProps, FlexStyles } from '../../primitive'
-import { Flex } from '../../primitive'
+import { classes } from 'html-classes'
+
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
+import { addUiCSS, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_BODY) {
   addUiCSS(import.meta.env.RD_THEME_BODY, 'body')
@@ -11,18 +12,19 @@ export const bodyStyles = {
   root: import.meta.env?.RD_THEME_BODY__ROOT,
 }
 
-export type BodyStyles = typeof bodyStyles & FlexStyles
+export type BodyStyles = typeof bodyStyles
 
-/** Props for `<Content>`: flex props plus the component styles. */
-export type BodyProps<T extends FlexElement = 'div', S extends BodyStyles = BodyStyles> = FlexProps<T, S>
+/** Props for `<Body>`: native props of the rendered element. */
+export type BodyProps<T extends DynamicType = 'div'> = DynamicProps<T>
 
 /** Padded content area of a `<Card>`. */
-export function BodyComponent<T extends FlexElement = 'div', S extends BodyStyles = BodyStyles> (
-  props: BodyProps<T, S>,
-) {
-  const styles = useStyles(bodyStyles, props.class)
+export function BodyComponent<T extends DynamicType = 'div'> ({
+  class: className,
+  ...props
+}: BodyProps<T>) {
+  const root = injectAll([bodyStyles.root, className], classes)
 
-  return <Flex {...props} class={styles.root} />
+  return <Dynamic {...props as DynamicProps<T>} class={root} />
 }
 
 export const Body = import.meta.env?.RD_UI_BODY

@@ -20,7 +20,7 @@ The state can be static or reactive, and the component inherits all [\\<Box>](/u
 | [**onChange**](#onchange) | `(checked: boolean) => void`                    | Callback fired when the toggle state changes               |
 
 In addition to the props listed above, `<Toggle>` accepts all standard element attributes and the layout, color, size, and view props inherited from [\<Box>](/ui/box).
-By default it renders `element='label'`, `view='soft'`, `size='s'`, and `color='primary'`.
+By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='primary'`.
 
 ## Basic usage
 ---
@@ -44,7 +44,7 @@ rundom(
 ## Label
 ---
 
-`<Toggle>` itself has no label content, so pair it with a `<Flex element='label'>` and put the label next to it:
+`<Toggle>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
 ```tsx
 //! View
@@ -54,11 +54,11 @@ import { rundom, Flex, Text, Toggle } from 'rundom'
 
 rundom(
   <Flex gap={16} wrap align='center'>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <Toggle />
       <Text cursor='pointer'>Off</Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <Toggle checked />
       <Text cursor='pointer'>On</Text>
     </Flex>
@@ -90,7 +90,7 @@ const turnOff = () => isOn.set(false)
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <Toggle checked={isOn} />
       <Text cursor='pointer'>Dynamic switch</Text>
     </Flex>
@@ -149,7 +149,7 @@ const toggleMute = (checked: boolean) => set(volume, checked ? 0 : 50)
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <Toggle checked={slot(muted)} onChange={toggleMute} />
       <Text cursor='pointer'>Mute sound</Text>
     </Flex>
@@ -161,20 +161,14 @@ rundom(
 ## class
 ---
 
-Customize the styling with a regular CSS class name, or pass an object to override the styles of specific parts:
-the object keys are `root` and `input`:
+Customize the styling with a regular CSS class name:
 
 ```tsx
 //! src/index.tsx
 import { rundom, Toggle } from 'rundom'
 
-const customStyles = {
-  root: 'my-toggle',
-  input: 'my-toggle-input',
-}
-
 rundom(
-  <Toggle class={customStyles} />
+  <Toggle class='my-toggle' />
 )
 ```
 

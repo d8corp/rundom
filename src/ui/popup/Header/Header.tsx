@@ -1,7 +1,8 @@
-import { useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
-import type { FlexElement, FlexProps, FlexStyles } from '../../primitive'
-import { Flex } from '../../primitive'
+import { classes } from 'html-classes'
+
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
+import { addUiCSS, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_HEADER) {
   addUiCSS(import.meta.env.RD_THEME_HEADER, 'header')
@@ -11,18 +12,19 @@ export const headerStyles = {
   root: import.meta.env?.RD_THEME_HEADER__ROOT,
 }
 
-export type HeaderStyles = typeof headerStyles & FlexStyles
+export type HeaderStyles = typeof headerStyles
 
-/** Props for `<Header>`: flex props plus the component styles. */
-export type HeaderProps<T extends FlexElement = 'header', S extends HeaderStyles = HeaderStyles> = FlexProps<T, S>
+/** Props for `<Header>`: native props of the rendered element. */
+export type HeaderProps<T extends DynamicType = 'header'> = DynamicProps<T>
 
 /** Header rendered as a `<header>` by default. */
-export function HeaderComponent<T extends FlexElement = 'header', S extends HeaderStyles = HeaderStyles> (
-  props: HeaderProps<T, S>,
-) {
-  const styles = useStyles(headerStyles, props.class)
+export function HeaderComponent<T extends DynamicType = 'header'> ({
+  class: className,
+  ...props
+}: HeaderProps<T>) {
+  const root = injectAll([headerStyles.root, className], classes)
 
-  return <Flex<T, S> element='header' {...props as FlexProps<T, S>} class={styles.root} />
+  return <Dynamic as='header' {...props as DynamicProps<T>} class={root} />
 }
 
 export const Header = import.meta.env?.RD_UI_HEADER

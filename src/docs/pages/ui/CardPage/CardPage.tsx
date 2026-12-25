@@ -36,7 +36,7 @@ export default function CardPage () {
         <Preview>
           <SearchIcon size={24} />
         </Preview>
-        <Body vertical>
+        <Body as={Flex} vertical>
           <CardTitle>Search</CardTitle>
           <Description>Find anything in the documentation.</Description>
         </Body>
@@ -47,7 +47,7 @@ export default function CardPage () {
         <Header>
           Card header
         </Header>
-        <Body vertical>
+        <Body as={Flex} vertical>
           <Description>Card content goes here.</Description>
         </Body>
       </Card>
@@ -92,7 +92,7 @@ export default function CardPage () {
         <Preview>
           <SearchIcon size={24} />
         </Preview>
-        <Body vertical>
+        <Body as={Flex} vertical>
           <CardTitle>Components</CardTitle>
           <Description>Browse all components from a single page.</Description>
         </Body>
@@ -100,7 +100,7 @@ export default function CardPage () {
     ),
     clickable: (
       <Card width={220} clickable onclick={() => message('Card clicked')}>
-        <Body vertical>
+        <Body as={Flex} vertical>
           <CardTitle>Clickable card</CardTitle>
           <Description>Card with the clickable style.</Description>
         </Body>

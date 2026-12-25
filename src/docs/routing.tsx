@@ -296,11 +296,6 @@ export const routing = createRouting([
           },
           {
             index: true,
-            path: 'use-styles',
-            component: lazy(() => import('./pages/main/UseStylesPage')),
-          },
-          {
-            index: true,
             path: 'ref',
             component: lazy(() => import('./pages/main/RefPage')),
           },

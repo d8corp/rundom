@@ -105,7 +105,7 @@ export default function TextareaPage () {
     disabled: (
       <Flex vertical gap={8}>
         <Textarea placeholder='Name' value='Mike' disabled={isDisabled} />
-        <Flex element='label' gap={8}>
+        <Flex as='label' gap={8}>
           <Toggle checked={isDisabled} />
           disabled
         </Flex>
@@ -114,7 +114,7 @@ export default function TextareaPage () {
     readonly: (
       <Flex vertical gap={8}>
         <Textarea placeholder='Name' value='Mike' readonly={readonly} />
-        <Flex element='label' gap={8}>
+        <Flex as='label' gap={8}>
           <Toggle checked={readonly} />
           readonly
         </Flex>
@@ -122,7 +122,7 @@ export default function TextareaPage () {
     ),
     autofocus: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8}>
+        <Flex as='label' gap={8}>
           <Toggle checked={autofocus} />
           Show textarea
         </Flex>
@@ -138,13 +138,13 @@ export default function TextareaPage () {
       </Flex>
     ),
     name: (
-      <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+      <Flex as='form' vertical gap={8} onsubmit={submitForm}>
         <Textarea name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
     required: (
-      <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+      <Flex as='form' vertical gap={8} onsubmit={submitForm}>
         <Textarea required name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>

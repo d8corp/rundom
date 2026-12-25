@@ -19,7 +19,7 @@ The popover renders the card through [\<Portal>](/portal), so the list is not cl
 | [**optionsProps**](#optionsprops)   | `DropdownOptionsProps<T, M, K>`           | Extra props forwarded to the inner options list                   |
 | [**onSelect**](#onselect)           | `SelectOnSelect<T, M, K>`                 | Called after the selection changes                                |
 
-In addition to the props listed above, `<Dropdown>` accepts all [\<Popover>](/ui/popover) props, including `placement`, `opened`, `adapter`, `target` and `trigger`, as well as the inherited [\<Card>](/ui/card) props such as `width`, `vertical` and `class`.
+In addition to the props listed above, `<Dropdown>` accepts all [\<Popover>](/ui/popover) props, including `placement`, `opened`, `adapter`, `target` and `trigger`, as well as the inherited [\<Card>](/ui/card) props such as `width` and `class`.
 
 ## Basic usage
 ---
@@ -321,7 +321,7 @@ rundom(
 ## optionsProps
 ---
 
-`optionsProps` forwards extra props to the inner [\<Options>](/ui/options) list, for the cases the dedicated props do not cover. The type excludes the selection props — `values`, `key`, `selected`, `size`, `multiple`, `onSelect` and `children` — because `<Dropdown>` sets them itself, and accepts the rest of the options props, such as `overflow`, `stable`, `padding`, `class` and `style`:
+`optionsProps` forwards extra props to the inner [\<Options>](/ui/options) list, for the cases the dedicated props do not cover. It accepts any options prop, such as `scrollbarProps`, `class` and `style`:
 
 ```tsx
 //! View
@@ -342,7 +342,7 @@ rundom(
     <Dropdown
       values={fruits}
       selected={selected}
-      optionsProps={{ overflow: 'scroll' }}
+      optionsProps={{ scrollbarProps: { overflow: 'scroll' } }}
     />
   </Button>
 )

@@ -264,6 +264,5 @@ Now that you have a working [Rundom](/) application, explore more advanced featu
 
 ### Styling & Utilities
 
-- **[useStyles](/use-styles)** — Scoped and dynamic styling for components.
 - **[Context](/context)** — Share state across component trees without prop drilling.
 - **[Ref](/ref)** — Access DOM elements directly.

@@ -53,7 +53,7 @@ export type BoxProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
 - Static defaults are destructured (`size = 'm'`, `color = 'neutral'`).
 - `class` is a plain class value (`ObservableProp<string>`): destructure it as `class: className` and join it with the own theme classes through `injectAll([...ownStyles, className], classes)`. Class objects keyed by style names are no longer passed to `Box` or `Card`; a nested component passes its own class names directly (for example `class={styles.input}`).
 - Classes are bound reactively via `inject` / `injectAll` and combined with `classes` from `html-classes`.
-- The base primitive or HTML tag is rendered through `Dynamic` with `as` (or through `Flex`, which still uses `element`):
+- The base primitive or HTML tag is rendered through `Dynamic` with `as`; `Flex` also uses `as` now (pass `as={Link}` for a link, there is no `element` prop anywhere):
 
 ```tsx
 export function BoxComponent<T extends DynamicType = 'div'> ({
@@ -72,7 +72,7 @@ export function BoxComponent<T extends DynamicType = 'div'> ({
   return <Dynamic {...props as DynamicProps<T>} class={root} />
 }
 ```
-- `Box` and `Card` render a plain element through `Dynamic`; their flex layout comes from CSS (`display: flex` in the theme), not from the `Flex` component. Native `style` is the way to adjust that layout inline.
+- `Box`, `Card` and the Flex wrappers (`Body`, `CardTitle`, `Header`, `Preview`, `Message`, `Scrollbar`, `Field`) render a plain element through `Dynamic`; their layout comes from CSS (`display: flex` or `display: grid` in the theme), not from the `Flex` component. Pass `as={Flex}` when a wrapper needs Flex props such as `vertical`, `gap` or `align`, or wrap the content in `<Flex>`. Native `style` is the way to adjust layout inline.
 
 ## 4. Support for overriding via env
 
@@ -102,6 +102,6 @@ Contains only a re-export: `export * from './Box'`.
 
 ## 8. Composing other components
 
-- When a component composes other components internally, forward their props through a dedicated `xxxProps` prop (for example, `Dropdown` renders `Options` and exposes `optionsProps`).
+- When a component composes other components internally, forward their props through a dedicated `xxxProps` prop (for example, `Dropdown` renders `Options` and exposes `optionsProps`, and `Options` renders `Scrollbar` and exposes `scrollbarProps`).
 - Type `xxxProps` from the nested component's props, omitting what the wrapper controls or conflicts with (for example `children`).
 - Destructure `xxxProps` and spread it onto the nested component last, so the caller's values override the wrapper's defaults.

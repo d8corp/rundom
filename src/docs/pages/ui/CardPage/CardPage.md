@@ -22,7 +22,7 @@ It is only the surface, so its content is assembled from separate parts and a ca
 
 In addition to the props listed above, `<Card>` accepts the native attributes of the rendered element. The card stacks its content in a column, so `<Card>` itself takes no layout props; wrap the content in [\<Flex>](/ui/flex) when it needs a different arrangement.
 
-`<Header>`, `<Preview>`, `<Body>` and `<CardTitle>` accept all [\<Flex>](/ui/flex) props.
+`<Header>`, `<Preview>`, `<Body>` and `<CardTitle>` render plain elements and accept the native attributes of the element chosen with `as`. Pass `as={Flex}` when a part needs [\<Flex>](/ui/flex) props.
 `<Description>` accepts all [\<Text>](/ui/text) props.
 
 ## Children
@@ -48,7 +48,7 @@ rundom(
 ---
 
 `<Body>` wraps the card body and applies the themed padding and gap.
-It inherits from [\<Flex>](/ui/flex), so its layout can be adjusted with Flex props:
+It renders a plain element; pass `as={Flex}` when you need Flex layout props such as `vertical`:
 
 ```tsx
 //! View
@@ -69,7 +69,7 @@ rundom(
 ---
 
 Add `<Preview>` above the body to render the dotted preview area.
-It accepts any content and all [\<Flex>](/ui/flex) props:
+It accepts any content and native element attributes; pass `as={Flex}` for layout props:
 
 ```tsx
 //! View
@@ -81,6 +81,7 @@ import {
   Card,
   CardTitle,
   Description,
+  Flex,
   Preview,
   SearchIcon,
 } from 'rundom'
@@ -90,7 +91,7 @@ rundom(
     <Preview>
       <SearchIcon size={24} />
     </Preview>
-    <Body vertical>
+    <Body as={Flex} vertical>
       <CardTitle>Search</CardTitle>
       <Description>Find anything in the documentation.</Description>
     </Body>
@@ -102,20 +103,20 @@ rundom(
 ---
 
 Add `<Header>` above the body to render a semantic `<header>` with the themed header styles.
-It accepts all [\<Flex>](/ui/flex) props:
+It renders a plain element; pass `as={Flex}` for layout props:
 
 ```tsx
 //! View
 //> header
 //! Code
-import { rundom, Body, Card, Description, Header } from 'rundom'
+import { rundom, Body, Card, Description, Flex, Header } from 'rundom'
 
 rundom(
   <Card width={260}>
     <Header>
       Card header
     </Header>
-    <Body vertical>
+    <Body as={Flex} vertical>
       <Description>Card content goes here.</Description>
     </Body>
   </Card>
@@ -211,6 +212,7 @@ import {
   Card,
   CardTitle,
   Description,
+  Flex,
   Link,
   Preview,
   SearchIcon,
@@ -221,7 +223,7 @@ rundom(
     <Preview>
       <SearchIcon size={24} />
     </Preview>
-    <Body vertical>
+    <Body as={Flex} vertical>
       <CardTitle>Components</CardTitle>
       <Description>Browse all components from a single page.</Description>
     </Body>
@@ -239,11 +241,11 @@ A clickable card gets the clickable style: the pointer cursor, the hover lift an
 //! View
 //> clickable
 //! Code
-import { rundom, Card, Body, CardTitle, Description, message } from 'rundom'
+import { rundom, Card, Body, CardTitle, Description, Flex, message } from 'rundom'
 
 rundom(
   <Card width={220} clickable onclick={() => message('Card clicked')}>
-    <Body vertical>
+    <Body as={Flex} vertical>
       <CardTitle>Clickable card</CardTitle>
       <Description>Card with the clickable style.</Description>
     </Body>

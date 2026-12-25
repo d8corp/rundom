@@ -1,8 +1,8 @@
 import { classes } from 'html-classes'
 
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
 import { addUiCSS, injectAll } from '../../../utils'
-import type { FlexElement, FlexProps } from '../../primitive'
-import { Flex } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_FIELD) {
   addUiCSS(import.meta.env.RD_THEME_FIELD, 'field')
@@ -14,22 +14,17 @@ export const fieldStyles = {
 
 export type FieldStyles = typeof fieldStyles
 
-/** Props for `<Field>`: flex props of the rendered container. */
-export type FieldProps<T extends FlexElement = 'div'> = FlexProps<T>
+/** Props for `<Field>`: native props of the rendered element. */
+export type FieldProps<T extends DynamicType = 'div'> = DynamicProps<T>
 
-/** Container for form controls: a `<Flex>` that places its content in a grid. */
-export function FieldComponent<T extends FlexElement = 'div'> ({
+/** Container for form controls; the theme places its content in a grid. */
+export function FieldComponent<T extends DynamicType = 'div'> ({
   class: className,
   ...props
 }: FieldProps<T>) {
   const root = injectAll([fieldStyles.root, className], classes)
 
-  return (
-    <Flex
-      {...(props as FlexProps)}
-      class={root}
-    />
-  )
+  return <Dynamic {...props as DynamicProps<T>} class={root} />
 }
 
 export const Field = import.meta.env?.RD_UI_FIELD

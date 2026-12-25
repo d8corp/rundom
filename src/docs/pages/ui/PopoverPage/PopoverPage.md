@@ -5,7 +5,7 @@ It renders through [\<Portal>](/portal) and is positioned from the target's boun
 
 The card is rendered only while it is visible. An [adapter](#adapter) connects the trigger events to the open state and keeps the card in sync with the target.
 
-The component inherits all [\<Card>](/ui/card) props, which means it can carry arbitrary content and be shaped with the usual card surface, size, padding and layout options.
+The component inherits all [\<Card>](/ui/card) props, which means it can carry arbitrary content and be shaped with the usual card surface and size options. Wrap the content in [\<Flex>](/ui/flex) to set padding, gap or direction.
 
 | Prop                                | Type                                  | Description                                                                                                     |
 |-------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -20,7 +20,7 @@ The component inherits all [\<Card>](/ui/card) props, which means it can carry a
 | [**onChangeOpened**](#controlled-state) | `(opened: boolean) => void`       | Called when the popover changes its open state                                                                  |
 | [**onChangeRect**](#rect)           | `(rect: DOMRect) => void`             | Called when an adapter writes a new target rectangle                                                            |
 
-In addition to the props listed above, `<Popover>` accepts all [\<Card>](/ui/card) props, including `size`, `width`, `height`, `padding`, `gap` and event handlers.
+In addition to the props listed above, `<Popover>` accepts all [\<Card>](/ui/card) props, including `size`, `width`, `height` and event handlers. Wrap the content in [\<Flex>](/ui/flex) to set `padding`, `gap` or direction.
 
 ## Basic usage
 ---
@@ -31,13 +31,15 @@ Place `<Popover>` inside the element that should open it. The default `popoverCl
 //! View
 //> basic
 //! Code
-import { rundom, Button, Popover } from 'rundom'
+import { rundom, Button, Flex, Popover } from 'rundom'
 
 rundom(
   <Button>
     Click me
-    <Popover padding={8}>
-      Popover content
+    <Popover>
+      <Flex padding={8}>
+        Popover content
+      </Flex>
     </Popover>
   </Button>
 )
@@ -46,7 +48,7 @@ rundom(
 ## Card
 ---
 
-Since `<Popover>` renders a [\<Card>](/ui/card), it accepts the card surface, size, width and layout props.
+Since `<Popover>` renders a [\<Card>](/ui/card), it accepts the card surface, size and width props. Wrap the content in [\<Flex>](/ui/flex) when it needs padding or gap.
 Compose the content with [\<Preview>](/ui/card#preview), [\<Body>](/ui/card#content), [\<CardTitle>](/ui/card#content) and [\<Description>](/ui/description):
 
 ```tsx
@@ -56,7 +58,7 @@ Compose the content with [\<Preview>](/ui/card#preview), [\<Body>](/ui/card#cont
 import {
   rundom,
   Body, Button, CardTitle, Description,
-  HtmlIcon, Popover, Preview,
+  Flex, HtmlIcon, Popover, Preview,
 } from 'rundom'
 
 rundom(
@@ -66,10 +68,10 @@ rundom(
       <Preview>
         <HtmlIcon size={20} />
       </Preview>
-      <Body vertical>
+      <Body as={Flex} vertical>
         <CardTitle>Popover title</CardTitle>
         <Description>
-          The card surface accepts size, width, padding and gap.
+          The card surface accepts size and width.
         </Description>
       </Body>
     </Popover>
@@ -93,46 +95,58 @@ rundom(
   <Flex wrap gap={12}>
     <Button>
       Click Me
-      <Popover vertical padding={10} gap={8}>
-        First popover
-        <Button>
-          Click Me
-          <Popover padding={10}>Second popover</Popover>
-        </Button>
+      <Popover>
+        <Flex vertical padding={10} gap={8}>
+          First popover
+          <Button>
+            Click Me
+            <Popover>
+              <Flex padding={10}>Second popover</Flex>
+            </Popover>
+          </Button>
+        </Flex>
       </Popover>
     </Button>
     <Button>
       Hover Me
-      <Popover vertical adapter={popoverHoverAdapter} padding={10} gap={8}>
-        First popover
-        <Button>
-          Hover Me
-          <Popover adapter={popoverHoverAdapter} padding={10}>
-            Second popover
-          </Popover>
-        </Button>
+      <Popover adapter={popoverHoverAdapter}>
+        <Flex vertical padding={10} gap={8}>
+          First popover
+          <Button>
+            Hover Me
+            <Popover adapter={popoverHoverAdapter}>
+              <Flex padding={10}>Second popover</Flex>
+            </Popover>
+          </Button>
+        </Flex>
       </Popover>
     </Button>
     <Button>
       Click Me
-      <Popover vertical padding={10} gap={8}>
-        First popover
-        <Button>
-          Hover Me
-          <Popover adapter={popoverHoverAdapter} padding={10}>
-            Second popover
-          </Popover>
-        </Button>
+      <Popover>
+        <Flex vertical padding={10} gap={8}>
+          First popover
+          <Button>
+            Hover Me
+            <Popover adapter={popoverHoverAdapter}>
+              <Flex padding={10}>Second popover</Flex>
+            </Popover>
+          </Button>
+        </Flex>
       </Popover>
     </Button>
     <Button>
       Hover Me
-      <Popover vertical adapter={popoverHoverAdapter} padding={10} gap={8}>
-        First popover
-        <Button>
-          Click Me
-          <Popover padding={10}>Second popover</Popover>
-        </Button>
+      <Popover adapter={popoverHoverAdapter}>
+        <Flex vertical padding={10} gap={8}>
+          First popover
+          <Button>
+            Click Me
+            <Popover>
+              <Flex padding={10}>Second popover</Flex>
+            </Popover>
+          </Button>
+        </Flex>
       </Popover>
     </Button>
   </Flex>
@@ -183,12 +197,11 @@ rundom(
         <Popover
           height={100}
           width={200}
-          align='center'
-          justify='center'
           placement={placement}
-          padding={8}
         >
-          {placement}
+          <Flex align='center' justify='center' padding={8} style={{ width: '100%', height: '100%' }}>
+            {placement}
+          </Flex>
         </Popover>
       </Button>
     ))}
@@ -218,12 +231,11 @@ rundom(
         <Popover
           height={100}
           width={200}
-          align='center'
-          justify='center'
           placement={placement}
-          padding={8}
         >
-          {placement}
+          <Flex align='center' justify='center' padding={8} style={{ width: '100%', height: '100%' }}>
+            {placement}
+          </Flex>
         </Popover>
       </Button>
     ))}
@@ -258,8 +270,10 @@ rundom(
         Open popover
       </Button>
     </Flex>
-    <Popover target={targetRef} padding={8}>
-      Positioned near the target
+    <Popover target={targetRef}>
+      <Flex padding={8}>
+        Positioned near the target
+      </Flex>
     </Popover>
   </>
 )
@@ -282,10 +296,12 @@ const triggerRef = new Ref<HTMLButtonElement>()
 rundom(
   <Flex justify='space-around' align='center' gap={16} wrap>
     <Button ref={triggerRef}>Trigger element</Button>
-    <Card width={180} padding={10}>
+    <Card as={Flex} width={180} padding={10}>
       Popover owner
-      <Popover trigger={triggerRef} padding={8}>
-        Triggered from the button
+      <Popover trigger={triggerRef}>
+        <Flex padding={8}>
+          Triggered from the button
+        </Flex>
       </Popover>
     </Card>
   </Flex>
@@ -352,8 +368,10 @@ rundom(
   <Flex gap={12} align='center' wrap>
     <Button>
       Open popover
-      <Popover rect={targetRect} placement='vertical-auto' padding={8}>
-        Positioned from the target rectangle
+      <Popover rect={targetRect} placement='vertical-auto'>
+        <Flex padding={8}>
+          Positioned from the target rectangle
+        </Flex>
       </Popover>
     </Button>
     Target size: {rectSize}
@@ -374,13 +392,15 @@ The hide delay is configured with `RD_UI_POPOVER_HIDE_DELAY` and is 300 ms by de
 //! View
 //> delay
 //! Code
-import { rundom, Button, Popover, popoverHoverAdapter } from 'rundom'
+import { rundom, Button, Flex, Popover, popoverHoverAdapter } from 'rundom'
 
 rundom(
   <Button>
     Hover me
-    <Popover adapter={popoverHoverAdapter} delay={500} padding={8}>
-      Shown after 500 ms
+    <Popover adapter={popoverHoverAdapter} delay={500}>
+      <Flex padding={8}>
+        Shown after 500 ms
+      </Flex>
     </Popover>
   </Button>
 )
@@ -413,12 +433,13 @@ rundom(
       <Popover
         adapter={popoverHoverAdapter}
         noninteractive={noninteractive}
-        padding={8}
       >
-        Non-interactive hint
+        <Flex padding={8}>
+          Non-interactive hint
+        </Flex>
       </Popover>
     </Button>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <Toggle checked={noninteractive} onChange={setNoninteractive} />
       <Text cursor='pointer'>noninteractive</Text>
     </Flex>
@@ -468,24 +489,32 @@ rundom(
   <Flex gap={8} wrap>
     <Button>
       click
-      <Popover padding={8}>Opens on click</Popover>
+      <Popover>
+        <Flex padding={8}>Opens on click</Flex>
+      </Popover>
     </Button>
     <Button>
       click-open
-      <Popover adapter={popoverClickOpenAdapter} padding={8}>
-        Stays until an outside click
+      <Popover adapter={popoverClickOpenAdapter}>
+        <Flex padding={8}>
+          Stays until an outside click
+        </Flex>
       </Popover>
     </Button>
     <Button>
       hover
-      <Popover adapter={popoverHoverAdapter} padding={8}>
-        Opens on hover
+      <Popover adapter={popoverHoverAdapter}>
+        <Flex padding={8}>
+          Opens on hover
+        </Flex>
       </Popover>
     </Button>
     <Button>
       focus
-      <Popover adapter={popoverFocusAdapter} padding={8}>
-        Opens on focus
+      <Popover adapter={popoverFocusAdapter}>
+        <Flex padding={8}>
+          Opens on focus
+        </Flex>
       </Popover>
     </Button>
   </Flex>
@@ -500,7 +529,7 @@ The click and hover adapters observe the target size and call `update` when it c
 //! View
 //> updateSize
 //! Code
-import { rundom, Body, Button, Card, Popover } from 'rundom'
+import { rundom, Body, Button, Card, Flex, Popover } from 'rundom'
 import { Slot } from 'rune-hub'
 
 const resizeWidth = new Slot(() => 250)
@@ -511,19 +540,16 @@ const resize = () => {
 
 rundom(
   <Card width={resizeWidth}>
-    <Body vertical>
+    <Body as={Flex} vertical>
       <Button>
         Click Me
-        <Popover
-          vertical
-          placement='vertical-center'
-          padding={8}
-          gap={8}
-        >
-          Popover content
-          <Button onclick={resize}>
-            Resize
-          </Button>
+        <Popover placement='vertical-center'>
+          <Flex vertical padding={8} gap={8}>
+            Popover content
+            <Button onclick={resize}>
+              Resize
+            </Button>
+          </Flex>
         </Popover>
       </Button>
     </Body>
@@ -613,13 +639,15 @@ Pass a function that refreshes `rect` and calls `update` to reposition the card,
 //! View
 //> contextMenu
 //! Code
-import { rundom, Card, Popover, popoverContextMenuAdapter } from 'rundom'
+import { rundom, Card, Flex, Popover, popoverContextMenuAdapter } from 'rundom'
 
 rundom(
-  <Card height={300} justify='space-around' align='center' gap={16} wrap>
+  <Card as={Flex} height={300} justify='space-around' align='center' gap={16} wrap>
     Right Click on here
-    <Popover adapter={popoverContextMenuAdapter} padding={8}>
-      Triggered by right click
+    <Popover adapter={popoverContextMenuAdapter}>
+      <Flex padding={8}>
+        Triggered by right click
+      </Flex>
     </Popover>
   </Card>
 )
@@ -633,17 +661,18 @@ rundom(
 //! View
 //> selectionAdapter
 //! Code
-import { rundom, Card, Popover, popoverSelectionAdapter } from 'rundom'
+import { rundom, Card, Flex, Popover, popoverSelectionAdapter } from 'rundom'
 
 rundom(
-  <Card height={300} justify='space-around' align='center' gap={16} wrap>
+  <Card as={Flex} height={300} justify='space-around' align='center' gap={16} wrap>
     Select this text
     <Popover
       placement='vertical-center'
       adapter={popoverSelectionAdapter}
-      padding={8}
     >
-      Triggered by selection: {() => String(window.getSelection())}
+      <Flex padding={8}>
+        Triggered by selection: {() => String(window.getSelection())}
+      </Flex>
     </Popover>
   </Card>
 )

@@ -80,7 +80,7 @@ export default function InputPage () {
     disabled: (
       <Flex vertical gap={8}>
         <Input placeholder='Enter your name' value='Mike' disabled={isDisabled} />
-        <Flex element='label' gap={8}>
+        <Flex as='label' gap={8}>
           <Toggle checked={isDisabled} />
           disabled
         </Flex>
@@ -89,7 +89,7 @@ export default function InputPage () {
     readonly: (
       <Flex vertical gap={8}>
         <Input placeholder='Enter your name' value='Mike' readonly={readonly} />
-        <Flex element='label' gap={8}>
+        <Flex as='label' gap={8}>
           <Toggle checked={readonly} />
           readonly
         </Flex>
@@ -97,7 +97,7 @@ export default function InputPage () {
     ),
     autofocus: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8}>
+        <Flex as='label' gap={8}>
           <Toggle checked={autofocus} />
           Show input
         </Flex>
@@ -113,13 +113,13 @@ export default function InputPage () {
       </Flex>
     ),
     name: (
-      <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+      <Flex as='form' vertical gap={8} onsubmit={submitForm}>
         <Input name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
     ),
     required: (
-      <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+      <Flex as='form' vertical gap={8} onsubmit={submitForm}>
         <Input required name='name' placeholder='Name' />
         <Button view='filled' type='submit'>Submit</Button>
       </Flex>
@@ -164,7 +164,7 @@ export default function InputPage () {
         </Field>
         <Divider />
         <Card size='l'>
-          <Body vertical>
+          <Body as={Flex} vertical>
             <Flex align='start'>
               <Flex flex vertical>
                 <Label>API Key</Label>

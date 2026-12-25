@@ -391,7 +391,6 @@ The element itself is created only once, and only the affected DOM properties ar
 - Use kebab-case CSS names in `style`, such as `background-color`.
 - Bind changing values with `Slot` or getter functions instead of recreating elements.
 - Use [\<For>](/for) for reactive lists and [\<Show>](/show) / [\<Hide>](/hide) for conditional content.
-- Use [useStyles](/use-styles) to scope styles inside components.
 
 ```tsx
 import { rundom } from 'rundom'
@@ -418,4 +417,3 @@ Now that you understand JSX DOM elements, explore these related topics:
 - **[State Management](/state-management)** — Bind state to attributes, styles, and content with `rune-hub`.
 - **[Ref](/ref)** — Work with DOM elements and browser APIs directly.
 - **[For](/for)** — Render efficient reactive lists with automatic reconciliation.
-- **[useStyles](/use-styles)** — Scoped and dynamic styling for components.

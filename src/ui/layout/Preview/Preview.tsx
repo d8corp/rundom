@@ -1,8 +1,9 @@
-import { useStyles } from '../../../hooks'
+import { classes } from 'html-classes'
+
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
 import type { Merge, ObservableProp } from '../../../types'
-import { addUiCSS, inject } from '../../../utils'
-import type { FlexElement, FlexProps, FlexStyles } from '../../primitive'
-import { Flex } from '../../primitive'
+import { addUiCSS, inject, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_PREVIEW) {
   addUiCSS(import.meta.env.RD_THEME_PREVIEW, 'preview')
@@ -12,10 +13,10 @@ export const previewStyles = {
   root: import.meta.env?.RD_THEME_PREVIEW__ROOT,
 }
 
-export type PreviewStyles = typeof previewStyles & FlexStyles
+export type PreviewStyles = typeof previewStyles
 
-/** Props for `<Preview>`: flex props plus the component styles. */
-export type PreviewProps<T extends FlexElement = 'div', S extends PreviewStyles = PreviewStyles> = Merge<FlexProps<T, S>, {
+/** Props for `<Preview>`: native props of the rendered element plus dimensions. */
+export type PreviewProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   /** Preview width; numbers are converted to pixels. */
   width?: ObservableProp<string | number | undefined>
   /** Preview height; numbers are converted to pixels. */
@@ -23,23 +24,24 @@ export type PreviewProps<T extends FlexElement = 'div', S extends PreviewStyles 
 }>
 
 /** Visual preview area of a `<Card>`, usually an image or illustration. */
-export function PreviewComponent<T extends FlexElement = 'div', S extends PreviewStyles = PreviewStyles> ({
+export function PreviewComponent<T extends DynamicType = 'div'> ({
   width,
   height,
   style,
+  class: className,
   ...props
-}: PreviewProps<T, S>) {
-  const styles = useStyles(previewStyles, props.class)
+}: PreviewProps<T>) {
+  const root = injectAll([previewStyles.root, className], classes)
 
   return (
-    <Flex<T, S>
-      {...props as FlexProps<T, S>}
+    <Dynamic
+      {...props as DynamicProps<T>}
       style={{
         width: inject(width, width => typeof width === 'number' ? `${width}px` : width),
         height: inject(height, height => typeof height === 'number' ? `${height}px` : height),
         ...style,
       }}
-      class={styles.root}
+      class={root}
     />
   )
 }

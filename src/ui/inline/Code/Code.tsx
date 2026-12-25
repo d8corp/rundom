@@ -18,7 +18,7 @@ export interface CodeProps extends BoxProps<'code'> {
   children?: ObservableProp<string | undefined>
 }
 
-/** Inline code element rendered as a soft `<Box element="code">`. */
+/** Inline code element rendered as a soft `<Box as="code">`. */
 export function CodeComponent (props: CodeProps) {
   const className = inject(props.class, c => classes([codeStyles.root, c]))
 

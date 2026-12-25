@@ -212,7 +212,7 @@ export default function IconsPage () {
                         <Preview>
                           {() => item.value.icon}
                         </Preview>
-                        <Body vertical>
+                        <Body as={Flex} vertical>
                           <Title depth={3}>{() => item.value.name}</Title>
                           <Description>{() => item.value.description}</Description>
                         </Body>

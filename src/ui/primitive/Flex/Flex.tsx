@@ -1,17 +1,13 @@
 import { classes } from 'html-classes'
 
-import type { BaseLinkProps } from '../Link'
-import { Link } from '../Link'
-
-import type { HTMLStyleProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
 import type {
   GlobalCSSValue,
-  HTMLElementTagName,
   Merge,
   ObservableProp,
 } from '../../../types'
-import { addUiCSS, inject, injectAll, injectAsIs, type LinkToParams } from '../../../utils'
+import { addUiCSS, inject, injectAll, injectAsIs } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_FLEX) {
   addUiCSS(import.meta.env.RD_THEME_FLEX, 'flex')
@@ -26,7 +22,7 @@ const flexStyles = {
 }
 
 export type FlexStyles = typeof flexStyles
-export type FlexElement = HTMLElementTagName
+export type FlexElement = DynamicType
 export type FlexPadding = number | [number, number] | [number, number, number] | [number, number, number, number]
 export type FlexGap = number | [number, number]
 export type FlexBaseAlign = 'normal' | 'stretch' | 'center' | 'start' | 'end' | 'flex-start' | 'flex-end' | 'safe center' | 'unsafe center' | GlobalCSSValue
@@ -55,17 +51,14 @@ export interface BaseFlexProps {
 }
 
 /** Props for `<Flex>`: native props of the rendered element plus flex layout props. */
-export type FlexProps<T extends FlexElement = 'div', S extends FlexStyles = FlexStyles> = Merge<
-  T extends 'a' ? Merge<HTMLStyleProps<'a', S>, LinkToParams & BaseLinkProps> : HTMLStyleProps<T, S>,
-  { element?: T } & BaseFlexProps
->
+export type FlexProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, BaseFlexProps>
 
 /**
  * Layout primitive that renders a flex container.
- * Accepts any HTML/SVG tag through `element` and applies layout props as inline styles.
- * When `element` is `'a'`, it renders `<Link>` and additionally accepts link props.
+ * Accepts any HTML/SVG tag or component through `as` and applies layout props as inline styles.
+ * Pass `as={Link}` to render a link and accept link props.
  */
-export function FlexComponent<T extends FlexElement = 'div', S extends FlexStyles = FlexStyles> ({
+export function FlexComponent<T extends DynamicType = 'div'> ({
   align,
   flex,
   gap,
@@ -76,23 +69,23 @@ export function FlexComponent<T extends FlexElement = 'div', S extends FlexStyle
   vertical,
   wrap,
   style,
-  element = 'div' as T,
+  as: Element = 'div' as T,
+  class: className,
   ...props
-}: FlexProps<T, S>) {
-  const styles = useStyles(flexStyles, props.class)
-  const Element = element === 'a' ? Link as any : element as string
-
+}: FlexProps<T>) {
   const root = injectAll([
-    styles.root,
-    inject(vertical, vertical => vertical && styles.vertical),
-    inject(reverse, reverse => reverse && styles.reverse),
-    inject(inline, inline => inline && styles.inline),
-    inject(wrap, wrap => wrap && styles.wrap),
+    flexStyles.root,
+    inject(vertical, vertical => vertical && flexStyles.vertical),
+    inject(reverse, reverse => reverse && flexStyles.reverse),
+    inject(inline, inline => inline && flexStyles.inline),
+    inject(wrap, wrap => wrap && flexStyles.wrap),
+    className,
   ], classes)
 
   return (
-    <Element
-      {...props}
+    <Dynamic<T>
+      {...props as DynamicProps<T>}
+      as={Element}
       class={root}
       style={{
         'justify-content': injectAsIs(justify),

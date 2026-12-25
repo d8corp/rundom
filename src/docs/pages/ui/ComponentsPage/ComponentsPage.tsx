@@ -184,7 +184,7 @@ export default function ComponentsPage () {
           description: 'Adds a styled scrollbar to overflowing areas.',
           keywords: 'scroll overflow list container',
           preview: (
-            <Scrollbar vertical gap={4} style={{ height: '72px', width: '140px' }}>
+            <Scrollbar as={Flex} vertical gap={4} style={{ height: '72px', width: '140px' }}>
               {['Apple', 'Banana', 'Cherry', 'Dragon fruit', 'Elderberry'].map(fruit => (
                 <div class={styles.scrollItem}>{fruit}</div>
               ))}
@@ -198,7 +198,7 @@ export default function ComponentsPage () {
           keywords: 'card surface preview title description container',
           preview: (
             <Card size='s' width={130}>
-              <Body vertical>
+              <Body as={Flex} vertical>
                 <CardTitle>Card</CardTitle>
                 <Description>Preview and body</Description>
               </Body>
@@ -508,7 +508,7 @@ export default function ComponentsPage () {
                         href={() => item.value.href}
                       >
                         <Preview height={140}>{() => item.value.preview}</Preview>
-                        <Body vertical>
+                        <Body as={Flex} vertical>
                           <CardTitle>{() => item.value.title}</CardTitle>
                           <Description>{() => item.value.description}</Description>
                         </Body>

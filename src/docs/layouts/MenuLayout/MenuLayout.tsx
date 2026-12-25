@@ -29,7 +29,7 @@ export function MenuLayout ({ children, menu }: MenuLayoutProps) {
   return (
     <Page class={styles.root} padding={[40, 24]}>
       <Flex flex gap={24} style={{ 'timeline-scope': slot(titleTimelineScope) }}>
-        <Flex element='main' flex class={styles.main}>
+        <Flex as='main' flex class={styles.main}>
           <Try catch={ErrorPage}>
             {children}
           </Try>

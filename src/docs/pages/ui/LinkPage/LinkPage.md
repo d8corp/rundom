@@ -14,7 +14,7 @@ For external links, it automatically adds `rel="noopener noreferrer nofollow"` a
 | [**exact**](#exact) | `boolean`                              | Match the path exactly instead of by prefix                    |
 | [**transition**](#transition) | `boolean`                      | Wraps navigation in a view transition                          |
 | [**disabled**](#disabled) | `ObservableProp<boolean>`          | Prevents navigation and removes `href`                         |
-| [**class**](#class) | `string` \| `{ root: string, active: string }` | CSS class(es) for the link and its active state          |
+| [**class**](#class) | `ObservableProp<string>` | Additional CSS class(es) of the link                     |
 | [**children**](#children) | `JSX.Element`                      | Content to render inside the link                              |
 
 ## href
@@ -57,44 +57,17 @@ By default, it pushes to history, but you may use `replace` to replace current h
 ## class
 ---
 
-You can add root or active link class
+Pass a CSS class name, or a reactive value that returns one:
 
 ```tsx
 import { Link } from 'rundom'
 
-const classes = {
-  root: 'link',
-  active: 'active',
-}
-
 export const Content = () => (
   <div>
-    <Link href='/' class='only-root'>
+    <Link href='/' class='my-link'>
       home
     </Link>
-    <Link href='/test' class={classes}>
-      test
-    </Link>
-  </div>
-)
-```
-
-You can use all features from [html-classes](https://www.npmjs.com/package/html-classes) for the `class` prop.
-
-```tsx
-import { Link } from 'rundom'
-
-const classes = {
-  root: ['link1', 'link2', () => 'dynamic-class'],
-  active: { active: true },
-}
-
-export const Content = () => (
-  <div>
-    <Link href='/' class={() => 'dynamic-root'}>
-      home
-    </Link>
-    <Link href='/test' class={classes}>
+    <Link href='/test' class={() => 'my-link'}> 
       test
     </Link>
   </div>
@@ -104,19 +77,17 @@ export const Content = () => (
 ## exact
 ---
 
-By default, active class appends if URL starts with `href` prop value, but use `exact` to compare exactly.
+By default, the active theme class is added if the URL starts with the `href` prop value, but use `exact` to compare exactly.
 
 ```tsx
 import { Link } from 'rundom'
 
-const classes = { root: 'link', active: 'active' }
-
 export const Content = () => (
   <div>
-    <Link href='/' exact class={classes}>
+    <Link href='/' exact class='link'>
       home
     </Link>
-    <Link href="/test" class={classes}>
+    <Link href="/test" class='link'>
       test
     </Link>
   </div>
@@ -261,6 +232,6 @@ export function Link (props: LinkProps) {
 ## What's Next?
 ---
 
-- Learn about [\<Flex>](/ui/flex) and how `element='a'` renders a link
+- Learn about [\<Flex>](/ui/flex) and how `as={Link}` renders a link
 - Explore [\<Router>](/router) for path-based navigation
 - Read about [\<Routing>](/routing) to declare routes

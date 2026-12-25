@@ -22,7 +22,7 @@ The state can be static or reactive, and the component inherits all [\<Box>](/ui
 | [**onChange**](#onchange) | `(checked: boolean) => void`                        | Callback fired when the radio state changes                       |
 
 In addition to the props listed above, `<RadioBox>` accepts all standard element attributes and the layout, color, size, and view props inherited from [\<Box>](/ui/box).
-By default it renders `element='label'`, `view='soft'`, `size='s'`, and `color='primary'`.
+By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='primary'`.
 
 ## Basic usage
 ---
@@ -46,7 +46,7 @@ rundom(
 ## Label
 ---
 
-`<RadioBox>` itself has no label content, so pair it with a `<Flex element='label'>` and put the label next to it:
+`<RadioBox>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
 ```tsx
 //! View
@@ -56,13 +56,13 @@ import { rundom, RadioBox, Flex, Text } from 'rundom'
 
 rundom(
   <Flex gap={8} wrap align='center'>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox name='label' />
       <Text cursor='pointer'>
         Unchecked
       </Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox name='label' checked />
       <Text cursor='pointer'>
         Checked
@@ -89,7 +89,7 @@ import { rundom, Button, RadioBox, Flex, Text, message } from 'rundom'
 
 rundom(
   <Flex
-    element='form'
+    as='form'
     vertical
     gap={8}
     onsubmit={(e) => {
@@ -98,15 +98,15 @@ rundom(
       message(`Plan: ${data.get('plan') ?? 'none'}`)
     }}
   >
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox checked name='plan' value='basic' />
       <Text cursor='pointer'>Basic</Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox name='plan' value='pro' />
       <Text cursor='pointer'>Pro</Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox name='plan' value='team' />
       <Text cursor='pointer'>Team</Text>
     </Flex>
@@ -140,7 +140,7 @@ const uncheck = () => isChecked.set(false)
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox checked={isChecked} />
       <Text cursor='pointer'>
         Dynamic radio box
@@ -203,11 +203,11 @@ const isPro = () => get(plan) === 'pro'
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox checked={isBasic} onChange={() => set(plan, 'basic')} />
       <Text cursor='pointer'>Basic</Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <RadioBox checked={isPro} onChange={() => set(plan, 'pro')} />
       <Text cursor='pointer'>Pro</Text>
     </Flex>
@@ -219,20 +219,14 @@ rundom(
 ## class
 ---
 
-Customize the styling with a regular CSS class name, or pass an object to override the styles of specific parts and states:
-the object keys are `root`, `primary`, `accent`, `success`, `warning`, `danger`, `disabled`, and `input`:
+Customize the styling with a regular CSS class name:
 
 ```tsx
 //! src/index.tsx
 import { rundom, RadioBox } from 'rundom'
 
-const customStyles = {
-  root: 'my-radio-box',
-  input: 'my-radio-box-input',
-}
-
 rundom(
-  <RadioBox class={customStyles} />
+  <RadioBox class='my-radio-box' />
 )
 ```
 
@@ -250,40 +244,40 @@ import { rundom, RadioBox, Flex } from 'rundom'
 rundom(
   <Flex vertical gap={16}>
     <Flex gap={16} align='center' wrap>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='primary' />
         primary
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='neutral' />
         neutral
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='info' />
         info
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='accent' />
         accent
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='success' />
         success
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='warning' />
         warning
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' color='danger' />
         danger
       </Flex>
     </Flex>
     <Flex gap={16} align='center' wrap>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' size='xs' />xs
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <RadioBox name='inherited' view='dashed' />dashed
       </Flex>
     </Flex>

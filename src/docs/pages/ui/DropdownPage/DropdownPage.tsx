@@ -167,7 +167,7 @@ export default function DropdownPage () {
         <Dropdown
           values={fruits}
           selected={selectedFruit}
-          optionsProps={{ overflow: 'scroll' }}
+          optionsProps={{ scrollbarProps: { overflow: 'scroll' } }}
         />
       </Button>
     ),

@@ -8,7 +8,7 @@ It inherits the current text color, so a parent control can color it automatical
 | [**direction**](#direction) | `ObservableProp<'down' \| 'top' \| 'left' \| 'right'>` | Arrow direction; defaults to `'down'`.                          |
 | [**size**](#size)           | `ObservableProp<InjectPxValue>`                        | Arrow size; numbers are converted to pixels; defaults to `1em`. |
 | [**color**](#color)         | `ObservableProp<string>`                               | Arrow color; defaults to `currentColor`.                        |
-| **class**                   | `string`                                               | Additional CSS class(es) of the root element                    |
+| **class**                   | `ObservableProp<string>`                               | Additional CSS class(es) of the root element                    |
 
 `<Arrow>` also accepts all native `<span>` props such as `style`.
 
@@ -54,7 +54,7 @@ rundom(
     </Flex>
     <Flex gap={16}>
       {directions.map(direction => (
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox name='dir' checked={() => dir.value === direction} onChange={setDir(direction)} />
           {direction}
         </Flex>

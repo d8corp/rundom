@@ -7,7 +7,7 @@ It renders an `<article>` HTML tag by default.
 | Prop         | Type                                                  | Description                                       |
 |--------------|-------------------------------------------------------|---------------------------------------------------|
 | **children** | `JSX.Element`                                         | Content to render inside the typography container |
-| **class**    | `ObservableProp<string \| Partial<TypographyStyles>>` | CSS class name(s) or style override object        |
+| **class**    | `ObservableProp<string>`                              | Additional CSS class(es) of the root element      |
 | [**flex**](#flex) | `ObservableProp<number \| boolean>`                   | Flex layout behavior (default: `undefined`)       |
 
 In addition to the props listed above, `<Typography>` accepts all standard `<article>` element attributes such as `class`, `style`, `id`, `title`, and event handlers.
@@ -185,18 +185,14 @@ rundom(
 ## class
 ---
 
-Customize the styling with a regular CSS class name, or pass an object to override styles:
+Customize the styling with a regular CSS class name:
 
 ```tsx
 //! src/index.tsx
 import { rundom, Typography } from 'rundom'
 
-const customStyles = {
-  root: 'my-typography',
-}
-
 rundom(
-  <Typography class={customStyles}>
+  <Typography class='my-typography'>
     <p>Custom styled typography block.</p>
   </Typography>
 )

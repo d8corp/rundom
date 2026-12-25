@@ -94,10 +94,6 @@ export const menu: MenuItem[] = [
         href: '/use-params',
         children: 'useParams',
       },
-      {
-        href: '/use-styles',
-        children: 'useStyles',
-      },
     ],
   },
   {

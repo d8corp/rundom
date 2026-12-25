@@ -3,7 +3,7 @@ import styles from './Footer.scss'
 
 export function Footer () {
   return (
-    <Flex element='footer' class={styles.root}>
+    <Flex as='footer' class={styles.root}>
       <Flex align='center' flex justify='space-between' class={styles.content}>
         © 2026 Mike&nbsp;Lysikov. MIT&nbsp;License.
         <Flex wrap gap={20}>

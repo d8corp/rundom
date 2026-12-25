@@ -23,13 +23,13 @@ export default function RadioBoxPage () {
     ),
     label: (
       <Flex gap={8} wrap align='center'>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox name='label' />
           <Text cursor='pointer'>
             Unchecked
           </Text>
         </Flex>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox name='label' checked />
           <Text cursor='pointer'>
             Checked
@@ -39,24 +39,24 @@ export default function RadioBoxPage () {
     ),
     form: (
       <Flex
-        element='form'
+        as='form'
         vertical
         gap={8}
-        onsubmit={(e) => {
+        onsubmit={(e: Event) => {
           e.preventDefault()
           const data = new FormData(e.currentTarget as HTMLFormElement)
           message(`Plan: ${data.get('plan') ?? 'none'}`)
         }}
       >
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox checked name='plan' value='basic' />
           <Text cursor='pointer'>Basic</Text>
         </Flex>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox name='plan' value='pro' />
           <Text cursor='pointer'>Pro</Text>
         </Flex>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox name='plan' value='team' />
           <Text cursor='pointer'>Team</Text>
         </Flex>
@@ -68,7 +68,7 @@ export default function RadioBoxPage () {
     ),
     checked: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox checked={checkedSlot} />
           <Text cursor='pointer'>
             Dynamic radio box
@@ -95,11 +95,11 @@ export default function RadioBoxPage () {
     ),
     onChange: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox checked={isBasic} onChange={() => set(plan, 'basic')} />
           <Text cursor='pointer'>Basic</Text>
         </Flex>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <RadioBox checked={isPro} onChange={() => set(plan, 'pro')} />
           <Text cursor='pointer'>Pro</Text>
         </Flex>
@@ -109,40 +109,40 @@ export default function RadioBoxPage () {
     inherited: (
       <Flex vertical gap={16}>
         <Flex gap={16} align='center' wrap>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='primary' />
             primary
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='neutral' />
             neutral
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='info' />
             info
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='accent' />
             accent
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='success' />
             success
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='warning' />
             warning
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' color='danger' />
             danger
           </Flex>
         </Flex>
         <Flex gap={16} align='center' wrap>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' size='s' />s
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <RadioBox name='inherited' view='dashed' />dashed
           </Flex>
         </Flex>

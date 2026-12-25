@@ -4,18 +4,15 @@ import { Slot } from 'rune-hub'
 import type { OptionProps } from '../Option'
 import { Option } from '../Option'
 
-import type { ForIndex, ForKey, ForOf, ForType, ForValue, GetForKey } from '../../../components'
+import type { DynamicProps, ForIndex, ForKey, ForOf, ForType, ForValue, GetForKey } from '../../../components'
 import { For } from '../../../components'
 import type {
   VirtualListData,
   VirtualListList,
 } from '../../../hooks'
-import {
-  useStyles,
-} from '../../../hooks'
-import type { ObservableProp, SMLSize } from '../../../types'
+import type { Merge, ObservableProp, SMLSize } from '../../../types'
 import { addUiCSS, getSlotEvent, inject, injectAll, Ref, use } from '../../../utils'
-import type { ScrollbarProps, ScrollbarStyles } from '../../layout'
+import type { ScrollbarProps } from '../../layout'
 import { Scrollbar, VirtualList } from '../../layout'
 
 export type OptionsValues<V extends boolean = false> = V extends true ? VirtualListList : ForOf
@@ -80,7 +77,7 @@ export const optionsStyles = {
   l: import.meta.env?.RD_THEME_OPTIONS__L,
 }
 
-export type OptionsStyles = typeof optionsStyles & ScrollbarStyles
+export type OptionsStyles = typeof optionsStyles
 
 export const optionSizeMap = {
   s: Number(import.meta.env?.RD_UI_OPTIONS__S ?? 34),
@@ -96,14 +93,13 @@ export const optionGapMap = {
 
 export const baseRenderOption = ({ props }: OptionsRenderParams) => <Option {...props} />
 
-export interface OptionsProps<
+export type OptionsProps<
   V extends boolean = false,
   T extends OptionsValues<V> = OptionsValues<V>,
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-  S extends OptionsStyles = OptionsStyles,
-> extends Omit<ScrollbarProps<'div', S>, 'children'> {
+> = Merge<DynamicProps<'div'>, {
   /** Values rendered as selectable rows. */
   values: T
   /** Field name or function that identifies each row. */
@@ -122,7 +118,9 @@ export interface OptionsProps<
   virtual?: V
   /** Extra rows rendered above and below the viewport. */
   overscan?: ObservableProp<number>
-}
+  /** Extra props forwarded to the inner `<Scrollbar>`. */
+  scrollbarProps?: Partial<Omit<ScrollbarProps, 'children'>>
+}>
 
 /**
  * Virtualized list of `<Option>` rows inside a `<Scrollbar>`.
@@ -134,7 +132,6 @@ export function OptionsComponent<
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-  S extends OptionsStyles = OptionsStyles,
 > ({
   values,
   ref = new Ref<HTMLDivElement>(),
@@ -147,9 +144,16 @@ export function OptionsComponent<
   onSelect,
   virtual,
   overscan,
+  scrollbarProps,
+  class: className,
   ...props
-}: OptionsProps<V, T, M, K, E, S>) {
-  const styles = useStyles(optionsStyles, props.class)
+}: OptionsProps<V, T, M, K, E>) {
+  const root = injectAll([
+    optionsStyles.root,
+    inject(size, size => optionsStyles[size]),
+    className,
+  ], classes)
+
   const setSelected = getSlotEvent(selected, onSelect)
 
   const getOptionProps = (key: GetForKey<ForType<T>, K>): OptionProps => {
@@ -183,7 +187,7 @@ export function OptionsComponent<
         itemHeight={inject(size, size => optionSizeMap[size])}
         gap={inject(size, size => optionGapMap[size])}
         key={key}
-        class={styles.options}
+        class={optionsStyles.options}
         overscan={overscan}
       >
         {({ data, value, index, key }) => children({
@@ -210,8 +214,9 @@ export function OptionsComponent<
   return (
     <Scrollbar
       {...props}
-      class={injectAll([styles.root, size], ([root, size]) => classes([root, styles[size]]))}
       ref={ref}
+      class={root}
+      {...scrollbarProps}
     >
       {content}
     </Scrollbar>

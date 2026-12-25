@@ -6,7 +6,7 @@ It supports color and size variants and accepts reactive props.
 | Prop         | Type                           | Description                                                                        |
 |--------------|--------------------------------|------------------------------------------------------------------------------------|
 | **children** | `JSX.Element`                  | Label content to render                                                            |
-| **class**    | `string` `TextStyles`         | Additional CSS class(es) to apply to the root element                              |
+| **class**    | `ObservableProp<string>`      | Additional CSS class(es) to apply to the root element                              |
 | [**color**](#color) | `ObservableProp<TextColor>`    | Sets the label color. Available values: `primary` (default), `accent`, `secondary`, `success`, `warning`, `danger`, `disabled`, `text`, `muted`, `dim` |
 | [**size**](#size) | `ObservableProp<TextSize>`     | Sets the font size. Available values: `xxs`, `xs` (default), `s`, `m`, `l`, `xl`, `xxl`. Exact sizes depend on the theme |
 | **style**    | `HTMLStyleProp`                | Inline styles to apply to the root element                                         |
