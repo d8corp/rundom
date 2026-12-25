@@ -26,10 +26,10 @@ export default function OptionPage () {
   const examples: HighlightExamples = {
     states: (
       <Flex vertical gap={4} style={{ width: '220px' }}>
-        <Option children='Default' />
-        <Option children='Selected' selected />
-        <Option children='Disabled' disabled />
-        <Option children='Selected and disabled' selected disabled />
+        <Option>Default</Option>
+        <Option selected>Selected</Option>
+        <Option disabled>Disabled</Option>
+        <Option selected disabled>Selected and disabled</Option>
       </Flex>
     ),
     manual: (
@@ -55,7 +55,7 @@ export default function OptionPage () {
         selected={optionsSelected}
         children={({ props, value }) => (
           <Option {...props}>
-            {() => `${icons[value] ?? '•'} ${value}`}
+            {`${icons[value] ?? '•'} ${value}`}
           </Option>
         )}
         style={{ height: '180px', width: '220px' }}
@@ -63,11 +63,11 @@ export default function OptionPage () {
     ),
     colors: (
       <Flex vertical gap={4} style={{ width: '220px' }}>
-        <Option children='Primary' selected color='primary' />
-        <Option children='Accent' selected color='accent' />
-        <Option children='Success' selected color='success' />
-        <Option children='Warning' selected color='warning' />
-        <Option children='Danger' selected color='danger' />
+        <Option selected color='primary'>Primary</Option>
+        <Option selected color='accent'>Accent</Option>
+        <Option selected color='success'>Success</Option>
+        <Option selected color='warning'>Warning</Option>
+        <Option selected color='danger'>Danger</Option>
       </Flex>
     ),
   }

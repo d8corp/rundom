@@ -22,8 +22,7 @@ export type OptionProps<T extends DynamicType = 'div'> = Merge<BoxProps<T>, {
 }>
 
 /**
- * Single selectable row. Renders `children` or the stringified `value`
- * and switches between filled and ghost views based on `selected`.
+ * Single selectable row. Renders `children` and switches between filled and ghost views based on `selected`.
  */
 export function OptionComponent<T extends DynamicType = 'div'> ({
   selected,
