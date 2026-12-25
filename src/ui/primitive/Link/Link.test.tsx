@@ -32,9 +32,9 @@ describe('BaseLink', () => {
     expect(document.body.innerHTML).toBe('<a class="test" href="/">CANT inc.</a>')
   })
 
-  it('should combine class prop', () => {
+  it('should keep class prop', () => {
     rundom(
-      <Link href='/' class={['test1', false, 0, 'test2']}>
+      <Link href='/' class='test1 test2'>
         CANT inc.
       </Link>,
     )
@@ -42,31 +42,9 @@ describe('BaseLink', () => {
     expect(document.body.innerHTML).toBe('<a class="test1 test2" href="/">CANT inc.</a>')
   })
 
-  it('should have active class', async () => {
-    rundom(
-      <Link
-        href='/'
-        exact
-        class={{ root: 'test', active: 'active' }}
-      >
-        CANT inc.
-      </Link>,
-    )
-
-    expect(document.body.innerHTML).toBe('<a class="test active" href="/">CANT inc.</a>')
-
-    pushHistory('/test')
-
-    expect(document.body.innerHTML).toBe('<a class="test" href="/">CANT inc.</a>')
-
-    pushHistory('/')
-
-    expect(document.body.innerHTML).toBe('<a class="test active" href="/">CANT inc.</a>')
-  })
-
   it('should work with any search', async () => {
     rundom(
-      <Link class={{ root: 'test', active: 'active' }} href='/test?phone=+7%20(999)%20999-99-99'>
+      <Link class='test' href='/test?phone=+7%20(999)%20999-99-99'>
         CANT inc.
       </Link>,
     )
@@ -75,12 +53,12 @@ describe('BaseLink', () => {
 
     pushHistory('/test?phone=+7%20(999)%20999-99-99')
 
-    expect(document.body.innerHTML).toBe('<a class="test active" href="/test?phone=+7%20(999)%20999-99-99">CANT inc.</a>')
+    expect(document.body.innerHTML).toBe('<a class="test" href="/test?phone=+7%20(999)%20999-99-99">CANT inc.</a>')
   })
 
   it('should match the path boundary', () => {
     rundom(
-      <Link class={{ root: 'test', active: 'active' }} href='/ui/option'>
+      <Link class='test' href='/ui/option'>
         Option
       </Link>,
     )
@@ -91,10 +69,10 @@ describe('BaseLink', () => {
 
     pushHistory('/ui/option')
 
-    expect(document.body.innerHTML).toBe('<a class="test active" href="/ui/option">Option</a>')
+    expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option">Option</a>')
 
     pushHistory('/ui/option/group')
 
-    expect(document.body.innerHTML).toBe('<a class="test active" href="/ui/option">Option</a>')
+    expect(document.body.innerHTML).toBe('<a class="test" href="/ui/option">Option</a>')
   })
 })

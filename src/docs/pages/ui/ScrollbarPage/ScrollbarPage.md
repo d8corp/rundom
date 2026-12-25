@@ -5,7 +5,7 @@ It supports a stable scrollbar gutter and overflow modes.
 
 | Prop         | Type                                | Description                                                                                                                                                |
 |--------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **class**    | `string` `ScrollbarStyles`          | Additional CSS class(es) to apply to the root element                                                                                                      |
+| **class**    | `ObservableProp<string>`            | Additional CSS class(es) to apply to the root element                                                                                                      |
 | [**stable**](#stable-gutter) | `ObservableProp<boolean>`           | Reserves space for the [scrollbar gutter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-gutter) to prevent layout shifts |
 | [**overflow**](#overflow) | `ObservableProp<ScrollbarOverflow>` | Sets the CSS [overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow) behavior.                                          |
 
@@ -64,6 +64,7 @@ rundom(
       </Button>
     </Flex>
     <Scrollbar
+      as={Flex}
       stable={stable}
       padding={4}
       style={{

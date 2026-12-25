@@ -1,17 +1,18 @@
+import { classes } from 'html-classes'
 import type { Slot } from 'rune-hub'
 
 import type { ForKey, ForType, GetForKey } from '../../../components'
 import { For } from '../../../components'
 import { parentContext } from '../../../constants'
 import type {
-  HTMLStyleProps,
   VirtualListData,
   VirtualListList,
   VirtualListListBase,
   VirtualListParams,
 } from '../../../hooks'
-import { useStyles, useVirtualList } from '../../../hooks'
-import { addUiCSS, getElement, Ref } from '../../../utils'
+import { useVirtualList } from '../../../hooks'
+import type { HTMLProps } from '../../../types'
+import { addUiCSS, getElement, injectAll, Ref } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_VIRTUAL_LIST) {
   addUiCSS(import.meta.env.RD_THEME_VIRTUAL_LIST, 'virtual-list')
@@ -42,8 +43,7 @@ export type VirtualListRender<
 export interface VirtualListProps<
   L extends VirtualListList = VirtualListListBase,
   K extends ForKey<L> = ForKey<L>,
-  S extends VirtualListStyles = VirtualListStyles,
-> extends Omit<HTMLStyleProps<'div', S>, 'children'>, VirtualListParams<L> {
+> extends Omit<HTMLProps<'div'>, 'children'>, VirtualListParams<L> {
   /** Field name or function that identifies each row. */
   key?: K
   /** Renders every visible row. */
@@ -58,7 +58,6 @@ export interface VirtualListProps<
 export function VirtualListComponent<
   L extends VirtualListList = VirtualListListBase,
   K extends ForKey<L> = ForKey<L>,
-  S extends VirtualListStyles = VirtualListStyles,
 > ({
   list,
   itemHeight,
@@ -68,8 +67,9 @@ export function VirtualListComponent<
   style,
   overscan,
   scrollbar,
+  class: className,
   ...props
-}: VirtualListProps<L, K, S>) {
+}: VirtualListProps<L, K>) {
   if (!scrollbar) {
     const parent = getElement(parentContext.get())
 
@@ -82,7 +82,7 @@ export function VirtualListComponent<
     throw Error('VirtualListComponent MUST BE in HTMLElement')
   }
 
-  const styles = useStyles(virtualListStyles, props.class)
+  const root = injectAll([virtualListStyles.root, className], classes)
 
   const data = useVirtualList({
     list,
@@ -97,7 +97,7 @@ export function VirtualListComponent<
   return (
     <div
       {...props}
-      class={styles.root}
+      class={root}
       style={{
         'padding-top': offsetTop,
         'padding-bottom': offsetBottom,

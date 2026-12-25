@@ -1,15 +1,17 @@
-import { useEffect, useStyles } from '../../../hooks'
-import type { FlexProps, FlexStyles } from '../../../ui'
+import { classes } from 'html-classes'
+
+import { useEffect } from '../../../hooks'
+import type { FlexProps } from '../../../ui'
 import { Flex } from '../../../ui'
-import { Context } from '../../../utils'
+import { Context, injectAll } from '../../../utils'
 import type { PageUpdatedData } from '../../hooks'
 import { pageUpdated } from '../../hooks'
 import $styles from './Page.module.scss'
 
-export type PageProps = FlexProps<'div', typeof $styles & FlexStyles>
+export type PageProps = FlexProps<'div'>
 
-export function Page ({ ...props }: PageProps) {
-  const styles = useStyles($styles, props.class)
+export function Page ({ class: className, ...props }: PageProps) {
+  const root = injectAll([$styles.root, className], classes)
 
   const updated: PageUpdatedData = { updated: false }
 
@@ -24,7 +26,7 @@ export function Page ({ ...props }: PageProps) {
         align='stretch'
         flex
         {...props}
-        class={styles.root}
+        class={root}
       />
     </Context.Provider>
   )

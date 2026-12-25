@@ -7,7 +7,7 @@ import styles from './Aside.module.scss'
 
 export function Aside () {
   return (
-    <Flex element='aside' vertical class={styles.root}>
+    <Flex as='aside' vertical class={styles.root}>
       <div class={styles.background} onclick={hideAside} />
       <Flex flex vertical gap={12} class={styles.scrollbar}>
         <div class={styles.title}>

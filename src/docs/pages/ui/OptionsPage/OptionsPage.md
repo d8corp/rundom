@@ -2,9 +2,7 @@
 
 `<Options>` is a virtualized selection list. It renders only the rows that fit the viewport, so a list of thousands of values scrolls smoothly, and it keeps the scrollbar styling of [\<Scrollbar>](/ui/scrollbar).
 
-Every entry in `values` is rendered as an [\<Option>](/ui/option) by default. The list supports single and multiple selection, controlled and uncontrolled usage, and a custom row renderer. Virtualization measures the scroll container, so the list needs a bounded height — an explicit `height`, the `flex` prop inside a sized parent, or any other layout that constrains it.
-
-**Extends: [\<Scrollbar>](/ui/scrollbar)**
+Every entry in `values` is rendered as an [\<Option>](/ui/option) by default. The list supports single and multiple selection, controlled and uncontrolled usage, and a custom row renderer. Virtualization measures the scroll container, so the list needs a bounded height — an explicit `height`, `style={{ flex: 1 }}` inside a sized parent, or any other layout that constrains it.
 
 | Prop                                | Type                                          | Description                                                       |
 |-------------------------------------|-----------------------------------------------|-------------------------------------------------------------------|
@@ -15,8 +13,9 @@ Every entry in `values` is rendered as an [\<Option>](/ui/option) by default. Th
 | [**children**](#children)           | `RenderOption<V>`                             | Replaces the default row renderer                                 |
 | [**size**](#size)                   | `ObservableProp<SMLSize>`                     | Row size: `'s'`, `'m'` (default), or `'l'`                        |
 | [**key**](#key)                     | `ForKey<V[]>`                                 | Row identity for the internal `<For>`: a field name or a function |
+| **scrollbarProps**                  | `Partial<ScrollbarProps>`                     | Extra props forwarded to the inner [`<Scrollbar>`](/ui/scrollbar) |
 
-In addition to the props listed above, `<Options>` accepts all [\<Scrollbar>](/ui/scrollbar) and [\<Flex>](/ui/flex) props, including `style`, `class`, and native element attributes.
+In addition to the props listed above, `<Options>` accepts native `<div>` attributes such as `style` and `class`. It renders a [`<Scrollbar>`](/ui/scrollbar) internally, so use `scrollbarProps` for its props such as `overflow` and `stable`.
 
 ## Values
 ---
@@ -281,7 +280,7 @@ rundom(
 )
 ```
 
-Virtualization measures the scroll container, so the list needs a bounded height: an explicit `height`, the `flex` prop inside a sized parent, or another layout that constrains it. The scroll range is calculated from the row metrics, so keep the theme values in sync with `RD_UI_OPTIONS__*` and `RD_UI_OPTIONS__GAP_*`.
+Virtualization measures the scroll container, so the list needs a bounded height: an explicit `height`, `style={{ flex: 1 }}` inside a sized parent, or another layout that constrains it. The scroll range is calculated from the row metrics, so keep the theme values in sync with `RD_UI_OPTIONS__*` and `RD_UI_OPTIONS__GAP_*`.
 
 ## Theme
 ---

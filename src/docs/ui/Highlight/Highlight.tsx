@@ -4,11 +4,11 @@ import { Slot } from 'rune-hub'
 
 import { Show } from '../../../components'
 import { message } from '../../../helpers'
-import { useEffect, useStyles } from '../../../hooks'
+import { useEffect } from '../../../hooks'
 import type { JSXElement, ObservableProp } from '../../../types'
-import type { FlexElement, FlexProps, FlexStyles, IconProps } from '../../../ui'
+import type { FlexElement, FlexProps, IconProps } from '../../../ui'
 import { Button, CheckIcon, CopyIcon, Flex, HtmlIcon, JsonIcon, Markdown, TerminalIcon, TypeScriptIcon, Typography } from '../../../ui'
-import { inject, Ref, use, viewTransition } from '../../../utils'
+import { inject, injectAll, Ref, use, viewTransition } from '../../../utils'
 import $styles from './Highlight.module.scss'
 
 export type HighlightExamples = Record<string, JSXElement>
@@ -21,7 +21,7 @@ const icons = {
   json: <JsonIcon />,
 } satisfies Record<string, JSXElement>
 
-export type HighlightProps<T extends FlexElement = 'div'> = FlexProps<T, typeof $styles & FlexStyles> & {
+export type HighlightProps<T extends FlexElement = 'div'> = FlexProps<T> & {
   code: string
   lang: string
   examples?: HighlightExamples
@@ -31,13 +31,15 @@ export function Highlight<T extends FlexElement = 'div'> ({
   code,
   lang,
   examples,
+  class: className,
   ...props
 }: HighlightProps<T>) {
-  const styles = useStyles($styles, props.class)
   const ref = new Ref<HTMLPreElement>()
   const copied = new Slot(function copied () { return false })
   const example = new Slot(function example () { return '' })
   let copyTimer: any
+
+  const root = injectAll([$styles.root, className], classes)
 
   const hasLand = lang in Prism.languages
 
@@ -88,10 +90,10 @@ export function Highlight<T extends FlexElement = 'div'> ({
 
       return (
         <>
-          <Flex vertical class={styles.header}>
-            <Flex padding={[12, 16]} class={styles.title} gap={8} align='center'>
+          <Flex vertical class={$styles.header}>
+            <Flex padding={[12, 16]} class={$styles.title} gap={8} align='center'>
               {inject(lang, lang => icons[lang as keyof typeof icons])}
-              <Typography class={styles.titleText} flex>
+              <Typography class={$styles.titleText} flex>
                 <Markdown text={tabs.length === 1 ? tabs[0][0] : tabs[1][0]} />
               </Typography>
               <Button size='s' square view='ghost' onclick={copy(codeText)}>
@@ -99,7 +101,7 @@ export function Highlight<T extends FlexElement = 'div'> ({
               </Button>
             </Flex>
           </Flex>
-          <div class={styles.code}>
+          <div class={$styles.code}>
             <pre
               class={inject(lang, lang => `language-${lang}`)}
               ref={ref}
@@ -143,12 +145,12 @@ export function Highlight<T extends FlexElement = 'div'> ({
 
     return (
       <>
-        <Flex vertical class={styles.header}>
-          <Flex padding={[12, 16]} class={styles.title} gap={12} align='center'>
-            <Flex flex class={styles.tabs}>
+        <Flex vertical class={$styles.header}>
+          <Flex padding={[12, 16]} class={$styles.title} gap={12} align='center'>
+            <Flex flex class={$styles.tabs}>
               {tabs.map(([title], index) => (
                 <span
-                  class={() => classes([styles.tab, index === tab.value && styles.selected])}
+                  class={() => classes([$styles.tab, index === tab.value && $styles.selected])}
                   onclick={() => tab.set(index)}
                 >
                   {title}
@@ -162,7 +164,7 @@ export function Highlight<T extends FlexElement = 'div'> ({
             </Show>
           </Flex>
         </Flex>
-        <div class={styles.code}>
+        <div class={$styles.code}>
           {() => examples?.[example.value]}
           <pre class={inject(lang, lang => `language-${lang}`)} ref={ref} />
         </div>
@@ -171,7 +173,7 @@ export function Highlight<T extends FlexElement = 'div'> ({
   }
 
   return (
-    <Flex<T> vertical {...(props as any)} class={styles.root}>
+    <Flex<T> vertical {...(props as any)} class={root}>
       <Content />
     </Flex>
   )

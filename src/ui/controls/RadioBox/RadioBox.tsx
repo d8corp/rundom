@@ -1,6 +1,6 @@
 import { classes } from 'html-classes'
 
-import type { ControlBoxProps, ControlBoxStyles } from '../ControlBox'
+import type { ControlBoxProps } from '../ControlBox'
 import { ControlBox } from '../ControlBox'
 
 import type { DynamicType } from '../../../components'
@@ -14,7 +14,7 @@ export const radioBoxStyles = {
   root: import.meta.env?.RD_THEME_RADIO_BOX__ROOT,
 }
 
-export type RadioBoxStyles = typeof radioBoxStyles & ControlBoxStyles
+export type RadioBoxStyles = typeof radioBoxStyles
 
 /** Props for `<RadioBox>`: box props plus native radio behavior. */
 export type RadioBoxProps<T extends DynamicType = 'div'> = ControlBoxProps<T>

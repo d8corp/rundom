@@ -27,8 +27,6 @@ import {
 } from '../../../utils'
 import type { CardProps } from '../../layout'
 import { Card } from '../../layout'
-import type { BaseFlexProps } from '../../primitive'
-import { Flex } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_POPOVER) {
   addUiCSS(import.meta.env.RD_THEME_POPOVER, 'popover')
@@ -49,8 +47,8 @@ export const popoverStyles = {
 
 export type PopoverStyles = typeof popoverStyles
 
-/** Props for `<Popover>`: card props, layout props and positioning and trigger behavior. */
-export type PopoverProps = Merge<CardProps, Merge<BaseFlexProps, {
+/** Props for `<Popover>`: card props and positioning and trigger behavior. */
+export type PopoverProps = Merge<CardProps, {
   /** Adapter that connects trigger events and keeps the card in sync. */
   adapter?: PopoverAdapter
   /**
@@ -73,7 +71,7 @@ export type PopoverProps = Merge<CardProps, Merge<BaseFlexProps, {
   /** Called when the open state changes. */
   onChangeOpened?: (opened: boolean) => void
   onChangeRect?: (rect: DOMRect) => void
-}>>
+}>
 
 /**
  * Card that appears next to a target element.
@@ -156,8 +154,7 @@ export function PopoverComponent ({
         rundom(
           <Portal>
             <Card
-              as={Flex}
-              {...props as CardProps<typeof Flex>}
+              {...props as CardProps}
               ref={ref}
               style={{
                 '--rd-popover-left': () => `${use(rect)?.left ?? 0}px`,

@@ -1,7 +1,7 @@
-import type { HTMLStyleProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import type { ObservableProp } from '../../../types'
-import { addUiCSS, inject } from '../../../utils'
+import { classes } from 'html-classes'
+
+import type { HTMLProps, ObservableProp } from '../../../types'
+import { addUiCSS, inject, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_ICON) {
   addUiCSS(import.meta.env.RD_THEME_ICON, 'icon')
@@ -13,7 +13,7 @@ export const iconStyles = {
 
 export type IconStyle = typeof iconStyles
 
-export interface IconProps<S extends IconStyle = IconStyle> extends HTMLStyleProps<'svg', S> {
+export interface IconProps extends HTMLProps<'svg'> {
   /** Icon size applied as width and height; numbers are treated as pixels. Defaults to `'1em'`. */
   size?: ObservableProp<number | string | undefined>
 }
@@ -22,8 +22,8 @@ export interface IconProps<S extends IconStyle = IconStyle> extends HTMLStylePro
  * Base for all icons: an `<svg>` with a 24x24 viewBox, `currentColor` stroke
  * and a configurable size.
  */
-export function IconComponent<S extends IconStyle = IconStyle> ({ size, ...props }: IconProps<S>) {
-  const styles = useStyles(iconStyles, props.class)
+export function IconComponent ({ size, class: className, ...props }: IconProps) {
+  const root = injectAll([iconStyles.root, className], classes)
 
   return (
     <svg
@@ -35,7 +35,7 @@ export function IconComponent<S extends IconStyle = IconStyle> ({ size, ...props
       stroke-linecap='round'
       stroke-linejoin='round'
       {...props}
-      class={styles.root}
+      class={root}
       style={{
         width: inject(size, size => typeof size === 'number' ? `${size}px` : size),
         height: inject(size, size => typeof size === 'number' ? `${size}px` : size),

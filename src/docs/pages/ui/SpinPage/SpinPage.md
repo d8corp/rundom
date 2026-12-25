@@ -6,7 +6,7 @@ It inherits the current text color, so a parent control can color it automatical
 | Prop         | Type                                | Description                                      |
 |--------------|-------------------------------------|--------------------------------------------------|
 | [**size**](#size) | `ObservableProp<number \| string>` | Dot layout size; numbers are pixels. Default `'1em'` |
-| **class**    | `string`                            | Additional CSS class(es) of the root element      |
+| **class**    | `ObservableProp<string>`            | Additional CSS class(es) of the root element      |
 
 `<Spin>` also accepts all [\<BaseIcon>](/ui/icons) props such as `style` and native SVG attributes.
 

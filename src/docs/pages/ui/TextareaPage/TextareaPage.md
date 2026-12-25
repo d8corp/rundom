@@ -231,7 +231,7 @@ const disabled = new Slot(() => true)
 rundom(
   <Flex vertical gap={8}>
     <Textarea placeholder='Enter your name' value='Mike' disabled={disabled} />
-    <Flex element='label' gap={8}>
+    <Flex as='label' gap={8}>
       <Toggle checked={disabled} />
       disabled
     </Flex>
@@ -257,7 +257,7 @@ const readonly = new Slot(() => true)
 rundom(
   <Flex vertical gap={8}>
     <Textarea placeholder='Enter your name' value='Mike' readonly={readonly} />
-    <Flex element='label' gap={8}>
+    <Flex as='label' gap={8}>
       <Toggle checked={readonly} />
       readonly
     </Flex>
@@ -343,7 +343,7 @@ const submitForm = (e: SubmitEvent) => {
 }
 
 rundom(
-  <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+  <Flex as='form' vertical gap={8} onsubmit={submitForm}>
     <Textarea name='name' placeholder='Name' />
     <Button view='filled' type='submit'>Submit</Button>
   </Flex>
@@ -370,7 +370,7 @@ const submitForm = (e: SubmitEvent) => {
 }
 
 rundom(
-  <Flex element='form' vertical gap={8} onsubmit={submitForm}>
+  <Flex as='form' vertical gap={8} onsubmit={submitForm}>
     <Textarea required name='name' placeholder='Name' />
     <Button view='filled' type='submit'>Submit</Button>
   </Flex>

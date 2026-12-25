@@ -1,7 +1,7 @@
 import type { HighlightExamples } from '@docs/ui'
 
 import type { HTMLStyleProp } from '../../../../types'
-import { Flex } from '../../../../ui'
+import { Flex, Link } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './FlexPage.md'
 
@@ -18,9 +18,9 @@ export default function FlexPage () {
   const examples: HighlightExamples = {
     element: (
       <Flex gap={8}>
-        <Flex element='div'>div</Flex>
-        <Flex element='a' href='#element'>a</Flex>
-        <Flex element='button'>button</Flex>
+        <Flex as='div'>div</Flex>
+        <Flex as={Link} href='#element'>a</Flex>
+        <Flex as='button'>button</Flex>
       </Flex>
     ),
     align: (

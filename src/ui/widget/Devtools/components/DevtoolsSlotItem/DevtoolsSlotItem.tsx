@@ -3,10 +3,8 @@ import type { Slot } from 'rune-hub'
 
 import { SlotStatus } from '../SlotStatus'
 
-import type { HTMLStyleProps } from '../../../../../hooks'
-import { useStyles } from '../../../../../hooks'
-import type { Merge } from '../../../../../types'
-import { addUiCSS, stringify } from '../../../../../utils'
+import type { HTMLProps, Merge } from '../../../../../types'
+import { addUiCSS, injectAll, stringify } from '../../../../../utils'
 import { devtoolsStoreContext } from '../../hooks'
 
 if (import.meta.env?.RD_THEME_DEVTOOLS_SLOT_ITEM) {
@@ -21,20 +19,30 @@ export const devtoolsSlotItemStyles = {
 
 export type DevtoolsSlotItemStyles = typeof devtoolsSlotItemStyles
 
-export type DevtoolsSlotItemProps = Merge<HTMLStyleProps<'div', DevtoolsSlotItemStyles>, {
+export type DevtoolsSlotItemProps = Merge<HTMLProps<'div'>, {
   slot: Slot<Slot>
 }>
 
-export function DevtoolsSlotItemComponent ({ slot, ...props }: DevtoolsSlotItemProps) {
-  const styles = useStyles(devtoolsSlotItemStyles, props.class)
+export function DevtoolsSlotItemComponent ({ slot, class: className, ...props }: DevtoolsSlotItemProps) {
+  const styles = devtoolsSlotItemStyles
   const { selected, values } = devtoolsStoreContext.get()!
+
+  const root = injectAll([
+    devtoolsSlotItemStyles.root,
+    className,
+    selected,
+  ], ([root, className, selected]) => classes([
+    root,
+    selected === slot.value && styles.selected,
+    className,
+  ]))
 
   const handleClick = () => {
     selected.set(slot.value)
   }
 
   return (
-    <div class={() => classes([styles.root, selected.value === slot.value && styles.selected])} onclick={handleClick}>
+    <div {...props} class={root} onclick={handleClick}>
       <SlotStatus slot={slot} />
       <strong>{() => `${slot.value.rune.name || '—'}:`}</strong>
       <div class={styles.value}>

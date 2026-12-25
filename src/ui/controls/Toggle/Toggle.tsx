@@ -1,6 +1,6 @@
 import { classes } from 'html-classes'
 
-import type { ControlBoxProps, ControlBoxStyles } from '../ControlBox'
+import type { ControlBoxProps } from '../ControlBox'
 import { ControlBox } from '../ControlBox'
 
 import type { DynamicType } from '../../../components'
@@ -14,7 +14,7 @@ export const toggleStyles = {
   root: import.meta.env?.RD_THEME_TOGGLE__ROOT,
 }
 
-export type ToggleStyles = typeof toggleStyles & ControlBoxStyles
+export type ToggleStyles = typeof toggleStyles
 
 /** Props for `<Toggle>`: box props plus native switch behavior. */
 export type ToggleProps<T extends DynamicType = 'div'> = ControlBoxProps<T>

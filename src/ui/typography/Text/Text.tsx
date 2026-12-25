@@ -1,8 +1,6 @@
 import { classes } from 'html-classes'
 
-import type { HTMLStyleProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import type { GlobalCSSValue, ObservableProp, RDColor, XSMLSize } from '../../../types'
+import type { GlobalCSSValue, HTMLProps, ObservableProp, RDColor, XSMLSize } from '../../../types'
 import { addUiCSS, inject, injectAll, injectAsIs } from '../../../utils'
 
 export type TextAlign = 'left' | 'right' | 'center' | 'justify' | 'start' | 'end' | 'match-parent' | '-moz-center' | '-webkit-center' | GlobalCSSValue
@@ -46,7 +44,7 @@ export const textStyles = {
 
 export type TextStyles = typeof textStyles
 
-export interface TextProps extends HTMLStyleProps<'span', TextStyles> {
+export interface TextProps extends HTMLProps<'span'> {
   /** Horizontal alignment (`text-align`). */
   align?: ObservableProp<TextAlign | undefined>
   /** Word breaking mode (`word-break`). */
@@ -93,14 +91,14 @@ export function TextComponent ({
   wrap,
   box,
   transform,
+  class: className,
   ...props
 }: TextProps) {
-  const styles = useStyles(textStyles, props.class)
-
   const root = injectAll([
-    styles.root,
-    inject(color, color => color && styles[color]),
-    inject(size, size => size && styles[size]),
+    textStyles.root,
+    inject(color, color => color && textStyles[color]),
+    inject(size, size => size && textStyles[size]),
+    className,
   ], classes)
 
   return (

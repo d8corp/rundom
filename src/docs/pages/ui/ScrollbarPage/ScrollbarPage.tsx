@@ -32,6 +32,7 @@ export default function ScrollbarPage () {
           </Button>
         </Flex>
         <Scrollbar
+          as={Flex}
           stable={stable}
           padding={4}
           style={{

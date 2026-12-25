@@ -1,8 +1,9 @@
+import { classes } from 'html-classes'
+
 import type { TextColor, TextProps } from '../Text'
 import { Text } from '../Text'
 
-import { useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
+import { addUiCSS, injectAll } from '../../../utils'
 
 export type EyebrowColor = TextColor
 
@@ -20,10 +21,10 @@ export type EyebrowStyles = typeof eyebrowStyles
 export interface EyebrowProps extends TextProps {}
 
 /** Small primary-colored label placed above a heading. */
-export function EyebrowComponent (props: EyebrowProps) {
-  const styles = useStyles(eyebrowStyles, props.class)
+export function EyebrowComponent ({ class: className, ...props }: EyebrowProps) {
+  const root = injectAll([eyebrowStyles.root, className], classes)
 
-  return <Text color='primary' size='xs' {...props} class={styles} />
+  return <Text color='primary' size='xs' {...props} class={root} />
 }
 
 export const Eyebrow = import.meta.env?.RD_UI_EYEBROW

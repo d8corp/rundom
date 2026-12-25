@@ -27,7 +27,7 @@ export default function ArrowPage () {
         </Flex>
         <Flex gap={16}>
           {directions.map(direction => (
-            <Flex element='label' gap={8} align='center'>
+            <Flex as='label' gap={8} align='center'>
               <RadioBox name='dir' checked={() => dir.value === direction} onChange={setDir(direction)} />
               {direction}
             </Flex>

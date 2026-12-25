@@ -45,13 +45,13 @@ export default function CheckBoxPage () {
     ),
     label: (
       <Flex gap={8} wrap align='center'>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox />
           <Text cursor='pointer'>
             Unchecked
           </Text>
         </Flex>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox checked />
           <Text cursor='pointer'>
             Checked
@@ -61,20 +61,20 @@ export default function CheckBoxPage () {
     ),
     form: (
       <Flex
-        element='form'
+        as='form'
         vertical
         gap={8}
-        onsubmit={(e) => {
+        onsubmit={(e: Event) => {
           e.preventDefault()
           const data = new FormData(e.currentTarget as HTMLFormElement)
           message(`offer: ${data.get('offer') ?? 'no'}, subscribe: ${data.get('subscribe') ?? 'no'}`)
         }}
       >
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox name='offer' value='accepted' />
           <Text cursor='pointer'>I accept the terms of the offer</Text>
         </Flex>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox checked name='subscribe' value='yes' />
           <Text cursor='pointer'>Subscribe to the newsletter</Text>
         </Flex>
@@ -86,7 +86,7 @@ export default function CheckBoxPage () {
     ),
     checked: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox checked={checkedSlot} />
           <Text cursor='pointer'>
             Dynamic checkbox
@@ -118,7 +118,7 @@ export default function CheckBoxPage () {
     ),
     onChange: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox checked={slot(muted)} onChange={toggleMute} />
           <Text cursor='pointer'>Mute sound</Text>
         </Flex>
@@ -127,20 +127,20 @@ export default function CheckBoxPage () {
     ),
     selectAll: (
       <Flex vertical gap={8}>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <CheckBox checked={selectAll} onChange={handleSelectAll} />
           <Text cursor='pointer' weight='bold'>Select All</Text>
         </Flex>
         <Flex vertical gap={4} style={{ 'margin-left': '24px' }}>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <CheckBox checked={option1} onChange={updateSelectAll} />
             <Text cursor='pointer'>Option 1</Text>
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <CheckBox checked={option2} onChange={updateSelectAll} />
             <Text cursor='pointer'>Option 2</Text>
           </Flex>
-          <Flex element='label' gap={8} align='center'>
+          <Flex as='label' gap={8} align='center'>
             <CheckBox checked={option3} onChange={updateSelectAll} />
             <Text cursor='pointer'>Option 3</Text>
           </Flex>
@@ -150,17 +150,17 @@ export default function CheckBoxPage () {
     inherited: (
       <Flex vertical gap={16}>
         <Flex gap={16} align='center' wrap>
-          <Flex element='label' gap={8} align='center'><CheckBox color='neutral' />neutral</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox color='primary' />primary</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox color='accent' />accent</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox color='info' />info</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox color='success' />success</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox color='warning' />warning</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox color='danger' />danger</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='neutral' />neutral</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='primary' />primary</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='accent' />accent</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='info' />info</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='success' />success</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='warning' />warning</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox color='danger' />danger</Flex>
         </Flex>
         <Flex gap={16} align='center' wrap>
-          <Flex element='label' gap={8} align='center'><CheckBox size='s' />s</Flex>
-          <Flex element='label' gap={8} align='center'><CheckBox view='dashed' />dashed</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox size='s' />s</Flex>
+          <Flex as='label' gap={8} align='center'><CheckBox view='dashed' />dashed</Flex>
         </Flex>
       </Flex>
     ),

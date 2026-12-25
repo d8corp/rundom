@@ -24,12 +24,12 @@ export default function FieldPage () {
     ),
     flexProps: (
       <Flex vertical gap={8}>
-        <Field gap={8} padding={8}>
+        <Field as={Flex} gap={8} padding={8}>
           <SearchIcon />
           <Flex flex>Spaced content</Flex>
           <CopyIcon />
         </Field>
-        <Field element='label' gap={8} padding={8}>
+        <Field as={Flex} gap={8} padding={8}>
           <span>Label-like field</span>
         </Field>
       </Flex>

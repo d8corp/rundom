@@ -1,9 +1,10 @@
+import { classes } from 'html-classes'
+
 import { SlotStatus } from '../SlotStatus'
 
 import { Show } from '../../../../../components'
-import type { HTMLStyleProps } from '../../../../../hooks'
-import { useStyles } from '../../../../../hooks'
-import { addUiCSS, RDSlot, stringify } from '../../../../../utils'
+import type { HTMLProps } from '../../../../../types'
+import { addUiCSS, injectAll, RDSlot, stringify } from '../../../../../utils'
 import { Button } from '../../../../block'
 import { CloseIcon } from '../../../../icons'
 import { Code } from '../../../../inline'
@@ -23,10 +24,11 @@ export const devtoolsSlotPanelStyles = {
 
 export type DevtoolsSlotPanelStyles = typeof devtoolsSlotPanelStyles
 
-export type DevtoolsSlotPanelProps = HTMLStyleProps<'div', DevtoolsSlotPanelStyles>
+export type DevtoolsSlotPanelProps = HTMLProps<'div'>
 
-export function DevtoolsSlotPanelComponent (props: DevtoolsSlotPanelProps) {
-  const styles = useStyles(devtoolsSlotPanelStyles, props.class)
+export function DevtoolsSlotPanelComponent ({ class: className, ...props }: DevtoolsSlotPanelProps) {
+  const styles = devtoolsSlotPanelStyles
+  const root = injectAll([devtoolsSlotPanelStyles.root, className], classes)
   const { selected, values, errors } = devtoolsStoreContext.get()!
 
   const handleClose = () => {
@@ -35,7 +37,7 @@ export function DevtoolsSlotPanelComponent (props: DevtoolsSlotPanelProps) {
 
   return (
     <Show when={selected}>
-      <div {...props} class={styles.root}>
+      <div {...props} class={root}>
         <Flex gap={8} align='center'>
           <Button size='s' onclick={handleClose}>
             <CloseIcon />

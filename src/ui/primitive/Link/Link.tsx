@@ -1,9 +1,8 @@
 import { classes } from 'html-classes'
 
-import { type HTMLStyleProps, useStyles } from '../../../hooks'
-import type { Merge, ObservableProp } from '../../../types'
+import type { HTMLProps, Merge, ObservableProp } from '../../../types'
 import type { LinkToParams } from '../../../utils'
-import { addUiCSS, inject, linkTo, locationURL, RDSlot, startViewTransition, use } from '../../../utils'
+import { addUiCSS, inject, injectAll, linkTo, locationURL, RDSlot, startViewTransition, use } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_LINK) {
   addUiCSS(import.meta.env.RD_THEME_LINK, 'link')
@@ -36,22 +35,23 @@ export interface BaseLinkProps {
 }
 
 /** Props for `<Link>`: native anchor props plus navigation props. */
-export type LinkProps<S extends LinkStyles = LinkStyles> = Merge<HTMLStyleProps<'a', S>, LinkToParams & BaseLinkProps>
+export type LinkProps = Merge<HTMLProps<'a'>, LinkToParams & BaseLinkProps>
 
 /**
  * Anchor that navigates internal paths with the History API and marks the active link.
  * External links open in a new tab and receive safe `rel` attributes.
  */
 export function LinkComponent (props: LinkProps) {
-  const styles = useStyles(linkStyles, props.class)
-  const { onclick, href, scroll = 'after', scrollTo, replace, exact, transition, ...rest } = props
+  const { onclick, href, scroll = 'after', scrollTo, replace, exact, transition, disabled, class: className, ...rest } = props
 
   if (!href || (typeof href === 'string' && href.startsWith('http'))) {
+    const root = injectAll([linkStyles.root, className], classes)
+
     return (
       <a
         {...rest}
-        class={styles.root}
-        href={inject(rest.disabled, disabled => disabled ? '' : href)}
+        class={root}
+        href={inject(disabled, disabled => disabled ? '' : href)}
         rel={rest.rel ?? (href ? 'noopener noreferrer nofollow' : undefined)}
         target={rest.target ?? (href ? '_blank' : undefined)}
         onclick={onclick}
@@ -89,15 +89,16 @@ export function LinkComponent (props: LinkProps) {
 
   const linkClass = () => {
     return classes([
-      styles.root,
-      reg.value.test(locationURL.value) && styles.active,
+      linkStyles.root,
+      reg.value.test(locationURL.value) && linkStyles.active,
+      use(className),
     ])
   }
 
-  const className = new RDSlot(linkClass)
+  const root = new RDSlot(linkClass)
 
   function handleClick (e: MouseEvent) {
-    if (use(rest.disabled)) {
+    if (use(disabled)) {
       e.preventDefault()
 
       return
@@ -126,7 +127,7 @@ export function LinkComponent (props: LinkProps) {
     }
   }
 
-  return <a {...rest} class={className} href={getHref} onclick={handleClick} />
+  return <a {...rest} class={root} href={getHref} onclick={handleClick} />
 }
 
 export const Link = import.meta.env?.RD_UI_LINK

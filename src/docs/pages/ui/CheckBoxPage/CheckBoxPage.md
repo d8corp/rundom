@@ -23,7 +23,7 @@ The state can be static or reactive, and the component inherits all [\<Box>](/ui
 | [**onChange**](#onchange) | `(checked: boolean) => void`                        | Callback fired when the checkbox state changes                               |
 
 In addition to the props listed above, `<CheckBox>` accepts all standard element attributes and the layout, color, size, and view props inherited from [\<Box>](/ui/box).
-By default it renders `element='label'`, `view='soft'`, `size='s'`, and `color='primary'`.
+By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='primary'`.
 
 ## Basic usage
 ---
@@ -47,7 +47,7 @@ rundom(
 ## Label
 ---
 
-`<CheckBox>` itself has no label content, so pair it with a `<Flex element='label'>` and put the label next to it:
+`<CheckBox>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
 ```tsx
 //! View
@@ -57,13 +57,13 @@ import { rundom, CheckBox, Flex, Text } from 'rundom'
 
 rundom(
   <Flex gap={8} wrap align='center'>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox />
       <Text cursor='pointer'>
         Unchecked
       </Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox checked />
       <Text cursor='pointer'>
         Checked
@@ -90,7 +90,7 @@ import { rundom, Button, CheckBox, Flex, Text, message } from 'rundom'
 
 rundom(
   <Flex
-    element='form'
+    as='form'
     vertical
     gap={8}
     onsubmit={(e) => {
@@ -99,11 +99,11 @@ rundom(
       message(`offer: ${data.get('offer') ?? 'no'}, subscribe: ${data.get('subscribe') ?? 'no'}`)
     }}
   >
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox name='offer' value='accepted' />
       <Text cursor='pointer'>I accept the terms of the offer</Text>
     </Flex>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox checked name='subscribe' value='yes' />
       <Text cursor='pointer'>Subscribe to the newsletter</Text>
     </Flex>
@@ -141,7 +141,7 @@ const uncheck = () => isChecked.set(false)
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox checked={isChecked} />
       <Text cursor='pointer'>
         Dynamic checkbox
@@ -208,7 +208,7 @@ const toggleMute = (checked: boolean) => set(volume, checked ? 0 : 50)
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox checked={slot(muted)} onChange={toggleMute} />
       <Text cursor='pointer'>Mute sound</Text>
     </Flex>
@@ -251,20 +251,20 @@ const updateSelectAll = () => {
 
 rundom(
   <Flex vertical gap={8}>
-    <Flex element='label' gap={8} align='center'>
+    <Flex as='label' gap={8} align='center'>
       <CheckBox checked={selectAll} onChange={handleSelectAll} />
       <Text cursor='pointer' weight='bold'>Select All</Text>
     </Flex>
     <Flex vertical gap={4} style={{ 'margin-left': '24px' }}>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <CheckBox checked={option1} onChange={updateSelectAll} />
         <Text cursor='pointer'>Option 1</Text>
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <CheckBox checked={option2} onChange={updateSelectAll} />
         <Text cursor='pointer'>Option 2</Text>
       </Flex>
-      <Flex element='label' gap={8} align='center'>
+      <Flex as='label' gap={8} align='center'>
         <CheckBox checked={option3} onChange={updateSelectAll} />
         <Text cursor='pointer'>Option 3</Text>
       </Flex>
@@ -276,20 +276,14 @@ rundom(
 ## class
 ---
 
-Customize the styling with a regular CSS class name, or pass an object to override the styles of specific parts and states:
-the object keys are `root`, `primary`, `accent`, `success`, `warning`, `danger`, `disabled`, `indeterminate`, and `input`:
+Customize the styling with a regular CSS class name:
 
 ```tsx
 //! src/index.tsx
 import { rundom, CheckBox } from 'rundom'
 
-const customStyles = {
-  root: 'my-check-box',
-  input: 'my-check-box-input',
-}
-
 rundom(
-  <CheckBox class={customStyles} />
+  <CheckBox class='my-check-box' />
 )
 ```
 

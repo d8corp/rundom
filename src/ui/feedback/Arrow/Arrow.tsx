@@ -1,8 +1,6 @@
 import { classes } from 'html-classes'
 
-import type { HTMLStyleProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import type { ObservableProp } from '../../../types'
+import type { HTMLProps, ObservableProp } from '../../../types'
 import type { InjectPxValue } from '../../../utils'
 import { addUiCSS, inject, injectAll, injectPx } from '../../../utils'
 
@@ -21,7 +19,7 @@ export type ArrowStyle = typeof arrowStyles
 
 export type ArrowDirection = 'down' | 'top' | 'left' | 'right'
 
-export interface ArrowProps extends HTMLStyleProps<'span', ArrowStyle> {
+export interface ArrowProps extends HTMLProps<'span'> {
   /** Direction the arrow points to; defaults to `'down'`. */
   direction?: ObservableProp<ArrowDirection>
   /** Arrow color; defaults to the current text color. */
@@ -36,13 +34,13 @@ export function ArrowComponent ({
   size,
   style,
   color,
+  class: className,
   ...props
 }: ArrowProps = {}) {
-  const styles = useStyles(arrowStyles, props.class)
-
   const root = injectAll([
-    styles.root,
-    inject(direction, direction => direction === 'down' ? undefined : styles[direction]),
+    arrowStyles.root,
+    inject(direction, direction => direction === 'down' ? undefined : arrowStyles[direction]),
+    className,
   ], classes)
 
   return (

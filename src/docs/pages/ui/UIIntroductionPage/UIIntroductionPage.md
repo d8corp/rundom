@@ -115,18 +115,13 @@ Components read shared tokens such as `--rd__primary_background`, `--rd__root_co
 Theme styles are configured at build time with `RD_THEME_*` environment variables.
 Each component page documents its own variables — the [Button theme](/ui/button#theme) section is a good complete example.
 
-For local overrides, pass a class name or a style object through the `class` prop:
+For local overrides, pass a class name through the `class` prop:
 
 ```tsx
 import { rundom, Button } from 'rundom'
 
-const styles = {
-  root: 'my-button',
-  accent: 'my-button-accent',
-}
-
 rundom(
-  <Button class={styles} color="accent">
+  <Button class='my-button' color="accent">
     Custom accent
   </Button>
 )

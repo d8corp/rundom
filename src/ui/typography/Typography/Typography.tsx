@@ -1,7 +1,7 @@
-import type { HTMLStyleProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import type { ObservableProp } from '../../../types'
-import { addUiCSS, inject } from '../../../utils'
+import { classes } from 'html-classes'
+
+import type { HTMLProps, ObservableProp } from '../../../types'
+import { addUiCSS, inject, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_TYPOGRAPHY) {
   addUiCSS(import.meta.env.RD_THEME_TYPOGRAPHY, 'typography')
@@ -13,7 +13,7 @@ export const typographyStyles = {
 
 export type TypographyStyles = typeof typographyStyles
 
-export interface TypographyProps extends HTMLStyleProps <'div', TypographyStyles> {
+export interface TypographyProps extends HTMLProps<'article'> {
   /** Makes the typography block flexible; `true` behaves like `1`. */
   flex?: ObservableProp<number | boolean>
 }
@@ -22,8 +22,8 @@ export interface TypographyProps extends HTMLStyleProps <'div', TypographyStyles
  * Typographic wrapper rendered as an `<article>`.
  * Applies paragraph and heading rhythm to Markdown and plain text content.
  */
-function TypographyComponent ({ flex, style, ...props }: TypographyProps) {
-  const styles = useStyles(typographyStyles, props.class)
+function TypographyComponent ({ flex, style, class: className, ...props }: TypographyProps) {
+  const root = injectAll([typographyStyles.root, className], classes)
 
   return (
     <article
@@ -32,7 +32,7 @@ function TypographyComponent ({ flex, style, ...props }: TypographyProps) {
         flex: inject(flex, flex => String(flex === true ? 1 : flex || '')),
         ...style,
       }}
-      class={styles.root}
+      class={root}
     />
   )
 }

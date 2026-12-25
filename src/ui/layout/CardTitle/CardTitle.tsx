@@ -1,7 +1,8 @@
-import { useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
-import type { FlexElement, FlexProps, FlexStyles } from '../../primitive'
-import { Flex } from '../../primitive'
+import { classes } from 'html-classes'
+
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
+import { addUiCSS, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_CARD_TITLE) {
   addUiCSS(import.meta.env.RD_THEME_CARD_TITLE, 'card-title')
@@ -11,18 +12,19 @@ export const cardTitleStyles = {
   root: import.meta.env?.RD_THEME_CARD_TITLE__ROOT,
 }
 
-export type CardTitleStyles = typeof cardTitleStyles & FlexStyles
+export type CardTitleStyles = typeof cardTitleStyles
 
-/** Props for `<CardTitle>`: flex props plus the component styles. */
-export type CardTitleProps<T extends FlexElement = 'div', S extends CardTitleStyles = CardTitleStyles> = FlexProps<T, S>
+/** Props for `<CardTitle>`: native props of the rendered element. */
+export type CardTitleProps<T extends DynamicType = 'div'> = DynamicProps<T>
 
 /** Heading area of a `<Card>`. */
-export function CardTitleComponent<T extends FlexElement = 'div', S extends CardTitleStyles = CardTitleStyles> (
-  props: CardTitleProps<T, S>,
-) {
-  const styles = useStyles(cardTitleStyles, props.class)
+export function CardTitleComponent<T extends DynamicType = 'div'> ({
+  class: className,
+  ...props
+}: CardTitleProps<T>) {
+  const root = injectAll([cardTitleStyles.root, className], classes)
 
-  return <Flex<T, S> {...props as FlexProps<T, S>} class={styles.root} />
+  return <Dynamic {...props as DynamicProps<T>} class={root} />
 }
 
 export const CardTitle = import.meta.env?.RD_UI_CARD_TITLE

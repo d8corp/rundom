@@ -1,3 +1,4 @@
+import { classes } from 'html-classes'
 import type { Slot } from 'rune-hub'
 import { Hub } from 'rune-hub'
 
@@ -6,9 +7,8 @@ import { devtoolsStoreContext, useCreateDevtoolsStore } from './hooks'
 
 import { HubProvider } from '../../../components/HubProvider'
 import { Show } from '../../../components/Show'
-import type { StyledProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import { addUiCSS, Context, viewTransition } from '../../../utils'
+import type { ObservableProp } from '../../../types'
+import { addUiCSS, Context, injectAll, viewTransition } from '../../../utils'
 import { Button } from '../../block'
 
 if (import.meta.env?.RD_THEME_DEVTOOLS) {
@@ -21,9 +21,11 @@ export const devtoolsStyles = {
 
 export type DevtoolsStyles = typeof devtoolsStyles
 
-export interface DevtoolsProps extends StyledProps<DevtoolsStyles> {
+export interface DevtoolsProps {
   /** Hides the hub and slot names in the panel. */
   anon?: boolean
+  /** Additional CSS class of the root element. */
+  class?: ObservableProp<string>
   filter?: Record<string, new (...a: any[]) => Slot>
 }
 
@@ -31,9 +33,9 @@ export interface DevtoolsProps extends StyledProps<DevtoolsStyles> {
  * Development panel that inspects the hubs, slots and reactive runes of the page.
  * Runs its own hub, so it can be mounted next to the application root.
  */
-export function DevtoolsComponent (props: DevtoolsProps) {
+export function DevtoolsComponent ({ class: className, ...props }: DevtoolsProps) {
   const hub = new Hub()
-  const styles = useStyles(devtoolsStyles, props.class)
+  const root = injectAll([devtoolsStyles.root, className], classes)
   const store = useCreateDevtoolsStore(props, hub)
 
   const show = () => {
@@ -46,7 +48,7 @@ export function DevtoolsComponent (props: DevtoolsProps) {
     <Button
       color='accent'
       onclick={show}
-      class={styles.root}
+      class={root}
     >
       Devtools
     </Button>

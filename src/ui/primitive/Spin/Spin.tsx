@@ -1,6 +1,6 @@
-import type { StyledProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
+import { classes } from 'html-classes'
+
+import { addUiCSS, injectAll } from '../../../utils'
 import type { IconProps } from '../../icons'
 import { Icon } from '../../icons'
 
@@ -19,15 +19,15 @@ const dotArray = [...new Array(Number(import.meta.env?.RD_THEME__SPIN_DOT_COUNT 
 export type SpinStyles = typeof spinStyles
 
 /** Props for `<Spin>`: icon props plus the component styles. */
-export type SpinProps = IconProps & StyledProps<SpinStyles>
+export type SpinProps = IconProps
 
 /** Spinning loading indicator built from the theme's dot icon. */
-export function Spin (props: SpinProps) {
-  const styles = useStyles(spinStyles, props.class)
+export function Spin ({ class: className, ...props }: SpinProps) {
+  const root = injectAll([spinStyles.root, className], classes)
 
   return (
-    <Icon viewBox={import.meta.env?.RD_THEME__SPIN_DOT_VIEW_BOX} {...props} class={styles.root}>
-      {dotArray.map((Dot) => <Dot class={styles.dot} />)}
+    <Icon viewBox={import.meta.env?.RD_THEME__SPIN_DOT_VIEW_BOX} {...props} class={root}>
+      {dotArray.map((Dot) => <Dot class={spinStyles.dot} />)}
     </Icon>
   )
 }

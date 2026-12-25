@@ -6,8 +6,8 @@ It supports alignment, justification, gap, wrapping, direction, padding, and mor
 | Prop                       | Type                                             | Description                                                                                                      |
 |----------------------------|--------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | [**align**](#align)        | `ObservableProp<FlexAlign \| undefined>`         | Sets cross-axis alignment via [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)        |
-| **class**                  | `string` `FlexStyles`                            | Additional CSS class(es) to apply to the root element                                                            |
-| [**element**](#element)    | `FlexElement`                                    | HTML tag to render as the root element (default: `'div'`)                                                        |
+| **class**                  | `ObservableProp<string>`                         | Additional CSS class(es) to apply to the root element                                                            |
+| [**as**](#as)              | `DynamicType`                                    | HTML tag or component to render as the root element (default: `'div'`)                                           |
 | [**flex**](#flex-property) | `ObservableProp<number \| boolean \| undefined>` | Sets `flex` on the container. `true` becomes `1`                                                                 |
 | [**gap**](#gap)            | `ObservableProp<FlexGap \| undefined>`           | Sets `gap`. A number means a single value, an array is `row` and `column`                                        |
 | [**inline**](#inline)      | `ObservableProp<boolean \| undefined>`           | Uses `display: inline-flex` when `true`                                                                          |
@@ -20,27 +20,27 @@ It supports alignment, justification, gap, wrapping, direction, padding, and mor
 
 In addition to the props listed above, `<Flex>` accepts all standard `<div>` element attributes such as `class`, `style`, `id`, `title`, and event handlers.
 
-## Element
+## As
 ---
 
-By default `<Flex>` renders a `<div>`. The `element` prop lets you pick any tag from `HTMLElementTagNameMap`, which is handy when the layout should also carry a semantic meaning such as `<nav>`, `<header>`, `<ul>` or `<li>`:
+By default `<Flex>` renders a `<div>`. The `as` prop lets you pick any tag from `HTMLElementTagNameMap` or any component, which is handy when the layout should also carry a semantic meaning such as `<nav>`, `<header>`, `<ul>` or `<li>`:
 
 ```tsx
 //! View
 //> element
 //! Code
-import { rundom, Flex } from 'rundom'
+import { rundom, Flex, Link } from 'rundom'
 
 rundom(
   <Flex gap={8}>
-    <Flex element='div'>div</Flex>
-    <Flex element='a' href='#element'>a</Flex>
-    <Flex element='button'>button</Flex>
+    <Flex as='div'>div</Flex>
+    <Flex as={Link} href='#element'>a</Flex>
+    <Flex as='button'>button</Flex>
   </Flex>
 )
 ```
 
-Since the root tag is chosen by `element`, `<Flex>` accepts the native attributes of that tag, for example `href` and `target` for `<a>`, or `disabled` and `type` for `<button>`. When `element` is set to `'a'`, `<Flex>` renders a [`<Link>`](/ui/link) and additionally accepts its link props such as `exact`.
+Since the root tag is chosen by `as`, `<Flex>` accepts the native attributes of that tag, for example `href` and `target` for `<a>`, or `disabled` and `type` for `<button>`. Pass `as={Link}` to render a [`<Link>`](/ui/link) and additionally accept its link props such as `exact`.
 
 ## Align
 ---

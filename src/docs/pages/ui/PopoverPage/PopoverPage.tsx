@@ -80,8 +80,10 @@ export default function PopoverPage () {
     basic: (
       <Button>
         Click me
-        <Popover padding={8}>
-          Popover content
+        <Popover>
+          <Flex padding={8}>
+            Popover content
+          </Flex>
         </Popover>
       </Button>
     ),
@@ -92,9 +94,9 @@ export default function PopoverPage () {
           <Preview>
             <HtmlIcon size={20} />
           </Preview>
-          <Body vertical>
+          <Body as={Flex} vertical>
             <CardTitle>Popover title</CardTitle>
-            <Description>The card surface accepts size, width, padding and gap.</Description>
+            <Description>The card surface accepts size and width.</Description>
           </Body>
         </Popover>
       </Button>
@@ -103,42 +105,58 @@ export default function PopoverPage () {
       <Flex wrap gap={12}>
         <Button>
           Click Me
-          <Popover vertical padding={10} gap={8}>
-            First popover
-            <Button>
-              Click Me
-              <Popover padding={10}>Second popover</Popover>
-            </Button>
+          <Popover>
+            <Flex vertical padding={10} gap={8}>
+              First popover
+              <Button>
+                Click Me
+                <Popover>
+                  <Flex padding={10}>Second popover</Flex>
+                </Popover>
+              </Button>
+            </Flex>
           </Popover>
         </Button>
         <Button>
           Hover Me
-          <Popover vertical adapter={popoverHoverAdapter} padding={10} gap={8}>
-            First popover
-            <Button>
-              Hover Me
-              <Popover adapter={popoverHoverAdapter} padding={10}>Second popover</Popover>
-            </Button>
+          <Popover adapter={popoverHoverAdapter}>
+            <Flex vertical padding={10} gap={8}>
+              First popover
+              <Button>
+                Hover Me
+                <Popover adapter={popoverHoverAdapter}>
+                  <Flex padding={10}>Second popover</Flex>
+                </Popover>
+              </Button>
+            </Flex>
           </Popover>
         </Button>
         <Button>
           Click Me
-          <Popover vertical padding={10} gap={8}>
-            First popover
-            <Button>
-              Hover Me
-              <Popover adapter={popoverHoverAdapter} padding={10}>Second popover</Popover>
-            </Button>
+          <Popover>
+            <Flex vertical padding={10} gap={8}>
+              First popover
+              <Button>
+                Hover Me
+                <Popover adapter={popoverHoverAdapter}>
+                  <Flex padding={10}>Second popover</Flex>
+                </Popover>
+              </Button>
+            </Flex>
           </Popover>
         </Button>
         <Button>
           Hover Me
-          <Popover vertical adapter={popoverHoverAdapter} padding={10} gap={8}>
-            First popover
-            <Button>
-              Click Me
-              <Popover padding={10}>Second popover</Popover>
-            </Button>
+          <Popover adapter={popoverHoverAdapter}>
+            <Flex vertical padding={10} gap={8}>
+              First popover
+              <Button>
+                Click Me
+                <Popover>
+                  <Flex padding={10}>Second popover</Flex>
+                </Popover>
+              </Button>
+            </Flex>
           </Popover>
         </Button>
       </Flex>
@@ -151,12 +169,11 @@ export default function PopoverPage () {
             <Popover
               height={100}
               width={200}
-              align='center'
-              justify='center'
               placement={placement}
-              padding={8}
             >
-              {placement}
+              <Flex align='center' justify='center' padding={8} style={{ width: '100%', height: '100%' }}>
+                {placement}
+              </Flex>
             </Popover>
           </Button>
         ))}
@@ -170,12 +187,11 @@ export default function PopoverPage () {
             <Popover
               height={100}
               width={200}
-              align='center'
-              justify='center'
               placement={placement}
-              padding={8}
             >
-              {placement}
+              <Flex align='center' justify='center' padding={8} style={{ width: '100%', height: '100%' }}>
+                {placement}
+              </Flex>
             </Popover>
           </Button>
         ))}
@@ -185,27 +201,37 @@ export default function PopoverPage () {
       <Flex gap={8} wrap>
         <Button>
           click
-          <Popover padding={8}>Opens on click</Popover>
+          <Popover>
+            <Flex padding={8}>Opens on click</Flex>
+          </Popover>
         </Button>
         <Button>
           click-open
-          <Popover adapter={popoverClickOpenAdapter} padding={8}>Stays until an outside click</Popover>
+          <Popover adapter={popoverClickOpenAdapter}>
+            <Flex padding={8}>Stays until an outside click</Flex>
+          </Popover>
         </Button>
         <Button>
           hover
-          <Popover adapter={popoverHoverAdapter} padding={8}>Opens on hover</Popover>
+          <Popover adapter={popoverHoverAdapter}>
+            <Flex padding={8}>Opens on hover</Flex>
+          </Popover>
         </Button>
         <Button>
           focus
-          <Popover adapter={popoverFocusAdapter} padding={8}>Opens on focus</Popover>
+          <Popover adapter={popoverFocusAdapter}>
+            <Flex padding={8}>Opens on focus</Flex>
+          </Popover>
         </Button>
       </Flex>
     ),
     delay: (
       <Button>
         Hover me
-        <Popover adapter={popoverHoverAdapter} delay={500} padding={8}>
-          Shown after 500 ms
+        <Popover adapter={popoverHoverAdapter} delay={500}>
+          <Flex padding={8}>
+            Shown after 500 ms
+          </Flex>
         </Popover>
       </Button>
     ),
@@ -213,11 +239,13 @@ export default function PopoverPage () {
       <Flex gap={12} align='center' wrap>
         <Button>
           Hover me
-          <Popover adapter={popoverHoverAdapter} noninteractive={noninteractive} padding={8}>
-            Non-interactive hint
+          <Popover adapter={popoverHoverAdapter} noninteractive={noninteractive}>
+            <Flex padding={8}>
+              Non-interactive hint
+            </Flex>
           </Popover>
         </Button>
-        <Flex element='label' gap={8} align='center'>
+        <Flex as='label' gap={8} align='center'>
           <Toggle checked={noninteractive} onChange={setNoninteractive} />
           <Text cursor='pointer'>noninteractive</Text>
         </Flex>
@@ -258,19 +286,18 @@ export default function PopoverPage () {
     ),
     updateSize: (
       <Card width={resizeWidth}>
-        <Body vertical>
+        <Body as={Flex} vertical>
           <Button>
             Click Me
             <Popover
-              vertical
               placement='vertical-center'
-              padding={8}
-              gap={8}
             >
-              Popover content
-              <Button onclick={resize}>
-                Resize
-              </Button>
+              <Flex vertical padding={8} gap={8}>
+                Popover content
+                <Button onclick={resize}>
+                  Resize
+                </Button>
+              </Flex>
             </Popover>
           </Button>
         </Body>
@@ -280,8 +307,10 @@ export default function PopoverPage () {
       <Flex gap={12} align='center' wrap>
         <Button>
           Open popover
-          <Popover rect={targetRect} placement='vertical-auto' padding={8}>
-            Positioned from the target rectangle
+          <Popover rect={targetRect} placement='vertical-auto'>
+            <Flex padding={8}>
+              Positioned from the target rectangle
+            </Flex>
           </Popover>
         </Button>
         Target size: {rectSize}
@@ -294,8 +323,10 @@ export default function PopoverPage () {
             Open popover
           </Button>
         </Flex>
-        <Popover target={targetRef} padding={8}>
-          Positioned near the target
+        <Popover target={targetRef}>
+          <Flex padding={8}>
+            Positioned near the target
+          </Flex>
         </Popover>
       </>
     ),
@@ -304,8 +335,10 @@ export default function PopoverPage () {
         <Button ref={triggerRef}>Trigger element</Button>
         <Card as={Flex} width={180} padding={10}>
           Popover owner
-          <Popover trigger={triggerRef} padding={8}>
-            Triggered from the button
+          <Popover trigger={triggerRef}>
+            <Flex padding={8}>
+              Triggered from the button
+            </Flex>
           </Popover>
         </Card>
       </Flex>
@@ -313,16 +346,20 @@ export default function PopoverPage () {
     contextMenu: (
       <Card as={Flex} height={300} justify='space-around' align='center' gap={16} wrap>
         Right Click on here
-        <Popover adapter={popoverContextMenuAdapter} padding={8}>
-          Triggered by right click
+        <Popover adapter={popoverContextMenuAdapter}>
+          <Flex padding={8}>
+            Triggered by right click
+          </Flex>
         </Popover>
       </Card>
     ),
     selectionAdapter: (
       <Card as={Flex} height={300} justify='space-around' align='center' gap={16} wrap>
         Select this text
-        <Popover placement='vertical-center' adapter={popoverSelectionAdapter} padding={8}>
-          Triggered by selection: {() => String(window.getSelection())}
+        <Popover placement='vertical-center' adapter={popoverSelectionAdapter}>
+          <Flex padding={8}>
+            Triggered by selection: {() => String(window.getSelection())}
+          </Flex>
         </Popover>
       </Card>
     ),

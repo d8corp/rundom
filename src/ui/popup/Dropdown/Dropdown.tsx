@@ -1,6 +1,6 @@
 import { classes } from 'html-classes'
 
-import type { PopoverProps, PopoverStyles } from '../Popover'
+import type { PopoverProps } from '../Popover'
 import { Popover } from '../Popover'
 
 import type { ForKey, ForType } from '../../../components'
@@ -17,7 +17,7 @@ export const dropdownStyles = {
   root: import.meta.env?.RD_THEME_DROPDOWN__ROOT,
 }
 
-export type DropdownStyles = typeof dropdownStyles & PopoverStyles
+export type DropdownStyles = typeof dropdownStyles
 
 export type DropdownPropsOptions<
   V extends boolean = false,
@@ -110,7 +110,6 @@ export function DropdownComponent<
 
   return (
     <Popover
-      vertical
       {...props}
       style={{
         'max-height': inject(height, height => typeof height === 'number' ? `${height}px` : height),

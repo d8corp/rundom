@@ -26,7 +26,7 @@ updated: 2026-12-14
   - `feedback/` (`Arrow`)
   - `widget/` (`Devtools`, ...)
   - `icons/`
-- `src/hooks/`: lifecycle and style hooks (`useStyles`, `useEffect`, `useOnce`, `useClear`, `useCtx`, `useUIProps`).
+- `src/hooks/`: lifecycle hooks (`useEffect`, `useOnce`, `useClear`, `useCtx`, `useUIProps`).
 - `src/utils/`: utilities for context (`Context`), reactivity (`inject`, `injectAll`, `use`), DOM, and styles (`addCSS`).
 - `src/docs/`: documentation site and interactive component playground. Pages are built from pairs of `<Name>Page.tsx` + `<Name>Page.md`.
 - `theme.scss` + `buildEnv.ts`: the unified theme design system. `npm run build:theme` compiles it into `.env.theme`. Semantic palettes live in `src/docs/styles/colors.scss` as `$color-<semantic>-<shade>` plus `-a<opacity>` variants; `neutral` is the gray scale (formerly `secondary`), `info` is blue.

@@ -11,7 +11,7 @@ import type {
 } from '../../controls'
 import { Arrow } from '../../feedback'
 import { CloseIcon } from '../../icons'
-import type { DropdownProps, DropdownStyles } from '../../popup'
+import type { DropdownProps } from '../../popup'
 import { Dropdown, popoverClickAdapter, popoverClickOpenAdapter } from '../../popup'
 import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
@@ -30,7 +30,7 @@ export const selectStyles = {
   clear: import.meta.env?.RD_THEME_SELECT__CLEAR,
 }
 
-export type SelectStyles = typeof selectStyles & DropdownStyles
+export type SelectStyles = typeof selectStyles
 
 export type SelectOnSelect<
   V extends boolean = false,

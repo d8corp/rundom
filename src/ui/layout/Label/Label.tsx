@@ -1,5 +1,7 @@
-import { type HTMLStyleProps, useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
+import { classes } from 'html-classes'
+
+import type { HTMLProps } from '../../../types'
+import { addUiCSS, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_LABEL) {
   addUiCSS(import.meta.env.RD_THEME_LABEL, 'label')
@@ -11,16 +13,14 @@ export const labelStyles = {
 
 export type LabelStyles = typeof labelStyles
 
-export interface LabelProps extends HTMLStyleProps<'span', LabelStyles> {
+export type LabelProps = HTMLProps<'span'>
 
+export function LabelComponent ({ class: className, ...props }: LabelProps) {
+  const root = injectAll([labelStyles.root, className], classes)
+
+  return <span {...props} class={root} />
 }
 
-export function LabelComponent (props: LabelProps) {
-  const styles = useStyles(labelStyles, props.class)
-
-  return <span {...props} class={styles.root} />
-}
-
-export const Label = import.meta.env?.RD_UI_TITLE
-  ? import.meta.require?.(import.meta.env.RD_UI_TITLE).Title as typeof LabelComponent
+export const Label = import.meta.env?.RD_UI_LABEL
+  ? import.meta.require?.(import.meta.env.RD_UI_LABEL).Label as typeof LabelComponent
   : LabelComponent

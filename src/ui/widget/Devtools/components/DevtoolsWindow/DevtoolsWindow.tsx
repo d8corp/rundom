@@ -1,3 +1,4 @@
+import { classes } from 'html-classes'
 import type { Slot } from 'rune-hub'
 
 import { DevtoolsSlotPanel } from '../DevtoolsSlotPanel'
@@ -5,12 +6,12 @@ import { SlotStatus } from '../SlotStatus'
 
 import { For, Show } from '../../../../../components'
 import type { ObservableProp } from '../../../../../types'
-import { addUiCSS, stringify, use, viewTransition } from '../../../../../utils'
+import { addUiCSS, injectAll, stringify, use, viewTransition } from '../../../../../utils'
 import { Button } from '../../../../block'
 import { Input, Option, Options } from '../../../../controls'
 import { CloseIcon, SearchIcon } from '../../../../icons'
 import { Divider } from '../../../../inline'
-import type { CardProps, CardStyles, CardType } from '../../../../layout'
+import type { CardProps } from '../../../../layout'
 import { Body, Card } from '../../../../layout'
 import { Header } from '../../../../popup'
 import type { BoxColor } from '../../../../primitive'
@@ -39,13 +40,17 @@ export const devtoolsWindowStyles = {
   filterOffButton: import.meta.env?.RD_THEME_DEVTOOLS_WINDOW__FILTER_OFF_BUTTON,
 }
 
-export type DevtoolsWindowStyles = typeof devtoolsWindowStyles & CardStyles
+export type DevtoolsWindowStyles = typeof devtoolsWindowStyles
 
-export type DevtoolsWindowProps<T extends CardType = 'div'> = CardProps<T>
+export type DevtoolsWindowProps = CardProps
 
-export function DevtoolsWindowComponent<T extends CardType = 'div'> (props: DevtoolsWindowProps<T>) {
+export function DevtoolsWindowComponent ({
+  class: className,
+  ...props
+}: DevtoolsWindowProps) {
   const styles = devtoolsWindowStyles
   const { show, search, searchSlots, slots, props: devtoolsProps, filter, errorFilter, anonFilter, errors, values, selected } = devtoolsStoreContext.get()!
+  const root = injectAll([devtoolsWindowStyles.root, className], classes)
 
   const clickHandler = (slot: Slot<boolean | null>) => () => {
     if (slot.raw === null) {
@@ -91,7 +96,7 @@ export function DevtoolsWindowComponent<T extends CardType = 'div'> (props: Devt
   }
 
   return (
-    <Card as={Flex} size='l' vertical {...props} class={styles.root}>
+    <Card size='l' {...(props as CardProps)} class={root}>
       <Header>
         <Box level='dot' size='m' color='danger' view='filled' circle interact='clickable' onclick={close}>
           <CloseIcon />
@@ -118,7 +123,7 @@ export function DevtoolsWindowComponent<T extends CardType = 'div'> (props: Devt
           </div>
           <Options
             size='l'
-            flex
+            style={{ flex: '1' }}
             virtual
             selected={selected}
             values={searchSlots}

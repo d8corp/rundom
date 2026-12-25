@@ -61,7 +61,7 @@ export default function UIPage () {
   }
 
   const Stat = ({ link, value, label }: StatProps) => (
-    <Flex element='a' href={link} vertical align='center' gap={2} class={styles.stat}>
+    <Flex as={Link} href={link} vertical align='center' gap={2} class={styles.stat}>
       <span class={styles.statValue}>{value}</span>
       <Eyebrow color='dim' size='xxs'>{label}</Eyebrow>
     </Flex>
@@ -115,7 +115,7 @@ export default function UIPage () {
                 <Flex flex justify='center'>ui-kit.tsx</Flex>
                 <MoonIcon size={13} />
               </Header>
-              <Body vertical gap={14}>
+              <Body as={Flex} vertical gap={14}>
                 <Flex justify='space-between' align='center' gap={12}>
                   <div>
                     <Eyebrow size='xxs' color='dim'>Playground</Eyebrow>
@@ -127,19 +127,19 @@ export default function UIPage () {
                 </Flex>
                 <Input size='s' placeholder='Project name' before={<SearchIcon />} />
                 <Flex gap={16} wrap>
-                  <Flex element='label' align='center' gap={6}>
+                  <Flex as='label' align='center' gap={6}>
                     <CheckBox />
                     <Text size='xs'>Private</Text>
                   </Flex>
-                  <Flex element='label' align='center' gap={6}>
+                  <Flex as='label' align='center' gap={6}>
                     <RadioBox name='visibility' value='workspace' />
                     <Text size='xs'>Workspace</Text>
                   </Flex>
-                  <Flex element='label' align='center' gap={6}>
+                  <Flex as='label' align='center' gap={6}>
                     <RadioBox name='visibility' value='members' />
                     <Text size='xs'>Members only</Text>
                   </Flex>
-                  <Flex element='label' align='center' gap={6}>
+                  <Flex as='label' align='center' gap={6}>
                     <RadioBox name='visibility' value='link' />
                     <Text size='xs'>By link</Text>
                   </Flex>
@@ -184,7 +184,7 @@ export default function UIPage () {
         </div>
         <Flex class={styles.atlas}>
           <Card
-            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
+            as={(props: FlexProps<typeof Link>) => <Flex {...props} as={Link} />}
             href='/ui/button'
             size='l'
             vertical
@@ -204,8 +204,8 @@ export default function UIPage () {
                 </Flex>
               </Flex>
             </Preview>
-            <Body vertical class={styles.atlasInfo}>
-              <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
+            <Body as={Flex} vertical class={styles.atlasInfo}>
+              <CardTitle as={Flex} class={styles.atlasTitle} justify='space-between' align='center'>
                 Controls
               </CardTitle>
               <Description>
@@ -221,7 +221,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
+            as={(props: FlexProps<typeof Link>) => <Flex {...props} as={Link} />}
             href='/ui/flex'
             size='l'
             vertical
@@ -237,8 +237,8 @@ export default function UIPage () {
                 <div class={styles.layoutPanel} />
               </Flex>
             </Preview>
-            <Body vertical class={styles.atlasInfo}>
-              <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
+            <Body as={Flex} vertical class={styles.atlasInfo}>
+              <CardTitle as={Flex} class={styles.atlasTitle} justify='space-between' align='center'>
                 Layout
               </CardTitle>
               <Description>
@@ -253,7 +253,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
+            as={(props: FlexProps<typeof Link>) => <Flex {...props} as={Link} />}
             href='/ui/typography'
             size='l'
             vertical
@@ -265,8 +265,8 @@ export default function UIPage () {
                 <p>A quiet rhythm for loud ideas.</p>
               </Typography>
             </Preview>
-            <Body vertical class={styles.atlasInfo}>
-              <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
+            <Body as={Flex} vertical class={styles.atlasInfo}>
+              <CardTitle as={Flex} class={styles.atlasTitle} justify='space-between' align='center'>
                 Typography
               </CardTitle>
               <Description>
@@ -281,7 +281,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
+            as={(props: FlexProps<typeof Link>) => <Flex {...props} as={Link} />}
             href='/ui/icons'
             size='l'
             vertical
@@ -297,8 +297,8 @@ export default function UIPage () {
                 <span class={styles.iconTile}><TerminalIcon size={20} /></span>
               </Flex>
             </Preview>
-            <Body vertical class={styles.atlasInfo}>
-              <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
+            <Body as={Flex} vertical class={styles.atlasInfo}>
+              <CardTitle as={Flex} class={styles.atlasTitle} justify='space-between' align='center'>
                 Icons
               </CardTitle>
               <Description>
@@ -313,7 +313,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
+            as={(props: FlexProps<typeof Link>) => <Flex {...props} as={Link} />}
             href='/ui/box'
             size='l'
             vertical
@@ -335,8 +335,8 @@ export default function UIPage () {
                 </Box>
               </Flex>
             </Preview>
-            <Body vertical class={styles.atlasInfo}>
-              <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
+            <Body as={Flex} vertical class={styles.atlasInfo}>
+              <CardTitle as={Flex} class={styles.atlasTitle} justify='space-between' align='center'>
                 Surfaces
               </CardTitle>
               <Description>
@@ -351,7 +351,7 @@ export default function UIPage () {
           </Card>
 
           <Card
-            as={(props: FlexProps<'a'>) => <Flex {...props} element='a' />}
+            as={(props: FlexProps<typeof Link>) => <Flex {...props} as={Link} />}
             href='/ui/markdown'
             size='l'
             vertical
@@ -365,8 +365,8 @@ export default function UIPage () {
                 </Typography>
               </Flex>
             </Preview>
-            <Body vertical class={styles.atlasInfo}>
-              <CardTitle class={styles.atlasTitle} justify='space-between' align='center'>
+            <Body as={Flex} vertical class={styles.atlasInfo}>
+              <CardTitle as={Flex} class={styles.atlasTitle} justify='space-between' align='center'>
                 Content
               </CardTitle>
               <Description>
@@ -407,7 +407,7 @@ export default function UIPage () {
           </div>
 
           <Card as={Flex} vertical size='l' class={styles.playground}>
-            <Header justify='space-between' align='center' class={styles.playgroundHead}>
+            <Header as={Flex} justify='space-between' align='center' class={styles.playgroundHead}>
               <Flex align='center' gap={8}>
                 <Box color='success' level='dot' size='s' view='filled' circle data-live />
                 <Text size='xxs' weight='700' color='dim'>LIVE PREVIEW</Text>
@@ -437,7 +437,7 @@ export default function UIPage () {
               </Code>
             </div>
 
-            <Body vertical>
+            <Body as={Flex} vertical>
               <div class={styles.controlRow}>
                 <Text size='xxs' weight='700' color='dim' class={styles.controlLabel}>COLOR</Text>
                 <Flex gap={6} wrap flex>
@@ -484,11 +484,11 @@ export default function UIPage () {
                 </Flex>
               </div>
               <Flex gap={18} wrap align='center' class={styles.toggles}>
-                <Flex element='label' align='center' gap={6}>
+                <Flex as='label' align='center' gap={6}>
                   <CheckBox checked={slot(circle)} />
                   <Text size='s'>Circle</Text>
                 </Flex>
-                <Flex element='label' align='center' gap={6}>
+                <Flex as='label' align='center' gap={6}>
                   <CheckBox checked={slot(disabled)} />
                   <Text size='s'>Disabled</Text>
                 </Flex>

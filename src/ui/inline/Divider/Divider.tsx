@@ -1,8 +1,6 @@
 import { classes } from 'html-classes'
 
-import type { HTMLStyleProps } from '../../../hooks'
-import { useStyles } from '../../../hooks'
-import type { ObservableProp, SMLSize } from '../../../types'
+import type { HTMLProps, ObservableProp, SMLSize } from '../../../types'
 import { addUiCSS, inject, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_DIVIDER) {
@@ -20,7 +18,7 @@ export const dividerStyles = {
 
 export type DividerStyle = typeof dividerStyles
 
-export interface DividerProps extends HTMLStyleProps<'hr', DividerStyle> {
+export interface DividerProps extends HTMLProps<'hr'> {
   /** Spacing size of the divider. */
   size?: ObservableProp<SMLSize>
   /** Renders a vertical separator instead of a horizontal one. */
@@ -34,15 +32,15 @@ export function DividerComponent ({
   vertical,
   size = 'm',
   flush,
+  class: className,
   ...props
 }: DividerProps = {}) {
-  const styles = useStyles(dividerStyles, props.class)
-
   const root = injectAll([
-    styles.root,
-    inject(size, size => size && styles[size]),
-    inject(vertical, vertical => vertical && styles.vertical),
-    inject(flush, flush => flush && styles.flush),
+    dividerStyles.root,
+    inject(size, size => size && dividerStyles[size]),
+    inject(vertical, vertical => vertical && dividerStyles.vertical),
+    inject(flush, flush => flush && dividerStyles.flush),
+    className,
   ], classes)
 
   return <hr {...props} class={root} />

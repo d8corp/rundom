@@ -1,17 +1,15 @@
 # Field
 
 `<Field>` is a container for form controls.
-It is built on [\<Flex>](/ui/flex) and renders a grid layout for its children, usually an icon, the main content and an action.
-
-**Extends: [\<Flex>](/ui/flex)**
+It renders a grid layout for its children, usually an icon, the main content and an action.
 
 | Prop                             | Type                         | Description                               |
 |----------------------------------|------------------------------|-------------------------------------------|
+| [**as**](#as)                    | `DynamicType`                | Tag or component to render (default: `'div'`) |
 | **children**                     | `JSX.Element`                | Content of the field                      |
 | **class**                        | `ObservableProp<string>`     | Additional CSS class(es) of the root      |
-| **element**                      | `keyof HTMLElementTagNameMap` | Tag name to render (default: `'div'`)    |
 
-In addition to the props listed above, `<Field>` accepts all [\<Flex>](/ui/flex) props such as `gap`, `padding`, `align` and `justify`, plus the native attributes of the rendered element.
+In addition to the props listed above, `<Field>` accepts the native attributes of the rendered element. Pass `as={Flex}` to apply [\<Flex>](/ui/flex) layout props such as `gap`, `padding`, `align` and `justify`.
 
 ## Basic usage
 ---
@@ -58,7 +56,7 @@ rundom(
 ## Flex props
 ---
 
-`<Field>` accepts the [\<Flex>](/ui/flex) props, so you can set the spacing inside the field and change the rendered element:
+`<Field>` renders a plain element. Use `as={Flex}` to set the spacing inside the field, or change the rendered element with `as`:
 
 ```tsx
 //! View
@@ -68,12 +66,12 @@ import { rundom, CopyIcon, Field, Flex, SearchIcon } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Field gap={8} padding={8}>
+    <Field as={Flex} gap={8} padding={8}>
       <SearchIcon />
       <Flex flex>Spaced content</Flex>
       <CopyIcon />
     </Field>
-    <Field element='label' gap={8} padding={8}>
+    <Field as={Flex} gap={8} padding={8}>
       <span>Label-like field</span>
     </Field>
   </Flex>
