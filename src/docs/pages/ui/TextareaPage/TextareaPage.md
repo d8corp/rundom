@@ -1,9 +1,9 @@
 # Textarea
 
-`<Textarea>` is a multiline text input built on [\<Field>](/ui/field) with a native `<textarea>` inside.
-It supports reactive values, a label, a character limit, a clear button, autofocus and debounced updates, resizing, as well as readonly and disabled states.
+`<Textarea>` is a multiline text input built on [\<Box>](/ui/box) with a native `<textarea>` inside.
+It supports reactive values, a character limit, a clear button, autofocus and debounced updates, resizing, as well as readonly and disabled states.
 
-**Extends: [\<Field>](/ui/field)**
+**Extends: [\<Box>](/ui/box)**
 
 | Prop                               | Type                                        | Description                                                                |
 |------------------------------------|---------------------------------------------|----------------------------------------------------------------------------|
@@ -28,17 +28,17 @@ It supports reactive values, a label, a character limit, a clear button, autofoc
 | EXTEND                             |                                             |                                                                            |
 | [**after**](#before-and-after)     | `JSX.Element`                               | Content after the textarea, usually an icon or action                      |
 | [**before**](#before-and-after)    | `JSX.Element`                               | Content before the textarea, usually an icon                               |
-| [**size**](#size)                  | `ObservableProp<SMLSize>`                   | Field size: `'s'`, `'m'` (default) or `'l'`                                |
+| [**size**](#size)                  | `ObservableProp<SMLSize>`                   | Box size: `'s'`, `'m'` (default) or `'l'`                                  |
 | EVENTS                             |                                             |                                                                            |
 | [**onChange**](#onchange)          | `(newValue: string) => void`                | Called with the new value after input or debounce                          |
 
-In addition to the props listed above, `<Textarea>` accepts the other [\<Field>](/ui/field) props such as `color`, `view` and `interact`, plus the layout props inherited from [\<Box>](/ui/box).
-The `filled` state is set automatically from `value`, so the field receives it as soon as the textarea is not empty.
+In addition to the props listed above, `<Textarea>` accepts the other [\<Box>](/ui/box) props such as `color`, `view`, `interact` and the layout props such as `gap` and `padding`.
+Wrap the textarea in a [\<Field>](/ui/field) with a [\<Label>](/ui/label) when it needs a caption.
 
 ## Basic usage
 ---
 
-`<Textarea>` renders a native `<textarea>` inside a [\<Field>](/ui/field), so it reuses the field structure and its props:
+`<Textarea>` renders a native `<textarea>` inside a [\<Box>](/ui/box) with the `surface` view, so it reuses the box structure and its props:
 
 ```tsx
 //! View
@@ -46,14 +46,14 @@ The `filled` state is set automatically from `value`, so the field receives it a
 //! Code
 import { rundom, Textarea } from 'rundom'
 
-rundom(<Textarea label='Label' />)
+rundom(<Textarea placeholder='Enter text' />)
 ```
 
 ## Size
 ---
 
-`size` comes from `<Field>` and accepts `'s'`, `'m'` and `'l'` (default `'m'`).
-Each value is mapped to a larger [\<Box>](/ui/box) size internally, so the field stays comfortable around the textarea:
+`size` comes from [\<Box>](/ui/box) and accepts `'s'`, `'m'` and `'l'` (default `'m'`).
+Each value changes the font size, the padding and the corner radius of the box around the textarea:
 
 ```tsx
 //! View
@@ -87,8 +87,8 @@ const value = new Slot(() => '')
 
 rundom(
   <Flex vertical gap={8}>
-    <Textarea label='Textarea 1' value={value} />
-    <Textarea label='Textarea 2' value={value} />
+    <Textarea placeholder='Textarea 1' value={value} />
+    <Textarea placeholder='Textarea 2' value={value} />
   </Flex>
 )
 ```
@@ -140,9 +140,9 @@ rundom(
 ## Width and Height
 ---
 
-`width`, `height`, `minWidth`, `maxWidth`, `minHeight` and `maxHeight` size the field around the native textarea.
+`width`, `height`, `minWidth`, `maxWidth`, `minHeight` and `maxHeight` size the box around the native textarea.
 Numbers are converted to pixels, while strings are used as CSS values.
-The native textarea fills the field, so the dimensions apply to the whole control, and all six props are reactive:
+The native textarea fills the box, so the dimensions apply to the whole control, and all six props are reactive:
 
 ```tsx
 //! View
@@ -167,7 +167,7 @@ rundom(
       maxHeight='calc(var(--box-size) + 5lh)'
     />
     <Textarea
-      label='Resize and max height'
+      placeholder='Resize and max height'
       maxHeight={220}
       resize='vertical'
     />
@@ -187,7 +187,7 @@ Clicking it clears the value through the same `value`/`onChange` channel as typi
 //! Code
 import { rundom, Textarea } from 'rundom'
 
-rundom(<Textarea clearable label='Clearable' />)
+rundom(<Textarea clearable placeholder='Enter text' />)
 ```
 
 ## Before and after
@@ -215,7 +215,7 @@ rundom(
 ## Disabled
 ---
 
-`disabled` disables the native textarea and passes the disabled interaction state to [\<Field>](/ui/field).
+`disabled` disables the native textarea and passes the disabled interaction state to [\<Box>](/ui/box).
 The textarea cannot be focused or edited, and its value is not submitted with the form.
 The prop is reactive, so the state can be toggled at runtime:
 
@@ -230,7 +230,7 @@ const disabled = new Slot(() => true)
 
 rundom(
   <Flex vertical gap={8}>
-    <Textarea label='Name' value='Mike' disabled={disabled} />
+    <Textarea placeholder='Enter your name' value='Mike' disabled={disabled} />
     <Flex element='label' gap={8}>
       <Toggle checked={disabled} />
       disabled
@@ -256,7 +256,7 @@ const readonly = new Slot(() => true)
 
 rundom(
   <Flex vertical gap={8}>
-    <Textarea label='Name' value='Mike' readonly={readonly} />
+    <Textarea placeholder='Enter your name' value='Mike' readonly={readonly} />
     <Flex element='label' gap={8}>
       <Toggle checked={readonly} />
       readonly
@@ -287,7 +287,7 @@ rundom(
   <Flex vertical gap={8}>
     <Button onclick={toggleTextarea}>Toggle textarea</Button>
     <Show when={visible}>
-      <Textarea autofocus={500} label='Focused after 500 ms' />
+      <Textarea autofocus={500} placeholder='Focused after 500 ms' />
     </Show>
   </Flex>
 )
@@ -344,7 +344,7 @@ const submitForm = (e: SubmitEvent) => {
 
 rundom(
   <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-    <Textarea name='name' label='Name' />
+    <Textarea name='name' placeholder='Name' />
     <Button view='filled' type='submit'>Submit</Button>
   </Flex>
 )
@@ -371,7 +371,7 @@ const submitForm = (e: SubmitEvent) => {
 
 rundom(
   <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-    <Textarea required name='name' label='Name' />
+    <Textarea required name='name' placeholder='Name' />
     <Button view='filled' type='submit'>Submit</Button>
   </Flex>
 )
@@ -403,7 +403,7 @@ const updateName = (value: string) => {
 rundom(
   <Flex vertical gap={8}>
     <Textarea
-      label='Name'
+      placeholder='Example: Mike Deight'
       value={() => surname.value ? `${name.value} ${surname.value}` : name.value}
       onChange={updateName}
     />
@@ -429,7 +429,7 @@ const focusTextarea = () => textareaRef.value?.focus()
 
 rundom(
   <Flex gap={8} align='center'>
-    <Textarea textareaRef={textareaRef} label='Name' />
+    <Textarea textareaRef={textareaRef} placeholder='Name' />
     <Button onclick={focusTextarea}>Focus textarea</Button>
   </Flex>
 )
@@ -457,7 +457,7 @@ rundom(
   <Textarea
     maxLength={10}
     value={value}
-    label='Max 10 characters'
+    placeholder='Max 10 characters'
     after={(
       <Text lineHeight='1em'>
         {() => `${value.value.length}/10`}
@@ -473,8 +473,8 @@ Like the other props, it accepts a reactive value.
 ## Inheritance
 ---
 
-`<Textarea>` extends [\<Field>](/ui/field), which is a [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
-The default `surface` view can be switched to `soft` when the textarea should carry a semantic color, and the `filled` state still comes from `value`:
+`<Textarea>` extends [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
+The default `surface` view can be switched to `soft` when the textarea should carry a semantic color:
 
 ```tsx
 //! View
@@ -484,10 +484,10 @@ import { rundom, Flex, Textarea } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Textarea color='danger' label='Danger' value='Mike' />
-    <Textarea view='soft' color='primary' label='Soft Primary' value='Mike' />
-    <Textarea view='soft' color='danger' label='Soft Danger' value='Mike' />
-    <Textarea view='dashed' label='Dashed' value='Mike' />
+    <Textarea color='danger' placeholder='Danger' value='Mike' />
+    <Textarea view='soft' color='primary' placeholder='Soft Primary' value='Mike' />
+    <Textarea view='soft' color='danger' placeholder='Soft Danger' value='Mike' />
+    <Textarea view='dashed' placeholder='Dashed' value='Mike' />
   </Flex>
 )
 ```
@@ -504,8 +504,8 @@ The default styles of `<Textarea>` come from the theme and are configured with e
 | `RD_THEME_TEXTAREA__CLEAR`  | Class name(s) of the clear button                 |
 | `RD_THEME_TEXTAREA__TEXTAREA` | Class name(s) of the native textarea            |
 
-The textarea is a [\<Field>](/ui/field) around a native `<textarea>`, so the Field and Box theme variables also shape its surface, padding and label.
-The `disabled` state is passed to Field as its Box interaction, so the [Box theme](/ui/box#theme) styles it.
+The textarea is a [\<Box>](/ui/box) around a native `<textarea>`, so the [Box theme](/ui/box#theme) also shapes its surface, padding and corner radius.
+The `disabled` state is passed to the box as its interaction, so the box theme styles it.
 
 ### Replacing the component
 
@@ -527,7 +527,7 @@ export default function transform (Textarea: typeof TextareaComponent) {
 ## What's Next?
 ---
 
-- Learn about [\<Field>](/ui/field) for the container and label
+- Learn about [\<Field>](/ui/field) and [\<Label>](/ui/label) to caption the textarea
 - Compare with [\<Input>](/ui/input) for single-line text values
 - Read about [\<Button>](/ui/button) for form submission
 - Review [State Management](/state-management) for fine-grained reactivity

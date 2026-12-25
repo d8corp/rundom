@@ -577,7 +577,7 @@ button {
     color: var(--box-second-color);
   }
 
-  &.box_accent.button_soft {
+  &.box_accent.box_soft {
     --box-light-color: light-dark(#{$color-accent-95}, #{$color-accent-10});
 
     border: 1px solid transparent;
@@ -592,7 +592,7 @@ button {
     }
   }
 
-  &.box_accent.button_soft:not(.box_disabled) {
+  &.box_accent.box_soft:not(.box_disabled) {
     &:hover {
       --box-light-color: light-dark(#{$color-accent-90}, #{$color-accent-15});
       color: light-dark(var(--box-main-color), white);
@@ -648,14 +648,22 @@ button {
 }
 
 .card {
+  --card-radius: 14px;
+
+  display: flex;
+  flex-direction: column;
   padding: 0;
   gap: 0;
   line-height: normal;
   align-items: stretch;
   font-size: 16px;
+  border: $border;
+  border-radius: var(--card-radius);
   background: light-dark(#fff, #{$color-neutral-20});
 
-  &.box_s {
+  &_s {
+    --card-radius: 12px;
+
     & > .header {
       padding: 0 10px;
       min-height: 28px;
@@ -666,7 +674,9 @@ button {
     }
   }
 
-  &.box_m {
+  &_m {
+    --card-radius: 14px;
+
     & > .header {
       padding: 0 12px;
       min-height: 32px;
@@ -677,7 +687,9 @@ button {
     }
   }
 
-  &.box_l {
+  &_l {
+    --card-radius: 16px;
+
     & > .header {
       padding: 0 14px;
       min-height: 38px;
@@ -688,12 +700,8 @@ button {
     }
   }
 
-  &.box_clickable {
+  &_clickable {
     cursor: pointer;
-  }
-
-  &.box_clickable,
-  &.box_hoverable {
     @include transition;
 
     &:hover {
@@ -728,36 +736,23 @@ button {
     border-bottom: $border;
   }
 
-  &.flex_reverse > :is(.preview, .header):not(:first-child),
   & > :is(.preview, .header):not(:last-child) {
     border-bottom-right-radius: 0;
-    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: inherit;
     border-top-left-radius: inherit;
+  }
+
+  & > :is(.preview, .header):not(:first-child) {
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: inherit;
     border-bottom-left-radius: inherit;
   }
 
-  & > :is(.preview, .header):not(:first-child),
-  &.flex_reverse > :is(.preview, .header):not(:last-child) {
-    border-bottom-left-radius: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: inherit;
-    border-bottom-right-radius: inherit;
-  }
-
-  &.flex_vertical.flex_reverse > :is(.preview, .header):not(:first-child),
-  &.flex_vertical > :is(.preview, .header):not(:last-child) {
-    border-bottom-left-radius: 0;
+  & > .body:not(:last-child) {
     border-bottom-right-radius: 0;
-    border-top-right-radius: inherit;
-    border-top-left-radius: inherit;
-  }
-
-  &.flex_vertical.flex_reverse > :is(.preview, .header):not(:last-child),
-  &.flex_vertical > :is(.preview, .header):not(:first-child) {
-    border-bottom-left-radius: inherit;
-    border-bottom-right-radius: inherit;
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   & > .body {
@@ -923,7 +918,7 @@ button {
   @include transition;
 }
 
-.card_interactive:hover .preview {
+.card_clickable:hover .preview {
   color: $color-primary;
 }
 

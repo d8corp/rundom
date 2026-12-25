@@ -15,7 +15,7 @@ The state can be static or reactive, and the component inherits all [\\<Box>](/u
 | [**disabled**](#disabled) | `ObservableProp<boolean>`                       | Disables user interactions and applies the disabled style  |
 | **name**     | `ObservableProp<string>`                        | Form field name                                            |
 | **value**    | `ObservableProp<string>`                        | Value submitted with the form when the toggle is on        |
-| **class**    | `ObservableProp<string \| Partial<ToggleStyles>>` | CSS class name(s) or an object that overrides styles     |
+| **class**    | `ObservableProp<string>`                          | Additional CSS class(es) of the toggle                   |
 | **inputRef** | `HTMLRef<'input'>`                              | Reference to the underlying `<input>` element              |
 | [**onChange**](#onchange) | `(checked: boolean) => void`                    | Callback fired when the toggle state changes               |
 

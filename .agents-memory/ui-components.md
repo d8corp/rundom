@@ -1,6 +1,6 @@
 ---
 description: component folder layout, theme styles, props typing, implementation pattern, composition prop forwarding, env overrides. Read before adding or changing a UI component.
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 # UI Component Architecture (using `Box` as an example)
@@ -30,12 +30,13 @@ export type BoxStyles = typeof boxStyles
 
 - Public props are built with `Merge<ParentProps, OwnProps>`.
 - Keep props ordered alphabetically: regular props first, then composition props (`xxxProps`), then event/callback props such as `onChangeRect` at the end; sort each group alphabetically.
-- Inheritance comes from the underlying primitive (`BoxProps<T, S>` extends `FlexProps<T, S>`).
+- Inheritance comes from the underlying primitive: `BoxProps<T>` and `CardProps<T>` merge `DynamicProps<T>` with their own props (no styles generic). `Box` and `Card` do not inherit from `Flex` and take no layout props (`gap`, `padding`, `align`, `justify`, `vertical`, `flex`): use `<Flex>` around or inside them, or `as={Flex}` when a box or card itself needs a layout.
+- `DynamicProps<T extends HTMLElementTagName | Component>` merges `HTMLProps<T>` (or the component props) with `{ as?: Slot<T> | T }`. Components built on `Dynamic` render any tag or component through `as` and have no `element` prop.
 - `Box` uses its own `BoxColor`, `BoxView` and `BoxInteract` unions instead of the shared `RDColor` (`Text` keeps `RDColor`).
 - All configurable props are wrapped in `ObservableProp<T>`:
 
 ```tsx
-export type BoxProps<T extends FlexElement = 'div', S extends BoxStyles = BoxStyles> = Merge<FlexProps<T, S>, {
+export type BoxProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   color?: ObservableProp<BoxColor>
   size?: ObservableProp<BoxSize>
   view?: ObservableProp<BoxView>
@@ -49,28 +50,29 @@ export type BoxProps<T extends FlexElement = 'div', S extends BoxStyles = BoxSty
 
 ## 3. Component implementation (`XxxComponent`)
 
-- Static defaults are destructured (`size = 'm'`, `color = 'primary'`).
-- `useStyles(boxStyles, props.class)` merges the theme's default classes with user-provided ones (supports string classes, class objects, and reactive properties).
+- Static defaults are destructured (`size = 'm'`, `color = 'neutral'`).
+- `class` is a plain class value (`ObservableProp<string>`): destructure it as `class: className` and join it with the own theme classes through `injectAll([...ownStyles, className], classes)`. Class objects keyed by style names are no longer passed to `Box` or `Card`; a nested component passes its own class names directly (for example `class={styles.input}`).
 - Classes are bound reactively via `inject` / `injectAll` and combined with `classes` from `html-classes`.
-- The base primitive or HTML tag is rendered:
+- The base primitive or HTML tag is rendered through `Dynamic` with `as` (or through `Flex`, which still uses `element`):
 
 ```tsx
-export function BoxComponent<T extends FlexElement = 'div', S extends BoxStyles = BoxStyles> ({
+export function BoxComponent<T extends DynamicType = 'div'> ({
   size = 'm',
-  color = 'primary',
+  color = 'neutral',
+  class: className,
   ...props
-}: BoxProps<T, S>) {
-  const styles = useStyles(boxStyles, props.class)
-
+}: BoxProps<T>) {
   const root = injectAll([
-    styles.root,
-    inject(color, color => styles[color]),
-    inject(size, size => styles[size]),
+    boxStyles.root,
+    inject(color, color => boxStyles[color]),
+    inject(size, size => boxStyles[size]),
+    className,
   ], classes)
 
-  return <Flex {...props as FlexProps<T, S>} class={root} />
+  return <Dynamic {...props as DynamicProps<T>} class={root} />
 }
 ```
+- `Box` and `Card` render a plain element through `Dynamic`; their flex layout comes from CSS (`display: flex` in the theme), not from the `Flex` component. Native `style` is the way to adjust that layout inline.
 
 ## 4. Support for overriding via env
 
@@ -88,11 +90,12 @@ Contains only a re-export: `export * from './Box'`.
 
 ## 6. Card composition
 
-`Card` is only the surface: border, background, radius, clickable/hoverable states. Its content is composed from separate components: `CardHeader`, `CardPreview`, `CardContent`, `CardTitle` and `Description`. `Description` lives in the typography layer and inherits from `Text`. `Card` sizes change the corner radius and the spacing inside `CardContent`.
+`Card` is only the surface: border, background, radius, clickable state. The `clickable` prop adds the style (`RD_THEME_CARD__CLICKABLE`, class `card_clickable`); it defaults in the props to `Boolean(onclick)`. `onclick` is a plain handler and is not injected. Its content is composed from separate components: `CardHeader`, `CardPreview`, `CardContent`, `CardTitle` and `Description`. `Description` lives in the typography layer and inherits from `Text`. `Card` sizes change the corner radius and the spacing inside `CardContent`.
 
 ## 7. Inheriting another component
 
 - A component can extend another component's props and render it, keeping only its own root class in its styles.
+- Wrappers around `ControlBox` (`Toggle`, `CheckBox`, `RadioBox`) cast the props when they spread them (`{...props as ControlBoxProps}`), because the `as` generic cannot be inferred through the wrapper.
 - When possible, set default values where the base component is rendered, not as destructured defaults in the derived component's props.
 - Props passed by the caller remain overrides.
 - The derived component does not duplicate the base component's variant styles in its own theme block.

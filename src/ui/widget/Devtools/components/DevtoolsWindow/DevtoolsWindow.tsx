@@ -4,17 +4,16 @@ import { DevtoolsSlotPanel } from '../DevtoolsSlotPanel'
 import { SlotStatus } from '../SlotStatus'
 
 import { For, Show } from '../../../../../components'
-import { useStyles } from '../../../../../hooks'
 import type { ObservableProp } from '../../../../../types'
 import { addUiCSS, stringify, use, viewTransition } from '../../../../../utils'
 import { Button } from '../../../../block'
 import { Input, Option, Options } from '../../../../controls'
 import { CloseIcon, SearchIcon } from '../../../../icons'
 import { Divider } from '../../../../inline'
-import type { CardProps, CardStyles } from '../../../../layout'
+import type { CardProps, CardStyles, CardType } from '../../../../layout'
 import { Body, Card } from '../../../../layout'
 import { Header } from '../../../../popup'
-import type { BoxColor, FlexElement } from '../../../../primitive'
+import type { BoxColor } from '../../../../primitive'
 import { Box, Flex } from '../../../../primitive'
 import { Description, Text } from '../../../../typography'
 import { devtoolsStoreContext } from '../../hooks'
@@ -42,10 +41,10 @@ export const devtoolsWindowStyles = {
 
 export type DevtoolsWindowStyles = typeof devtoolsWindowStyles & CardStyles
 
-export type DevtoolsWindowProps<T extends FlexElement = 'div', S extends DevtoolsWindowStyles = DevtoolsWindowStyles> = CardProps<T, S>
+export type DevtoolsWindowProps<T extends CardType = 'div'> = CardProps<T>
 
-export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends DevtoolsWindowStyles = DevtoolsWindowStyles> (props: DevtoolsWindowProps<T, S>) {
-  const styles = useStyles(devtoolsWindowStyles, props.class)
+export function DevtoolsWindowComponent<T extends CardType = 'div'> (props: DevtoolsWindowProps<T>) {
+  const styles = devtoolsWindowStyles
   const { show, search, searchSlots, slots, props: devtoolsProps, filter, errorFilter, anonFilter, errors, values, selected } = devtoolsStoreContext.get()!
 
   const clickHandler = (slot: Slot<boolean | null>) => () => {
@@ -92,7 +91,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
   }
 
   return (
-    <Card size='l' vertical {...props} class={styles.root}>
+    <Card as={Flex} size='l' vertical {...props} class={styles.root}>
       <Header>
         <Box level='dot' size='m' color='danger' view='filled' circle interact='clickable' onclick={close}>
           <CloseIcon />
@@ -105,7 +104,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
         <div class={styles.aside}>
           <div class={styles.asideHeader}>
             <Input
-              flex
+              style={{ flex: '1' }}
               size='s'
               circle
               autofocus
@@ -124,7 +123,7 @@ export function DevtoolsWindowComponent<T extends FlexElement = 'div', S extends
             selected={selected}
             values={searchSlots}
             children={({ props, value }) => (
-              <Option gap={0} vertical align='start' {...props}>
+              <Option {...props} style={{ 'align-items': 'flex-start', 'flex-direction': 'column', gap: '0px' }}>
                 <Flex gap={8} align='center'>
                   <SlotStatus slot={value} />
                   <Text nowrap>{value.rune.name || '—'}</Text>

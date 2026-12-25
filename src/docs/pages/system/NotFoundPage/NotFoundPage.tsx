@@ -1,4 +1,4 @@
-import { Button, Typography } from '../../../../ui'
+import { Button, Link, Typography } from '../../../../ui'
 import { Page, Title } from '../../../ui'
 import styles from './NotFoundPage.scss'
 
@@ -11,7 +11,7 @@ export default function NotFoundPage () {
         <p>
           The page you're looking for doesn't exist.
         </p>
-        <Button color='accent' view='filled' size='l' element='a' href='/'>
+        <Button as={Link} color='accent' view='filled' size='l' href='/'>
           Go Home
         </Button>
       </Typography>

@@ -17,7 +17,7 @@ The state can be static or reactive, and the component inherits all [\<Box>](/ui
 | [**disabled**](#disabled) | `ObservableProp<boolean>`                           | Disables user interactions and applies the disabled style         |
 | **name**     | `ObservableProp<string>`                            | Form field name shared by all radios in the group                 |
 | **value**    | `ObservableProp<string>`                            | Value submitted with the form when the radio is checked           |
-| **class**    | `ObservableProp<string \| Partial<RadioBoxStyles>>` | CSS class name(s) or an object that overrides styles              |
+| **class**    | `ObservableProp<string>`                            | Additional CSS class(es) of the radio box                         |
 | **inputRef** | `HTMLRef<'input'>`                                  | Reference to the underlying `<input>` element                     |
 | [**onChange**](#onchange) | `(checked: boolean) => void`                        | Callback fired when the radio state changes                       |
 

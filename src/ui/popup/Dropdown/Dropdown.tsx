@@ -1,12 +1,11 @@
+import { classes } from 'html-classes'
+
 import type { PopoverProps, PopoverStyles } from '../Popover'
 import { Popover } from '../Popover'
 
 import type { ForKey, ForType } from '../../../components'
-import {
-  useStyles,
-} from '../../../hooks'
 import type { Assign, JSXElement } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, RDSlot, use } from '../../../utils'
+import { addUiCSS, getSlotEvent, inject, injectAll, RDSlot, use } from '../../../utils'
 import type { OptionsOnSelect, OptionsProps, OptionsSelected, OptionsValues } from '../../controls'
 import { Options } from '../../controls'
 
@@ -58,8 +57,7 @@ export type DropdownProps<
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-  S extends DropdownStyles = DropdownStyles,
-> = Assign<[PopoverProps<S>, DropdownPropsOptions<V, T, M, K, E>, {
+> = Assign<[PopoverProps, DropdownPropsOptions<V, T, M, K, E> & {
   /** Content rendered before the list, inside the popover. */
   before?: JSXElement
   /** Content rendered after the list, inside the popover. */
@@ -79,7 +77,6 @@ export function DropdownComponent<
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-  S extends DropdownStyles = DropdownStyles,
 > ({
   values,
   virtual,
@@ -97,9 +94,10 @@ export function DropdownComponent<
   optionsProps,
   opened = new RDSlot(() => false),
   onChangeOpened,
+  class: className,
   ...props
-}: DropdownProps<V, T, M, K, E, S>) {
-  const styles = useStyles(dropdownStyles, props.class)
+}: DropdownProps<V, T, M, K, E>) {
+  const root = injectAll([dropdownStyles.root, className], classes)
   const setOpened = getSlotEvent(opened, onChangeOpened)
 
   const handleSelect: OptionsOnSelect<V, T, M, K> = selected => {
@@ -120,7 +118,7 @@ export function DropdownComponent<
       }}
       opened={opened}
       onChangeOpened={onChangeOpened}
-      class={styles}
+      class={root}
     >
       {before}
       <Options

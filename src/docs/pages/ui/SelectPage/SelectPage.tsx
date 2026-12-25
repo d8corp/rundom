@@ -93,7 +93,7 @@ export default function SelectPage () {
         >
           <For of={selectedCity}>
             {(id) => (
-              <Box gap={2}>
+              <Box as={Flex} gap={2}>
                 {cityMap[id].name}
                 <CloseIcon
                   onclick={e => {

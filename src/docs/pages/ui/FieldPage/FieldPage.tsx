@@ -9,13 +9,6 @@ export default function FieldPage () {
     basic: (
       <Field>Field content</Field>
     ),
-    size: (
-      <Flex vertical gap={8}>
-        <Field size='s'>Small field</Field>
-        <Field size='m'>Medium field</Field>
-        <Field size='l'>Large field</Field>
-      </Flex>
-    ),
     beforeAfter: (
       <Flex vertical gap={8}>
         <Field>
@@ -29,16 +22,15 @@ export default function FieldPage () {
         </Field>
       </Flex>
     ),
-    inherited: (
+    flexProps: (
       <Flex vertical gap={8}>
-        <Field view='soft' color='primary'>
-          Primary
+        <Field gap={8} padding={8}>
+          <SearchIcon />
+          <Flex flex>Spaced content</Flex>
+          <CopyIcon />
         </Field>
-        <Field view='soft' color='danger'>
-          Danger
-        </Field>
-        <Field view='dashed'>
-          Dashed
+        <Field element='label' gap={8} padding={8}>
+          <span>Label-like field</span>
         </Field>
       </Flex>
     ),

@@ -1,6 +1,6 @@
 # Card
 
-The `<Card>` component is a bordered surface with rounded corners.
+The `<Card>` component is a surface with rounded corners that groups related content.
 It is only the surface, so its content is assembled from separate parts and a card can contain only the parts it needs:
 
 - `<Header>` renders an optional header above the body.
@@ -10,18 +10,20 @@ It is only the surface, so its content is assembled from separate parts and a ca
 
 | Prop            | Type                               | Description                                                                                            |
 |-----------------|------------------------------------|--------------------------------------------------------------------------------------------------------|
+| [**as**](#as)   | `HTMLElementTagName \| Component \| Slot` | Tag name or component to render, e.g. `'div'`, `'a'` or `'button'` (default: `'div'`)          |
 | [**children**](#children) | `JSX.Element`           | Content to render inside the card                                                                      |
-| [**size**](#size) | `ObservableProp<SMLSize>`       | Sets the corner radius and the spacing inside `<Body>`. Available: `'s'`, `'m'` (default), `'l'` |
-| [**clickable**](#clickable) | `ObservableProp<boolean>` | Shows a pointer cursor. Defaults to `true` when `onclick` is provided                                   |
-| [**hoverable**](#hoverable) | `ObservableProp<boolean>` | Adds hover feedback with a subtle lift. Defaults to the value of `clickable`                           |
-| [**width**](#width-and-height) | `ObservableProp<string \| number>` | Width of the card. Numbers are converted to pixels                                             |
-| [**height**](#width-and-height) | `ObservableProp<string \| number>` | Height of the card. Numbers are converted to pixels                                           |
-| **class**       | `string \| CardStyles`             | Additional CSS class(es) to apply to the root element                                                  |
-| **style**       | `HTMLStyleProp`                    | Inline styles to apply to the root element                                                             |
+| **class**       | `ObservableProp<string>`           | Additional CSS class(es) of the card                                                                   |
+| [**clickable**](#clickable) | `ObservableProp<boolean>` | Adds the pointer cursor, hover lift and focus ring. Defaults to `Boolean(onclick)`    |
+| [**height**](#width-and-height) | `ObservableProp<string \| number>` | Height of the card. Numbers are converted to pixels                                          |
+| [**onclick**](#clickable) | `(event: MouseEvent) => void` | Click handler; makes the card clickable by default                                           |
+| [**size**](#size) | `ObservableProp<'s' \| 'm' \| 'l'>` | Sets the corner radius and the spacing of the card parts. Available: `'s'`, `'m'` (default), `'l'` |
+| **style**       | `HTMLStyleProp`                    | Inline styles to apply to the card                                                                     |
+| [**width**](#width-and-height) | `ObservableProp<string \| number>` | Width of the card. Numbers are converted to pixels                                            |
 
-In addition to the props listed above, `<Card>` accepts all props inherited from `<Flex>`, including `element`, `href`, `gap`, `padding`, and event handlers. When `element` is set to `'a'`, the card also accepts `<Link>` props such as `exact`.
+In addition to the props listed above, `<Card>` accepts the native attributes of the rendered element. The card stacks its content in a column, so `<Card>` itself takes no layout props; wrap the content in [\<Flex>](/ui/flex) when it needs a different arrangement.
 
-`<Header>`, `<Preview>`, `<Body>`, and `<CardTitle>` accept all `<Flex>` props. `<Description>` accepts all `<Text>` props.
+`<Header>`, `<Preview>`, `<Body>` and `<CardTitle>` accept all [\<Flex>](/ui/flex) props.
+`<Description>` accepts all [\<Text>](/ui/text) props.
 
 ## Children
 ---
@@ -31,7 +33,7 @@ Use it for simple content, or compose the card from `<Preview>` and `<Body>` whe
 
 ```tsx
 //! View
-//> children
+//> basic
 //! Code
 import { rundom, Card } from 'rundom'
 
@@ -42,17 +44,17 @@ rundom(
 )
 ```
 
-## Content
+## Body
 ---
 
 `<Body>` wraps the card body and applies the themed padding and gap.
-It inherits from `<Flex>`, so its layout can be adjusted with Flex props:
+It inherits from [\<Flex>](/ui/flex), so its layout can be adjusted with Flex props:
 
 ```tsx
 //! View
-//> content
+//> body
 //! Code
-import { rundom, Card, Content } from 'rundom'
+import { rundom, Body, Card } from 'rundom'
 
 rundom(
   <Card>
@@ -67,20 +69,20 @@ rundom(
 ---
 
 Add `<Preview>` above the body to render the dotted preview area.
-It accepts any content and all `<Flex>` props:
+It accepts any content and all [\<Flex>](/ui/flex) props:
 
 ```tsx
 //! View
 //> preview
 //! Code
-import { 
+import {
   rundom,
+  Body,
   Card,
-  Content,
-  Preview,
   CardTitle,
   Description,
-  SearchIcon
+  Preview,
+  SearchIcon,
 } from 'rundom'
 
 rundom(
@@ -88,7 +90,7 @@ rundom(
     <Preview>
       <SearchIcon size={24} />
     </Preview>
-    <Content vertical>
+    <Body vertical>
       <CardTitle>Search</CardTitle>
       <Description>Find anything in the documentation.</Description>
     </Body>
@@ -100,20 +102,20 @@ rundom(
 ---
 
 Add `<Header>` above the body to render a semantic `<header>` with the themed header styles.
-It accepts all `<Flex>` props:
+It accepts all [\<Flex>](/ui/flex) props:
 
 ```tsx
 //! View
 //> header
 //! Code
-import { rundom, Card, Content, Header, Description } from 'rundom'
+import { rundom, Body, Card, Description, Header } from 'rundom'
 
 rundom(
   <Card width={260}>
     <Header>
       Card header
     </Header>
-    <Content vertical>
+    <Body vertical>
       <Description>Card content goes here.</Description>
     </Body>
   </Card>
@@ -123,13 +125,23 @@ rundom(
 ## Size
 ---
 
-The `size` prop changes the corner radius and the spacing inside `<Body>`:
+The `size` prop changes the corner radius and the spacing inside the card parts:
 
 ```tsx
 //! View
 //> size
 //! Code
-import { rundom, Card, Content, Preview, CardTitle, CopyIcon, Flex, SearchIcon, SunIcon } from 'rundom'
+import {
+  rundom,
+  Body,
+  Card,
+  CardTitle,
+  CopyIcon,
+  Flex,
+  Preview,
+  SearchIcon,
+  SunIcon,
+} from 'rundom'
 
 rundom(
   <Flex gap={16} align='center' wrap>
@@ -161,57 +173,6 @@ rundom(
 )
 ```
 
-## Clickable
----
-
-Pass an `onclick` handler to make the card clickable.
-`clickable` defaults to `true` when `onclick` is provided, which also enables `hoverable`.
-The example sets `clickable` explicitly for clarity:
-
-```tsx
-//! View
-//> clickable
-//! Code
-import { rundom, Card, Content, CardTitle, Description } from 'rundom'
-
-const handleOpen = () => alert('Card clicked')
-
-rundom(
-  <Card width={220} onclick={handleOpen}>
-    <Content vertical>
-      <CardTitle>Open</CardTitle>
-      <Description>Click the card to trigger the handler.</Description>
-    </Body>
-  </Card>
-)
-```
-
-## Hoverable
----
-
-`hoverable` adds hover feedback: a different border color, a shadow, and a subtle lift.
-It defaults to `clickable`, so interactive cards get it automatically.
-Set it on a card without a click handler to keep the hover effect only:
-
-```tsx
-//! View
-//> hoverable
-//! Code
-import { rundom, Card, Content, Preview, CardTitle, Description, SunIcon } from 'rundom'
-
-rundom(
-  <Card hoverable width={220}>
-    <Preview>
-      <SunIcon size={24} />
-    </Preview>
-    <Content vertical>
-      <CardTitle>Hoverable</CardTitle>
-      <Description>Hover the card to see the lift.</Description>
-    </Body>
-  </Card>
-)
-```
-
 ## Width and Height
 ---
 
@@ -222,7 +183,7 @@ Numbers are converted to pixels, while strings are used as-is:
 //! View
 //> width
 //! Code
-import { rundom, Card, Content } from 'rundom'
+import { rundom, Body, Card } from 'rundom'
 
 rundom(
   <Card width={120} height={120}>
@@ -233,26 +194,58 @@ rundom(
 )
 ```
 
-## Link
+## As
 ---
 
-Use `element='a'` with `href` to render a navigable card.
-The card then accepts `<Link>` props such as `exact`, and internal links use client-side navigation:
+Use the `as` prop to render a navigable or clickable card.
+With `href` and a link component, the card works like [\<Link>](/ui/link) and internal paths use client-side navigation.
+Add `clickable` to get the clickable style:
 
 ```tsx
 //! View
 //> link
 //! Code
-import { rundom, Card, Content, Preview, CardTitle, Description, SearchIcon } from 'rundom'
+import {
+  rundom,
+  Body,
+  Card,
+  CardTitle,
+  Description,
+  Link,
+  Preview,
+  SearchIcon,
+} from 'rundom'
 
 rundom(
-  <Card element='a' href='/ui/components' hoverable width={220}>
+  <Card as={Link} href='/ui/components' width={220} clickable>
     <Preview>
       <SearchIcon size={24} />
     </Preview>
-    <Content vertical>
+    <Body vertical>
       <CardTitle>Components</CardTitle>
       <Description>Browse all components from a single page.</Description>
+    </Body>
+  </Card>
+)
+```
+
+## Clickable
+---
+
+A clickable card gets the clickable style: the pointer cursor, the hover lift and the focus ring.
+`clickable` defaults to `Boolean(onclick)`, so an `onclick` handler is enough. Pass `clickable={false}` to turn the style off:
+
+```tsx
+//! View
+//> clickable
+//! Code
+import { rundom, Card, Body, CardTitle, Description, message } from 'rundom'
+
+rundom(
+  <Card width={220} clickable onclick={() => message('Card clicked')}>
+    <Body vertical>
+      <CardTitle>Clickable card</CardTitle>
+      <Description>Card with the clickable style.</Description>
     </Body>
   </Card>
 )
@@ -267,12 +260,16 @@ The default styles of `<Card>` and its parts come from the theme and are configu
 |---------------------------------|------------------------------------------------------|
 | `RD_THEME_CARD`                 | CSS of the card that is added to the page            |
 | `RD_THEME_CARD__ROOT`           | Class name(s) of the card, always applied            |
+| `RD_THEME_CARD__S`              | Class name(s) applied when `size` is `'s'`           |
+| `RD_THEME_CARD__M`              | Class name(s) applied when `size` is `'m'`           |
+| `RD_THEME_CARD__L`              | Class name(s) applied when `size` is `'l'`           |
+| `RD_THEME_CARD__CLICKABLE`      | Class name(s) applied while the card is clickable    |
 | `RD_THEME_CARD_HEADER`          | CSS of the header that is added to the page          |
 | `RD_THEME_CARD_HEADER__ROOT`    | Class name(s) of the header, always applied          |
 | `RD_THEME_CARD_PREVIEW`         | CSS of the preview area that is added to the page    |
 | `RD_THEME_CARD_PREVIEW__ROOT`   | Class name(s) of the preview area, always applied    |
-| `RD_THEME_CARD_CONTENT`         | CSS of the content area that is added to the page    |
-| `RD_THEME_CARD_CONTENT__ROOT`   | Class name(s) of the content area, always applied    |
+| `RD_THEME_CARD_BODY`            | CSS of the body that is added to the page            |
+| `RD_THEME_CARD_BODY__ROOT`      | Class name(s) of the body, always applied            |
 | `RD_THEME_CARD_TITLE`           | CSS of the card title that is added to the page      |
 | `RD_THEME_CARD_TITLE__ROOT`     | Class name(s) of the card title, always applied      |
 

@@ -1,6 +1,7 @@
-import { type HTMLStyleProps, useStyles } from '../../../hooks'
-import { addUiCSS } from '../../../utils'
-import type { FlexProps, FlexStyles } from '../../primitive'
+import { classes } from 'html-classes'
+
+import { addUiCSS, injectAll } from '../../../utils'
+import type { FlexElement, FlexProps } from '../../primitive'
 import { Flex } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_FIELD) {
@@ -11,22 +12,22 @@ export const fieldStyles = {
   root: import.meta.env?.RD_THEME_FIELD__ROOT,
 }
 
-export type FieldStyles = typeof fieldStyles & FlexStyles
+export type FieldStyles = typeof fieldStyles
 
-export type FieldProps<
-  T extends keyof HTMLElementTagNameMap = 'div',
-  S extends FieldStyles = FieldStyles,
-> = HTMLStyleProps<T, S>
+/** Props for `<Field>`: flex props of the rendered container. */
+export type FieldProps<T extends FlexElement = 'div'> = FlexProps<T>
 
-export function FieldComponent<T extends keyof HTMLElementTagNameMap = 'div', S extends FieldStyles = FieldStyles> (
-  props: FieldProps<T, S>,
-) {
-  const styles = useStyles(fieldStyles, props.class)
+/** Container for form controls: a `<Flex>` that places its content in a grid. */
+export function FieldComponent<T extends FlexElement = 'div'> ({
+  class: className,
+  ...props
+}: FieldProps<T>) {
+  const root = injectAll([fieldStyles.root, className], classes)
 
   return (
     <Flex
       {...(props as FlexProps)}
-      class={styles}
+      class={root}
     />
   )
 }

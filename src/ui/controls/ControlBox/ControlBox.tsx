@@ -1,7 +1,10 @@
-import { useEffect, useStyles } from '../../../hooks'
+import { classes } from 'html-classes'
+
+import type { DynamicType } from '../../../components'
+import { useEffect } from '../../../hooks'
 import type { HTMLProps, HTMLRef, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, RDSlot, Ref, use } from '../../../utils'
-import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
+import { addUiCSS, getSlotEvent, inject, injectAll, RDSlot, Ref, use } from '../../../utils'
+import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_CONTROL_BOX) {
@@ -13,10 +16,10 @@ export const controlBoxStyles = {
   input: import.meta.env?.RD_THEME_CONTROL_BOX__INPUT,
 }
 
-export type ControlBoxStyles = typeof controlBoxStyles & BoxStyles
+export type ControlBoxStyles = typeof controlBoxStyles
 
 /** Props for `<Toggle>`: box props plus native switch behavior. */
-export type ControlBoxProps<T extends FlexElement = 'div', S extends ControlBoxStyles = ControlBoxStyles> = Omit<Merge<BoxProps<T, S>, {
+export type ControlBoxProps<T extends DynamicType = 'div'> = Omit<Merge<BoxProps<T>, {
   /** Checked state of the component. */
   checked?: ObservableProp<boolean>
   /** Reference to the underlying native input. */
@@ -37,7 +40,7 @@ export type ControlBoxProps<T extends FlexElement = 'div', S extends ControlBoxS
  * A component that toggles a single option on or off.
  * Renders a hidden native `<input type="checkbox">`, so keyboard, form and accessibility behavior stay intact.
  */
-export function ControlBoxComponent<T extends FlexElement = 'div', S extends ControlBoxStyles = ControlBoxStyles> ({
+export function ControlBoxComponent<T extends DynamicType = 'div'> ({
   checked,
   inputRef = new Ref<HTMLInputElement>(),
   disabled,
@@ -45,9 +48,10 @@ export function ControlBoxComponent<T extends FlexElement = 'div', S extends Con
   value,
   onChange,
   inputProps,
+  class: className,
   ...props
-}: ControlBoxProps<T, S>) {
-  const styles = useStyles(controlBoxStyles, props.class)
+}: ControlBoxProps<T>) {
+  const root = injectAll([controlBoxStyles.root, className], classes)
   const setChecked = getSlotEvent(checked, onChange)
   let click = false
 
@@ -71,16 +75,16 @@ export function ControlBoxComponent<T extends FlexElement = 'div', S extends Con
 
   return (
     <Box
+      as='label'
       size='s'
-      element='label'
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'clickable')}
-      {...props as BoxProps<T, S>}
-      class={styles}
+      {...props as BoxProps<T>}
+      class={root}
     >
       <input
         type='checkbox'
         {...inputProps}
-        class={styles.input}
+        class={controlBoxStyles.input}
         ref={inputRef}
         disabled={disabled}
         name={name}
