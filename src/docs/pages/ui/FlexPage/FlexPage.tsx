@@ -16,11 +16,10 @@ const child: HTMLStyleProp = {
 
 export default function FlexPage () {
   const examples: HighlightExamples = {
-    element: (
+    as: (
       <Flex gap={8}>
-        <Flex as='div'>div</Flex>
-        <Flex as={Link} href='#element'>a</Flex>
         <Flex as='button'>button</Flex>
+        <Flex as={Link} href='#as'>Link</Flex>
       </Flex>
     ),
     align: (
