@@ -5,10 +5,10 @@ The `<For>` component is optimized for rendering dynamic collections that change
 
 | Prop          | Type                                                  | Description                                               |
 |---------------|-------------------------------------------------------|-----------------------------------------------------------|
-| [**of**](#of) | `StateProp<Iterable<T>>`                              | The collection to iterate over                            |
-| [**key**](#key-property) | `keyof T` \| `(item: T) => any`           | Unique key for each item, used for DOM optimization       |
 | [**children**](#children) | `(item: Slot<T>, index: Slot<number>) => JSX.Element` | Function that returns JSX for each item in the collection |
 | [**fallback**](#fallback) | `JSX.Element`                                   | Content rendered when the collection is empty             |
+| [**key**](#key-property) | `keyof T` \| `(item: T) => any`           | Unique key for each item, used for DOM optimization       |
+| [**of**](#of) | `StateProp<Iterable<T>>`                              | The collection to iterate over                            |
 
 Use `<For>` when working with reactive state collections.
 For static data that never changes, the standard JavaScript `map` method is sufficient.

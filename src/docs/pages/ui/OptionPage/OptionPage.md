@@ -8,11 +8,9 @@ It extends [\<Box>](/ui/box), so layout, colors, sizes, views, and interaction p
 
 | Prop         | Type                                              | Description                                                |
 |--------------|---------------------------------------------------|------------------------------------------------------------|
-| [**value**](#value) | `V`                                               | Value represented by the row; used as the default content   |
-| [**selected**](#states) | `ObservableProp<boolean>`                         | Switches the row to the filled view                         |
 | [**disabled**](#states) | `ObservableProp<boolean>`                         | Blocks clicks and removes the clickable interaction         |
-| **children** | `JSXElement`                                      | Custom row content; when omitted, `value` is rendered       |
-| **class**    | `ObservableProp<string>`                          | Additional CSS class(es) of the option                      |
+| [**selected**](#states) | `ObservableProp<boolean>`                         | Switches the row to the filled view                         |
+| [**value**](#value) | `V`                                               | Value represented by the row; used as the default content   |
 
 In addition to the props listed above, `<Option>` accepts all [\<Box>](/ui/box) props, including `onclick`, `style`, `color`, `size`, and `view`.
 

@@ -11,14 +11,12 @@ It is only the surface, so its content is assembled from separate parts and a ca
 | Prop            | Type                               | Description                                                                                            |
 |-----------------|------------------------------------|--------------------------------------------------------------------------------------------------------|
 | [**as**](#as)   | `HTMLElementTagName \| Component \| Slot` | Tag name or component to render, e.g. `'div'`, `'a'` or `'button'` (default: `'div'`)          |
-| [**children**](#children) | `JSX.Element`           | Content to render inside the card                                                                      |
-| **class**       | `ObservableProp<string>`           | Additional CSS class(es) of the card                                                                   |
 | [**clickable**](#clickable) | `ObservableProp<boolean>` | Adds the pointer cursor, hover lift and focus ring. Defaults to `Boolean(onclick)`    |
 | [**height**](#width-and-height) | `ObservableProp<string \| number>` | Height of the card. Numbers are converted to pixels                                          |
-| [**onclick**](#clickable) | `(event: MouseEvent) => void` | Click handler; makes the card clickable by default                                           |
 | [**size**](#size) | `ObservableProp<'s' \| 'm' \| 'l'>` | Sets the corner radius and the spacing of the card parts. Available: `'s'`, `'m'` (default), `'l'` |
-| **style**       | `HTMLStyleProp`                    | Inline styles to apply to the card                                                                     |
 | [**width**](#width-and-height) | `ObservableProp<string \| number>` | Width of the card. Numbers are converted to pixels                                            |
+| EVENTS          |                                    |                                                                                                        |
+| [**onclick**](#clickable) | `(event: MouseEvent) => void` | Click handler; makes the card clickable by default                                           |
 
 In addition to the props listed above, `<Card>` accepts the native attributes of the rendered element. The card stacks its content in a column, so `<Card>` itself takes no layout props; wrap the content in [\<Flex>](/ui/flex) when it needs a different arrangement.
 

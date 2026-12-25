@@ -27,7 +27,6 @@ export function Panel () {
 |---------------------|--------------------------------|-----------------------------------------------------------------|
 | [**for**](#for)     | `Context<T>` \| `Context<T>[]` | A context or array of contexts to provide                       |
 | [**set**](#set)     | `T` \| `T[]`                   | A value or array of values to pass to the context(s)            |
-| [**children**](#children) | `JSX.Element`            | Child elements that will have access to the provided context(s) |
 
 ### For
 ---

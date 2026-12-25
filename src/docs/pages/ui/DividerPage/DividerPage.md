@@ -5,7 +5,6 @@ It supports horizontal and vertical orientations, configurable size, and an opti
 
 | Prop         | Type                      | Description                                                                                    |
 |--------------|---------------------------|------------------------------------------------------------------------------------------------|
-| **class**    | `ObservableProp<string>`  | Additional CSS class(es) to apply to the root element                                          |
 | [**flush**](#flush) | `ObservableProp<boolean>` | When `true`, removes the default margins so the divider reaches the edges of its container     |
 | [**size**](#size) | `ObservableProp<RDSize>`  | Sets the divider size. Available values: `'s'` (small), `'m'` (medium, default), `'l'` (large) |
 | [**vertical**](#vertical) | `ObservableProp<boolean>` | When `true`, renders a vertical divider                                                        |

@@ -6,8 +6,6 @@ It renders an `<article>` HTML tag by default.
 
 | Prop         | Type                                                  | Description                                       |
 |--------------|-------------------------------------------------------|---------------------------------------------------|
-| **children** | `JSX.Element`                                         | Content to render inside the typography container |
-| **class**    | `ObservableProp<string>`                              | Additional CSS class(es) of the root element      |
 | [**flex**](#flex) | `ObservableProp<number \| boolean>`                   | Flex layout behavior (default: `undefined`)       |
 
 In addition to the props listed above, `<Typography>` accepts all standard `<article>` element attributes such as `class`, `style`, `id`, `title`, and event handlers.

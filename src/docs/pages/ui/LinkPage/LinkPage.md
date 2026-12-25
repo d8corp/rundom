@@ -6,16 +6,14 @@ For external links, it automatically adds `rel="noopener noreferrer nofollow"` a
 
 | Prop         | Type                                                 | Description                                                    |
 |--------------|------------------------------------------------------|----------------------------------------------------------------|
+| [**disabled**](#disabled) | `ObservableProp<boolean>`          | Prevents navigation and removes `href`                         |
+| [**exact**](#exact) | `boolean`                              | Match the path exactly instead of by prefix                    |
 | [**href**](#href) | `string`                                   | URL or path the link navigates to                              |
-| [**target**](#target) | `'_blank'` \| `'_parent'` \| `'_self'` \| `'_top'` | The target attribute for the link                    |
+| [**replace**](#replace) | `boolean`                          | Replace the current history entry instead of pushing a new one |
 | [**scroll**](#scroll) | `'after'` \| `'before'` \| `'none'`    | Controls scroll behavior on navigation                         |
 | [**scrollTo**](#scrollto) | `number` \| `string`               | Position or selector to scroll to after navigation             |
-| [**replace**](#replace) | `boolean`                          | Replace the current history entry instead of pushing a new one |
-| [**exact**](#exact) | `boolean`                              | Match the path exactly instead of by prefix                    |
+| [**target**](#target) | `'_blank'` \| `'_parent'` \| `'_self'` \| `'_top'` | The target attribute for the link                    |
 | [**transition**](#transition) | `boolean`                      | Wraps navigation in a view transition                          |
-| [**disabled**](#disabled) | `ObservableProp<boolean>`          | Prevents navigation and removes `href`                         |
-| [**class**](#class) | `ObservableProp<string>` | Additional CSS class(es) of the link                     |
-| [**children**](#children) | `JSX.Element`                      | Content to render inside the link                              |
 
 ## href
 ---

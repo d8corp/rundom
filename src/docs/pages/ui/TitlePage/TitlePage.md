@@ -6,7 +6,6 @@
 |--------------|-----------------|-------------------------------------------------------------------|
 | [**depth**](#depth) | `TitleDepth` | Heading level from `1` to `6`; defaults to `1`                 |
 | [**title**](#title) | `string`     | Heading text; when set, it is also written to `document.title` |
-| **children** | `JSX.Element`   | Custom heading content; used when `title` is omitted              |
 
 ## Basic usage
 ---

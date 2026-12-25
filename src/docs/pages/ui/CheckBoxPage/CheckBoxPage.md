@@ -16,10 +16,10 @@ The state can be static or reactive, and the component inherits all [\<Box>](/ui
 |--------------|-----------------------------------------------------|------------------------------------------------------------------------------|
 | [**checked**](#checked) | `ObservableProp<boolean \| null>`                   | Checked state: `true`, `false`, or `null` (indeterminate)                    |
 | [**disabled**](#disabled) | `ObservableProp<boolean>`                           | Disables user interactions and applies the disabled style                    |
+| **inputRef** | `HTMLRef<'input'>`                                  | Reference to the underlying `<input>` element                                |
 | **name**     | `ObservableProp<string>`                            | Form field name                                                              |
 | **value**    | `ObservableProp<string>`                            | Value submitted with the form when the checkbox is checked                   |
-| **class**    | `ObservableProp<string>`                            | Additional CSS class(es) of the checkbox                                    |
-| **inputRef** | `HTMLRef<'input'>`                                  | Reference to the underlying `<input>` element                                |
+| EVENTS       |                                                     |                                                                              |
 | [**onChange**](#onchange) | `(checked: boolean) => void`                        | Callback fired when the checkbox state changes                               |
 
 In addition to the props listed above, `<CheckBox>` accepts all standard element attributes and the layout, color, size, and view props inherited from [\<Box>](/ui/box).

@@ -7,7 +7,6 @@ It runs its own hub, so it can be mounted next to the application root without s
 |--------------|---------------|--------------------------------------------------|
 | [**anon**](#anon) | `boolean` | Hides hub and slot names in the panel             |
 | [**system**](#system) | `boolean` | Enables system slot details in the panel    |
-| **class**    | `ObservableProp<string>` | Additional CSS class(es) of the root element |
 
 ## Basic usage
 ---

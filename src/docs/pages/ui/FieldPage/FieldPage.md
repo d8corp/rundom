@@ -6,8 +6,6 @@ It renders a grid layout for its children, usually an icon, the main content and
 | Prop                             | Type                         | Description                               |
 |----------------------------------|------------------------------|-------------------------------------------|
 | [**as**](#as)                    | `DynamicType`                | Tag or component to render (default: `'div'`) |
-| **children**                     | `JSX.Element`                | Content of the field                      |
-| **class**                        | `ObservableProp<string>`     | Additional CSS class(es) of the root      |
 
 In addition to the props listed above, `<Field>` accepts the native attributes of the rendered element. Pass `as={Flex}` to apply [\<Flex>](/ui/flex) layout props such as `gap`, `padding`, `align` and `justify`.
 
