@@ -74,7 +74,7 @@ export function ControlBoxComponent<T extends DynamicType = 'div'> ({
   return (
     <Box
       as='label'
-      size='s'
+      level='inline'
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'clickable')}
       {...props as BoxProps<T>}
       class={root}
