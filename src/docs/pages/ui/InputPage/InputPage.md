@@ -1,9 +1,9 @@
 # Input
 
-`<Input>` is a text input built on [\<Field>](/ui/field) with a native `<input>` inside.
-It supports reactive values, a label, a character limit, a clear button, autofocus and debounced updates, as well as readonly and disabled states.
+`<Input>` is a text input built on [\<Box>](/ui/box) with a native `<input>` inside.
+It supports reactive values, a character limit, a clear button, autofocus and debounced updates, as well as readonly and disabled states.
 
-**Extends: [\<Field>](/ui/field)**
+**Extends: [\<Box>](/ui/box)**
 
 | Prop                              | Type                                      | Description                                                     |
 |-----------------------------------|-------------------------------------------|-----------------------------------------------------------------|
@@ -20,17 +20,17 @@ It supports reactive values, a label, a character limit, a clear button, autofoc
 | [**type**](#type)                 | `BaseElementProps<'input'>['type']`       | Native input type, `'text'` by default                          |
 | [**value**](#value)               | `ObservableProp<string>`                  | Current input value                                             |
 | EXTEND                                  |                                           |                                                                 |
-| [**size**](#size)                 | `ObservableProp<SMLSize>`                 | Field size: `'s'`, `'m'` (default) or `'l'`                     |
+| [**size**](#size)                 | `ObservableProp<SMLSize>`                 | Box size: `'s'`, `'m'` (default) or `'l'`                       |
 | EVENTS                                  |                                           |                                                                 |
 | [**onChange**](#onchange)         | `(newValue: string) => void`              | Called with the new value after input or debounce               |
 
-In addition to the props listed above, `<Input>` accepts the other [\<Field>](/ui/field) props such as `color`, `view` and `interact`, plus the layout props inherited from [\<Box>](/ui/box).
-The `filled` state is set automatically from `value`, so the field receives it as soon as the input is not empty.
+In addition to the props listed above, `<Input>` accepts the other [\<Box>](/ui/box) props such as `color`, `view`, `interact` and the layout props such as `gap` and `padding`.
+Wrap the input in a [\<Field>](/ui/field) with a [\<Label>](/ui/label) when the input needs a caption.
 
 ## Basic usage
 ---
 
-`<Input>` renders a native text input inside a [\<Field>](/ui/field), so it reuses the field structure and its props:
+`<Input>` renders a native text input inside a [\<Box>](/ui/box) with the `surface` view, so it reuses the box structure and its props:
 
 ```tsx
 //! View
@@ -38,7 +38,7 @@ The `filled` state is set automatically from `value`, so the field receives it a
 //! Code
 import { rundom, Input } from 'rundom'
 
-rundom(<Input label='Label' />)
+rundom(<Input placeholder='Enter text' />)
 ```
 
 ## Placeholder
@@ -64,8 +64,8 @@ rundom(
 ## Size
 ---
 
-`size` comes from `<Field>` and accepts `'s'`, `'m'` and `'l'` (default `'m'`).
-Each value is mapped to a larger [\<Box>](/ui/box) size internally, so the field stays comfortable around the input:
+`size` comes from [\<Box>](/ui/box) and accepts `'s'`, `'m'` and `'l'` (default `'m'`).
+Each value changes the font size, the padding and the corner radius of the box around the input:
 
 ```tsx
 //! View
@@ -99,8 +99,8 @@ const value = new Slot(() => '')
 
 rundom(
   <Flex vertical gap={8}>
-    <Input label='Input 1' value={value} />
-    <Input label='Input 2' value={value} />
+    <Input placeholder='Input 1' value={value} />
+    <Input placeholder='Input 2' value={value} />
   </Flex>
 )
 ```
@@ -117,7 +117,7 @@ Clicking it clears the value through the same `value`/`onChange` channel as typi
 //! Code
 import { rundom, Input } from 'rundom'
 
-rundom(<Input clearable label='Clearable' />)
+rundom(<Input clearable placeholder='Enter text' />)
 ```
 
 ## Before and after
@@ -150,7 +150,7 @@ rundom(
 ## Disabled
 ---
 
-`disabled` disables the native input and passes the disabled interaction state to [\<Field>](/ui/field).
+`disabled` disables the native input and passes the disabled interaction state to [\<Box>](/ui/box).
 The input cannot be focused or edited, and its value is not submitted with the form.
 The prop is reactive, so the state can be toggled at runtime:
 
@@ -165,7 +165,7 @@ const disabled = new Slot(() => true)
 
 rundom(
   <Flex vertical gap={8}>
-    <Input label='Name' value='Mike' disabled={disabled} />
+    <Input placeholder='Enter your name' value='Mike' disabled={disabled} />
     <Flex element='label' gap={8}>
       <Toggle checked={disabled} />
       disabled
@@ -191,7 +191,7 @@ const readonly = new Slot(() => true)
 
 rundom(
   <Flex vertical gap={8}>
-    <Input label='Name' value='Mike' readonly={readonly} />
+    <Input placeholder='Enter your name' value='Mike' readonly={readonly} />
     <Flex element='label' gap={8}>
       <Toggle checked={readonly} />
       readonly
@@ -222,7 +222,7 @@ rundom(
   <Flex vertical gap={8}>
     <Button onclick={toggleInput}>Toggle input</Button>
     <Show when={visible}>
-      <Input autofocus={500} label='Focused after 500 ms' />
+      <Input autofocus={500} placeholder='Focused after 500 ms' />
     </Show>
   </Flex>
 )
@@ -279,7 +279,7 @@ const submitForm = (e: SubmitEvent) => {
 
 rundom(
   <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-    <Input name='name' label='Name' />
+    <Input name='name' placeholder='Name' />
     <Button view='filled' type='submit'>Submit</Button>
   </Flex>
 )
@@ -306,7 +306,7 @@ const submitForm = (e: SubmitEvent) => {
 
 rundom(
   <Flex element='form' vertical gap={8} onsubmit={submitForm}>
-    <Input required name='name' label='Name' />
+    <Input required name='name' placeholder='Name' />
     <Button view='filled' type='submit'>Submit</Button>
   </Flex>
 )
@@ -338,7 +338,7 @@ const updateName = (value: string) => {
 rundom(
   <Flex vertical gap={8}>
     <Input
-      label='Name'
+      placeholder='Example: Mike Deight'
       value={() => surname.value ? `${name.value} ${surname.value}` : name.value}
       onChange={updateName}
     />
@@ -364,7 +364,7 @@ const focusInput = () => inputRef.value?.focus()
 
 rundom(
   <Flex gap={8} align='center'>
-    <Input inputRef={inputRef} label='Name' />
+    <Input inputRef={inputRef} placeholder='Name' />
     <Button onclick={focusInput}>Focus input</Button>
   </Flex>
 )
@@ -392,7 +392,7 @@ rundom(
   <Input
     maxLength={10}
     value={value}
-    label='Max 10 characters'
+    placeholder='Max 10 characters'
     after={<Text box='trim-both'>{() => `${maxLengthValue.value.length}/10`}</Text>}
   />
 )
@@ -417,8 +417,8 @@ import { rundom, Flex, Input } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Input type='email' label='Email' placeholder='jane@example.com' />
-    <Input type='password' label='Password' />
+    <Input type='email' placeholder='jane@example.com' />
+    <Input type='password' placeholder='Password' />
   </Flex>
 )
 ```
@@ -426,27 +426,30 @@ rundom(
 Like the other props, it accepts a reactive value.
 
 ## Field
+---
+
+Put the input into a [\<Field>](/ui/field) with a [\<Label>](/ui/label) and a [\<Description>](/ui/description) when the input needs a caption and a hint:
 
 ```tsx
 //! View
 //> field
 //! Code
-import { rundom, Flex, Input } from 'rundom'
+import { rundom, Description, Field, Input, Label } from 'rundom'
 
 rundom(
-  <Flex vertical gap={8}>
-    <Input size='s' />
-    <Input size='m' />
-    <Input size='l' />
-  </Flex>
+  <Field>
+    <Label>API Key</Label>
+    <Input placeholder='sk-...' />
+    <Description>Your API key is encrypted.</Description>
+  </Field>
 )
 ```
 
 ## Inheritance
 ---
 
-`<Input>` extends [\<Field>](/ui/field), which is a [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
-The default `surface` view can be switched to `soft` when the input should carry a semantic color, and the `filled` state still comes from `value`:
+`<Input>` extends [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
+The default `surface` view can be switched to `soft` when the input should carry a semantic color:
 
 ```tsx
 //! View
@@ -456,10 +459,10 @@ import { rundom, Flex, Input } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Input color='danger' label='Danger' value='Mike' />
-    <Input view='soft' color='primary' label='Soft Primary' value='Mike' />
-    <Input view='soft' color='danger' label='Soft Danger' value='Mike' />
-    <Input view='dashed' label='Dashed' value='Mike' />
+    <Input color='danger' placeholder='Danger' value='Mike' />
+    <Input view='soft' color='primary' placeholder='Soft Primary' value='Mike' />
+    <Input view='soft' color='danger' placeholder='Soft Danger' value='Mike' />
+    <Input view='dashed' placeholder='Dashed' value='Mike' />
   </Flex>
 )
 ```
@@ -476,8 +479,8 @@ The default styles of `<Input>` come from the theme and are configured with envi
 | `RD_THEME_INPUT__CLEAR`   | Class name(s) of the clear button                 |
 | `RD_THEME_INPUT__INPUT`   | Class name(s) of the native input                 |
 
-The input is a [\<Field>](/ui/field) around a native `<input>`, so the Field and Box theme variables also shape its surface, padding and label.
-The `disabled` state is passed to Field as its Box interaction, so the [Box theme](/ui/box#theme) styles it.
+The input is a [\<Box>](/ui/box) around a native `<input>`, so the [Box theme](/ui/box#theme) also shapes its surface, padding and corner radius.
+The `disabled` state is passed to the box as its interaction, so the box theme styles it.
 
 ### Replacing the component
 
@@ -499,6 +502,6 @@ export default function transform (Input: typeof InputComponent) {
 ## What's Next?
 ---
 
-- Learn about [\<Field>](/ui/field) for the container and label
+- Learn about [\<Field>](/ui/field) and [\<Label>](/ui/label) to caption the input
 - Explore [\<CheckBox>](/ui/check-box), [\<RadioBox>](/ui/radio-box) and [\<Toggle>](/ui/toggle) for other controls
 - Read about [\<Button>](/ui/button) for form submission

@@ -13,7 +13,7 @@ import type {
 } from './types'
 
 import { Portal } from '../../../components'
-import { useEffect, useStyles } from '../../../hooks'
+import { useEffect } from '../../../hooks'
 import { rundom } from '../../../rundom'
 import type { Merge, ObservableProp } from '../../../types'
 import {
@@ -25,8 +25,10 @@ import {
   Ref,
   use,
 } from '../../../utils'
-import type { CardProps, CardStyles } from '../../layout'
+import type { CardProps } from '../../layout'
 import { Card } from '../../layout'
+import type { BaseFlexProps } from '../../primitive'
+import { Flex } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_POPOVER) {
   addUiCSS(import.meta.env.RD_THEME_POPOVER, 'popover')
@@ -45,10 +47,10 @@ export const popoverStyles = {
   end: import.meta.env?.RD_THEME_POPOVER__END,
 }
 
-export type PopoverStyles = typeof popoverStyles & CardStyles
+export type PopoverStyles = typeof popoverStyles
 
-/** Props for `<Popover>`: card props plus positioning and trigger behavior. */
-export type PopoverProps<S extends PopoverStyles = PopoverStyles> = Merge<CardProps<'div', S>, {
+/** Props for `<Popover>`: card props, layout props and positioning and trigger behavior. */
+export type PopoverProps = Merge<CardProps, Merge<BaseFlexProps, {
   /** Adapter that connects trigger events and keeps the card in sync. */
   adapter?: PopoverAdapter
   /**
@@ -71,14 +73,14 @@ export type PopoverProps<S extends PopoverStyles = PopoverStyles> = Merge<CardPr
   /** Called when the open state changes. */
   onChangeOpened?: (opened: boolean) => void
   onChangeRect?: (rect: DOMRect) => void
-}>
+}>>
 
 /**
  * Card that appears next to a target element.
  * Renders through `<Portal>`, so it is not clipped by the parent layout, and supports
  * static or automatic placement, click, hover and focus triggers, and controlled state.
  */
-export function PopoverComponent<S extends PopoverStyles = PopoverStyles> ({
+export function PopoverComponent ({
   ref = new Ref<HTMLDivElement>(),
   placement = 'auto-auto',
   adapter = popoverClickAdapter,
@@ -92,10 +94,10 @@ export function PopoverComponent<S extends PopoverStyles = PopoverStyles> ({
   onChangeRect,
   children,
   style,
+  class: className,
   ...props
-}: PopoverProps<S>) {
+}: PopoverProps) {
   const context = Context.current
-  const styles = useStyles(popoverStyles, props.class)
   const setOpened = getSlotEvent(opened, onChangeOpened)
   const setRect = getSlotEvent(rect, onChangeRect)
   const content = new Content()
@@ -107,11 +109,12 @@ export function PopoverComponent<S extends PopoverStyles = PopoverStyles> ({
   const parentAdapter = popoverAdapterContext.get()
 
   const root = () => classes([
-    styles.root,
-    styles[prefix.value],
-    styles[postfix.value],
-    !use(opened) && styles.hidden,
-    use(noninteractive) && styles.preventHover,
+    popoverStyles.root,
+    popoverStyles[prefix.value],
+    popoverStyles[postfix.value],
+    !use(opened) && popoverStyles.hidden,
+    use(noninteractive) && popoverStyles.preventHover,
+    use(className),
   ])
 
   const open = () => setOpened?.(true)
@@ -153,8 +156,8 @@ export function PopoverComponent<S extends PopoverStyles = PopoverStyles> ({
         rundom(
           <Portal>
             <Card
-              interact='none'
-              {...props}
+              as={Flex}
+              {...props as CardProps<typeof Flex>}
               ref={ref}
               style={{
                 '--rd-popover-left': () => `${use(rect)?.left ?? 0}px`,
@@ -163,7 +166,7 @@ export function PopoverComponent<S extends PopoverStyles = PopoverStyles> ({
                 '--rd-popover-height': () => `${use(rect)?.height ?? 0}px`,
                 ...style,
               }}
-              class={{ ...styles, root }}
+              class={root}
             >
               <Context.Provider for={popoverAdapterContext} set={adapterContext}>
                 {children}

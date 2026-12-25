@@ -2,7 +2,7 @@ import { classes } from 'html-classes'
 import SyncTimer from 'sync-timer'
 
 import { Show } from '../../../components'
-import { useClear, useDebounceSlotEvent, useEffect, useStyles } from '../../../hooks'
+import { useClear, useDebounceSlotEvent, useEffect } from '../../../hooks'
 import type { HTMLRef, Merge, ObservableProp } from '../../../types'
 import type { InjectPxValue } from '../../../utils'
 import {
@@ -17,7 +17,7 @@ import {
   use,
 } from '../../../utils'
 import { CloseIcon } from '../../icons'
-import type { BoxProps, BoxStyles } from '../../primitive'
+import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_TEXTAREA) {
@@ -33,7 +33,7 @@ export const textareaStyles = {
   verticalResize: import.meta.env?.RD_THEME_TEXTAREA__RESIZE_VERTICAL,
 }
 
-export type TextareaStyles = typeof textareaStyles & BoxStyles
+export type TextareaStyles = typeof textareaStyles
 
 /** Options for focusing the input after mount. */
 export interface TextareaFocusOptions extends FocusOptions {
@@ -44,7 +44,7 @@ export interface TextareaFocusOptions extends FocusOptions {
 export type TextareaResize = 'none' | 'both' | 'horizontal' | 'vertical'
 
 /** Props for `<Input>`: field props plus native input behavior. */
-export type TextareaProps<T extends string = string, S extends TextareaStyles = TextareaStyles> = Merge<BoxProps<'label', S>, {
+export type TextareaProps<T extends string = string> = Merge<BoxProps<'label'>, {
   /** Focuses the input after mount; a number or `timeout` delays focusing. */
   autofocus?: boolean | number | TextareaFocusOptions
   /** Shows a clear button while the input has a value. */
@@ -89,7 +89,7 @@ export type TextareaProps<T extends string = string, S extends TextareaStyles = 
  * Text input built on `<Field>` with a clear button, autofocus, debounce, readonly and disabled states.
  * The native `<input>` receives user input; `value` keeps it in sync reactively.
  */
-export function TextareaComponent<T extends string = '', S extends TextareaStyles = TextareaStyles> ({
+export function TextareaComponent<T extends string = ''> ({
   value = new RDSlot<T>(function inputNoValue () { return '' as T }),
   textareaRef = new Ref<HTMLTextAreaElement>(),
   name,
@@ -110,21 +110,23 @@ export function TextareaComponent<T extends string = '', S extends TextareaStyle
   maxHeight,
   style,
   onChange,
+  class: className,
   ...props
-}: TextareaProps<T, S>) {
+}: TextareaProps<T>) {
   if (typeof value === 'string') {
     const defaultValue = value
 
     value = new RDSlot(function inputDefaultValue () { return defaultValue })
   }
 
-  const styles = useStyles(textareaStyles, props.class)
+  const styles = textareaStyles
   const setValue = getSlotEvent(value, onChange)
   const setDebouncedValue = useDebounceSlotEvent(value, setValue, debounce)
 
   const root = injectAll([
-    styles.root,
-    inject(resize, resize => resize === 'none' ? undefined : styles[`${resize}Resize`]),
+    textareaStyles.root,
+    inject(resize, resize => resize === 'none' ? undefined : textareaStyles[`${resize}Resize`]),
+    className,
   ], classes)
 
   const handleInput = (e: any) => {
@@ -162,12 +164,12 @@ export function TextareaComponent<T extends string = '', S extends TextareaStyle
 
   return (
     <Box
-      element='label'
+      as='label'
       view='surface'
       level='block'
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'hoverable')}
       {...props}
-      class={{ ...styles, root }}
+      class={root}
       style={{
         width: injectPx(width),
         height: injectPx(height),

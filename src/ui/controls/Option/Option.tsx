@@ -1,7 +1,9 @@
-import { useStyles } from '../../../hooks'
+import { classes } from 'html-classes'
+
+import type { DynamicType } from '../../../components'
 import type { Merge, ObservableProp } from '../../../types'
-import { addUiCSS, inject } from '../../../utils'
-import type { BoxProps, BoxStyles, FlexElement } from '../../primitive'
+import { addUiCSS, inject, injectAll } from '../../../utils'
+import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_OPTION) {
@@ -12,9 +14,9 @@ export const optionStyles = {
   root: import.meta.env?.RD_THEME_OPTION__ROOT,
 }
 
-export type OptionStyles = typeof optionStyles & BoxStyles
+export type OptionStyles = typeof optionStyles
 
-export type OptionProps<T extends FlexElement = 'div', S extends OptionStyles = OptionStyles> = Merge<BoxProps<T, S>, {
+export type OptionProps<T extends DynamicType = 'div'> = Merge<BoxProps<T>, {
   /** Highlights the option as selected. */
   selected?: ObservableProp<boolean>
   /** Disables the option and applies the disabled style. */
@@ -25,21 +27,22 @@ export type OptionProps<T extends FlexElement = 'div', S extends OptionStyles = 
  * Single selectable row. Renders `children` or the stringified `value`
  * and switches between filled and ghost views based on `selected`.
  */
-export function OptionComponent<T extends FlexElement = 'div', S extends OptionStyles = OptionStyles> ({
+export function OptionComponent<T extends DynamicType = 'div'> ({
   selected,
   disabled,
   color = 'neutral',
+  class: className,
   ...props
-}: OptionProps<T, S>) {
-  const styles = useStyles(optionStyles, props.class)
+}: OptionProps<T>) {
+  const root = injectAll([optionStyles.root, className], classes)
 
   return (
     <Box
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'clickable')}
       view={inject(selected, selected => selected ? 'filled' : 'ghost')}
       color={color}
-      {...props as BoxProps<T, S>}
-      class={styles}
+      {...props as BoxProps<T>}
+      class={root}
     />
   )
 }

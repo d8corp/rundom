@@ -1,12 +1,13 @@
 # Box
 
-The `<Box>` component is the basic surface primitive: a [\<Flex>](/ui/flex) with semantic colors, scale levels, views, shapes, and interaction states.
+The `<Box>` component is the basic surface primitive with semantic colors, scale levels, views, shapes, and interaction states.
 It serves as the base for buttons, fields, cards, and other framed components.
 
 | Prop | Type | Description |
 |------|------|-------------|
+| [**as**](#as) | `HTMLElementTagName \| Component \| Slot` | Tag name or component to render, e.g. `'div'` or `<Link>` (default: `'div'`) |
 | [**circle**](#circle) | `ObservableProp<boolean>` | Renders a circle (default: `false`) |
-| **class** | `string \| BoxStyles` | Additional CSS class(es) or style overrides for the root element |
+| **class** | `ObservableProp<string>` | Additional CSS class(es) of the root element |
 | [**color**](#color) | `ObservableProp<BoxColor>` | Sets the semantic color. Available: `'neutral'` (default), `'primary'`, `'accent'`, `'info'`, `'success'`, `'warning'`, `'danger'` |
 | [**interact**](#interact) | `ObservableProp<BoxInteract \| undefined>` | Controls interaction. Available: `'auto'` (default), `'hoverable'`, `'clickable'`, `'disabled'`, `'none'` |
 | [**level**](#level) | `ObservableProp<BoxLevel>` | Selects the scale level. Available: `'inline'`, `'content'` (default), `'block'`, `'container'` |
@@ -14,7 +15,7 @@ It serves as the base for buttons, fields, cards, and other framed components.
 | [**square**](#square) | `ObservableProp<boolean \| 'left' \| 'right'>` | Removes the extra horizontal padding to keep the box compact, or removes it on the `'left'`/`'right'` side only (default: `false`) |
 | [**view**](#view) | `ObservableProp<BoxView>` | Sets the visual style. Available: `'filled'`, `'soft'` (default), `'surface'`, `'dashed'`, `'ghost'` |
 
-In addition to the props listed above, `<Box>` accepts all standard element attributes such as `id`, `title`, and event handlers, as well as the layout props inherited from `<Flex>`.
+In addition to the props listed above, `<Box>` accepts all standard element attributes such as `id`, `title`, `style`, and event handlers. A box lays out its content as a centered flex row; use [\<Flex>](/ui/flex) around or inside it when you need `gap`, `padding`, `align` or `justify`.
 
 ## Basic usage
 ---
@@ -36,6 +37,30 @@ rundom(
   </Flex>
 )
 ```
+
+## As
+---
+
+Use the `as` prop to change the rendered tag or component.
+The box keeps its classes, so the surface style stays the same.
+Pass a component, for example [\<Link>](/ui/link), to get its behavior and props:
+
+```tsx
+//! View
+//> as
+//! Code
+import { rundom, Box, Flex, Link } from 'rundom'
+
+rundom(
+  <Flex gap={8} align='center' wrap>
+    <Box as='section'>section</Box>
+    <Box as='a' href='https://github.com/d8corp/rundom' target='_blank'>link</Box>
+    <Box as={Link} href='/ui/box' color='primary'>Link component</Box>
+  </Flex>
+)
+```
+
+`as` accepts a `Slot` too, so the box can switch tags or components while it stays the same element in the page.
 
 ## View
 ---
@@ -194,7 +219,7 @@ rundom(
 
 The `interact` prop controls hover, click, and disabled feedback:
 
-- `'auto'` (default): behaves like `'clickable'` when an `onclick` handler is passed or the element is `'a'`; otherwise no interaction style is added.
+- `'auto'` (default): behaves like `'clickable'` when an `onclick` handler is passed; otherwise no interaction style is added.
 - `'hoverable'`: adds hover feedback without a pointer cursor.
 - `'clickable'`: adds a pointer cursor and hover and active feedback.
 - `'disabled'`: blocks pointer interaction and fades the box while keeping its shape and view.

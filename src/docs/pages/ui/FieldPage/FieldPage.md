@@ -1,22 +1,23 @@
 # Field
 
-`<Field>` is a label-like container for form controls.
-It is built on [\<Box>](/ui/box) and renders optional content before and after the main content, plus a text label.
+`<Field>` is a container for form controls.
+It is built on [\<Flex>](/ui/flex) and renders a grid layout for its children, usually an icon, the main content and an action.
 
-**Extends: [\<Box>](/ui/box)**
+**Extends: [\<Flex>](/ui/flex)**
 
-| Prop                             | Type                         | Description                                            |
-|----------------------------------|------------------------------|--------------------------------------------------------|
-| **children**                     | `JSX.Element`                | Main content of the field                              |
-| [**size**](#size)                | `ObservableProp<SMLSize>`    | Field size; mapped to a larger box size internally     |
+| Prop                             | Type                         | Description                               |
+|----------------------------------|------------------------------|-------------------------------------------|
+| **children**                     | `JSX.Element`                | Content of the field                      |
+| **class**                        | `ObservableProp<string>`     | Additional CSS class(es) of the root      |
+| **element**                      | `keyof HTMLElementTagNameMap` | Tag name to render (default: `'div'`)    |
 
-In addition to the props listed above, `<Field>` accepts all [\<Box>](/ui/box) and [\<Flex>](/ui/flex) props such as `color`, `view`, `interact`, `padding` and `gap`, plus the native attributes of the rendered element.
+In addition to the props listed above, `<Field>` accepts all [\<Flex>](/ui/flex) props such as `gap`, `padding`, `align` and `justify`, plus the native attributes of the rendered element.
 
 ## Basic usage
 ---
 
-By default `<Field>` renders a `<label>` with the `surface` view.
-Its main content is passed as children:
+By default `<Field>` renders a `<div>` with the field layout.
+Its content is passed as children:
 
 ```tsx
 //! View
@@ -27,32 +28,11 @@ import { rundom, Field } from 'rundom'
 rundom(<Field>Field content</Field>)
 ```
 
-## Size
----
-
-`size` accepts `'s'`, `'m'` (default) and `'l'`.
-Each value is mapped to a larger box size (`m`, `l` and `xl`) internally, so the whole field scales with the content:
-
-```tsx
-//! View
-//> size
-//! Code
-import { rundom, Field, Flex } from 'rundom'
-
-rundom(
-  <Flex vertical gap={8}>
-    <Field size='s'>Small field</Field>
-    <Field size='m'>Medium field</Field>
-    <Field size='l'>Large field</Field>
-  </Flex>
-)
-```
-
 ## Before and after
 ---
 
-`before` and `after` accept any JSX and are placed on the sides of the main content.
-They are typically used for icons or action buttons:
+The field layout places side content and the main content on one line.
+Pass an icon before the content and an action after it, and let the main content grow with `flex`:
 
 ```tsx
 //! View
@@ -62,38 +42,39 @@ import { rundom, CopyIcon, Field, Flex, SearchIcon } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Field before={<SearchIcon />} label='Search' filled>
+    <Field>
+      <SearchIcon />
       Components
     </Field>
-    <Field after={<CopyIcon />} label='Copy' filled>
+    <Field>
       rundom
+      <Flex flex />
+      <CopyIcon />
     </Field>
   </Flex>
 )
 ```
 
-## Inheritance
+## Flex props
 ---
 
-`<Field>` is a [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
-The default `surface` view can be switched to `soft` when the field should carry a semantic color:
+`<Field>` accepts the [\<Flex>](/ui/flex) props, so you can set the spacing inside the field and change the rendered element:
 
 ```tsx
 //! View
-//> inherited
+//> flexProps
 //! Code
-import { rundom, Field, Flex } from 'rundom'
+import { rundom, CopyIcon, Field, Flex, SearchIcon } from 'rundom'
 
 rundom(
   <Flex vertical gap={8}>
-    <Field view='soft' color='primary' label='Primary' filled>
-      Primary
+    <Field gap={8} padding={8}>
+      <SearchIcon />
+      <Flex flex>Spaced content</Flex>
+      <CopyIcon />
     </Field>
-    <Field view='soft' color='danger' label='Danger' filled>
-      Danger
-    </Field>
-    <Field view='dashed' label='Dashed' filled>
-      Dashed
+    <Field element='label' gap={8} padding={8}>
+      <span>Label-like field</span>
     </Field>
   </Flex>
 )
@@ -108,14 +89,6 @@ The default styles of `<Field>` come from the theme and are configured with envi
 |---------------------------------|---------------------------------------------------|
 | `RD_THEME_FIELD`                | CSS of the component that is added to the page    |
 | `RD_THEME_FIELD__ROOT`          | Class name(s) of the root element, always applied |
-| `RD_THEME_FIELD__LABEL`         | Class name(s) of the label                        |
-| `RD_THEME_FIELD__CONTENT`       | Class name(s) of the content wrapper              |
-| `RD_THEME_FIELD__FILLED`        | Applied when `filled` is `true`                   |
-| `RD_THEME_FIELD__S`             | Applied when `size` is `'s'`                      |
-| `RD_THEME_FIELD__M`             | Applied when `size` is `'m'`                      |
-| `RD_THEME_FIELD__L`             | Applied when `size` is `'l'`                      |
-
-The surface itself comes from the Box theme, so the [Box theme variables](/ui/box#theme) also apply.
 
 ### Replacing the component
 
@@ -136,7 +109,7 @@ export function Field (props: FieldProps) {
 ## What's Next?
 ---
 
-- Learn about [\<Input>](/ui/input) built on top of `<Field>`
-- Explore [\<Box>](/ui/box) for surface styling
+- Learn about [\<Input>](/ui/input) and [\<Textarea>](/ui/textarea) for editable values
+- Explore [\<Flex>](/ui/flex) for the layout props of the field
 - Read about [\<Button>](/ui/button) for side actions
 - Review [State Management](/state-management) for fine-grained reactivity

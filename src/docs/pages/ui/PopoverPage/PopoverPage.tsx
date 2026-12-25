@@ -302,7 +302,7 @@ export default function PopoverPage () {
     triggerTarget: (
       <Flex justify='space-around' align='center' gap={16} wrap>
         <Button ref={triggerRef}>Trigger element</Button>
-        <Card width={180} padding={10}>
+        <Card as={Flex} width={180} padding={10}>
           Popover owner
           <Popover trigger={triggerRef} padding={8}>
             Triggered from the button
@@ -311,7 +311,7 @@ export default function PopoverPage () {
       </Flex>
     ),
     contextMenu: (
-      <Card height={300} justify='space-around' align='center' gap={16} wrap>
+      <Card as={Flex} height={300} justify='space-around' align='center' gap={16} wrap>
         Right Click on here
         <Popover adapter={popoverContextMenuAdapter} padding={8}>
           Triggered by right click
@@ -319,7 +319,7 @@ export default function PopoverPage () {
       </Card>
     ),
     selectionAdapter: (
-      <Card height={300} justify='space-around' align='center' gap={16} wrap>
+      <Card as={Flex} height={300} justify='space-around' align='center' gap={16} wrap>
         Select this text
         <Popover placement='vertical-center' adapter={popoverSelectionAdapter} padding={8}>
           Triggered by selection: {() => String(window.getSelection())}

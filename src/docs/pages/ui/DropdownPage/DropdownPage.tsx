@@ -122,7 +122,7 @@ export default function DropdownPage () {
           l
           <Dropdown height={200} width={200} values={fruits} size='l'>
             {({ props, value, index }) => (
-              <Option {...props} align='start' vertical>
+              <Option {...props} style={{ 'align-items': 'flex-start', 'flex-direction': 'column' }}>
                 <Text>#{index} {value}</Text>
                 <Description>Some description</Description>
               </Option>

@@ -203,7 +203,7 @@ export default function IconsPage () {
                   <For of={() => group.value.items} key='name'>
                     {item => (
                       <Card
-                        element='button'
+                        as='button'
                         type='button'
                         vertical
                         aria-label={`Copy <${item.value.name} />`}

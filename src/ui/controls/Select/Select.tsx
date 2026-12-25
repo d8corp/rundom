@@ -2,11 +2,8 @@ import { classes } from 'html-classes'
 
 import type { ForKey, ForType, GetForKey } from '../../../components'
 import { Show } from '../../../components'
-import {
-  useDebounceSlotEvent,
-  useStyles,
-} from '../../../hooks'
-import type { Assign, JSXElement, ObservableProp } from '../../../types'
+import { useDebounceSlotEvent } from '../../../hooks'
+import type { JSXElement, ObservableProp } from '../../../types'
 import { addUiCSS, getSlotEvent, inject, injectAll, RDSlot, Ref, use } from '../../../utils'
 import type {
   OptionsSelected,
@@ -16,7 +13,7 @@ import { Arrow } from '../../feedback'
 import { CloseIcon } from '../../icons'
 import type { DropdownProps, DropdownStyles } from '../../popup'
 import { Dropdown, popoverClickAdapter, popoverClickOpenAdapter } from '../../popup'
-import type { BoxProps, BoxStyles } from '../../primitive'
+import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
 import { Text } from '../../typography'
 
@@ -33,7 +30,7 @@ export const selectStyles = {
   clear: import.meta.env?.RD_THEME_SELECT__CLEAR,
 }
 
-export type SelectStyles = typeof selectStyles & BoxStyles & DropdownStyles
+export type SelectStyles = typeof selectStyles & DropdownStyles
 
 export type SelectOnSelect<
   V extends boolean = false,
@@ -80,8 +77,7 @@ export type SelectProps<
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-  S extends SelectStyles = SelectStyles,
-> = Assign<[BoxProps<'label', S>, SelectPropsDropdown<V, T, M, K, E>, {
+> = BoxProps<'label'> & SelectPropsDropdown<V, T, M, K, E> & {
   /** Shows a clear button while a value selected. */
   clearable?: ObservableProp<boolean>
   searchable?: ObservableProp<boolean>
@@ -101,7 +97,7 @@ export type SelectProps<
   onSearch?: (query: string) => void
   onSelect?: SelectOnSelect<V, T, M, K, E>
   renderOption?: DropdownProps<V, T, M, K, E>['children']
-}]>
+}
 
 /**
  * Select field built on `<Field>` and `<Dropdown>` with a search input inside the list.
@@ -115,7 +111,6 @@ export function SelectComponent<
   M extends boolean = false,
   K extends ForKey<T> = ForKey<T>,
   E = undefined,
-  S extends SelectStyles = SelectStyles,
 > ({
   values,
   key,
@@ -138,9 +133,10 @@ export function SelectComponent<
   onChangeOpened,
   dropdownProps,
   ref = new Ref<HTMLLabelElement>(),
+  class: className,
   ...props
-}: SelectProps<V, T, M, K, E, S>) {
-  const styles = useStyles(selectStyles, props.class)
+}: SelectProps<V, T, M, K, E>) {
+  const root = injectAll([selectStyles.root, inject(opened, opened => opened && selectStyles.opened), className], classes)
   const setSearch = getSlotEvent(search, onSearch)
   const setSelected = getSlotEvent(selected, onSelect)
   const setDebounceSearch = useDebounceSlotEvent(search, setSearch, searchDebounce ?? debounce)
@@ -187,7 +183,7 @@ export function SelectComponent<
     ? (
       <input
         ref:value={search}
-        class={styles.input}
+        class={selectStyles.input}
         placeholder={placeholder}
         oninput={(e: any) => setDebounceSearch?.(e.target.value)}
       />
@@ -207,7 +203,7 @@ export function SelectComponent<
               setSelected?.((use(multiple) ? [] : emptyValue) as any)
             }
           }}
-          class={styles.clear}
+          class={selectStyles.clear}
         />
       </Show>
       )
@@ -216,7 +212,7 @@ export function SelectComponent<
 
   return (
     <Box
-      element='label'
+      as='label'
       view='surface'
       level='block'
       tabindex={0}
@@ -225,14 +221,14 @@ export function SelectComponent<
       onkeyup={handleKeyPress}
       ref={ref}
       size={size}
-      class={{ ...styles, root: injectAll([styles.root, inject(opened, opened => opened && styles.opened)], classes) }}
+      class={root}
     >
       {children}
       {renderPlaceholder()}
       {clearContent}
       <Arrow
         direction={inject(opened, opened => opened ? 'top' : 'down')}
-        class={styles.arrow}
+        class={selectStyles.arrow}
         onmousedown={(e: Event) => {
           e.preventDefault()
 
@@ -251,7 +247,7 @@ export function SelectComponent<
         onChangeOpened={handleChangeOpened}
         before={searchContent}
         children={renderOption}
-        class={styles.popover}
+        class={selectStyles.popover}
         emptyValue={emptyValue}
         adapter={searchable ? popoverClickOpenAdapter : popoverClickAdapter}
         {...dropdownProps}

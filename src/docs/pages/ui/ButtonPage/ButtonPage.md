@@ -7,17 +7,17 @@ It offers color themes, sizes, shapes, fine-grained reactivity, and built-in man
 
 | Prop         | Type                                                                                                   | Description                                                                                                        |
 |--------------|--------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| [**as**](#as-property) | `HTMLElementTagName \| Component \| Slot`                                                       | Tag name or component to render, e.g. `'button'` or `<Link>` (default: `'button'`)                                 |
 | **children** | `JSX.Element`                                                                                          | Content to render inside the button                                                                                |
 | [**circle**](#square-and-circle) | `ObservableProp<boolean>`                                                                              | Gives the button fully rounded edges: a circle with `square`, a pill otherwise (default: `false`)                  |
-| **class**    | `ObservableProp<string \| Partial<ButtonStyles>>`                                                      | CSS class name(s) or an object that overrides styles                                                               |
+| **class**    | `ObservableProp<string>`                                                                               | Additional CSS class(es) of the button                                                                             |
 | [**color**](#color) | `'primary'` \| `'accent'` \| `'neutral'` \| `'info'` \| `'success'` \| `'warning'` \| `'danger'` | Color theme that reflects the purpose of the action, e.g. `'danger'` for destructive ones (default: `'primary'`) |
 | [**disabled**](#disabled) | `ObservableProp<boolean>`                                                                              | Disables user interactions and applies the disabled style (default: `false`)                                       |
-| [**element**](#element) | `keyof HTMLElementTagNameMap`                                                                          | Tag name to render, e.g. `'button'` or `'a'` (default: `'button'`)                                                 |
-| **href**     | `string`                                                                                               | Link address, used when `element` is `'a'`                                                                         |
+| **href**     | `string`                                                                                               | Link address, used with `as={Link}` or another link component                                                      |
 | [**loading**](#loading) | `ObservableProp<boolean>`                                                                              | Shows the loading spinner (default: `false`)                                                                       |
-| [**size**](#size) | `'s'` \| `'m'` \| `'l'`                                                                                | Size of the button (default: `'m'`)                                                                                |
-| [**square**](#square-and-circle) | `ObservableProp<boolean>`                                                                              | Makes the button's width and height equal, ideal for icon-only buttons (default: `false`)                          |
-| [**onclick**](#onclick) | `(e: PointerEvent) => void \| Promise<void>`                                                           | Click handler. May be asynchronous                                                                                 |
+| [**size**](#size) | `ObservableProp<'s' \| 'm' \| 'l'>`                                                              | Size of the button (default: `'m'`)                                                                                |
+| [**square**](#square-and-circle) | `ObservableProp<boolean \| 'left' \| 'right'>`                                                   | Removes the extra horizontal padding, or only on the `'left'`/`'right'` side (default: `false`)                    |
+| [**onclick**](#onclick) | `(e: MouseEvent) => void \| Promise<void>`                                                      | Click handler. May be asynchronous                                                                                 |
 
 ## onclick
 ---
@@ -189,14 +189,14 @@ Use `square` and `circle` to change the shape of the button:
 import { rundom, Button, Flex, SearchIcon } from 'rundom'
 
 rundom(
-  <Flex gap={8} align="center">
+  <Flex gap={8} align='center'>
     <Button square>
       <SearchIcon />
     </Button>
-    <Button circle color="accent">
+    <Button color='accent'>
       Pill Button
     </Button>
-    <Button circle square>
+    <Button circle>
       <SearchIcon />
     </Button>
     <Button circle square='left'>
@@ -260,11 +260,12 @@ rundom(
 )
 ```
 
-## Inherited from Flex
+## Inherited from Box
 ---
 
-`<Button>` inherits from the [\<Flex>](/ui/flex) component, so all Flex properties are available on Button.
-This means you can use layout props like `flex`, `gap`, `align`, `vertical`, `wrap`, and others directly on the button to control the layout of its content:
+`<Button>` inherits from the [\<Box>](/ui/box) component, so all Box properties are available on Button.
+This means you can use `color`, `view`, `level`, `size`, `square`, `circle` and the layout props such as `gap`, `align` and `flex` directly on the button.
+The example uses `gap` to arrange an icon and a text inside the button:
 
 ```tsx
 //! View
@@ -298,40 +299,24 @@ The default styles of `<Button>` come from the theme and are configured with env
 The theme sets them at build time, so you don't need to change the component.
 The `class` prop overrides them for a particular button.
 
+`<Button>` is a [\<Box>](/ui/box), so the colors, views, levels, sizes and shapes come from the [Box theme variables](/ui/box#theme).
+The button theme adds only its own behavior:
+
 | Variable                        | Description                                                    |
 |---------------------------------|----------------------------------------------------------------|
 | `RD_THEME_BUTTON`               | CSS of the component that is added to the page                 |
 | `RD_THEME_BUTTON__ROOT`         | Class name(s) of the button itself, always applied             |
-| `RD_THEME_BUTTON__PRIMARY`      | Applied when `color` is `'primary'`                            |
-| `RD_THEME_BUTTON__ACCENT`       | Applied when `color` is `'accent'`                             |
-| `RD_THEME_BUTTON__NEUTRAL`      | Applied when `color` is `'neutral'`                            |
-| `RD_THEME_BUTTON__INFO`         | Applied when `color` is `'info'`                               |
-| `RD_THEME_BUTTON__SUCCESS`      | Applied when `color` is `'success'`                            |
-| `RD_THEME_BUTTON__WARNING`      | Applied when `color` is `'warning'`                            |
-| `RD_THEME_BUTTON__DANGER`       | Applied when `color` is `'danger'`                             |
 | `RD_THEME_BUTTON__DISABLED`     | Applied when the button is disabled                            |
-| `RD_THEME_BUTTON__FILLED`       | Applied when `view` is `'filled'`                              |
-| `RD_THEME_BUTTON__SOFT`         | Applied when `view` is `'soft'`                                |
-| `RD_THEME_BUTTON__SURFACE`      | Applied when `view` is `'surface'`                             |
-| `RD_THEME_BUTTON__DASHED`       | Applied when `view` is `'dashed'`                              |
-| `RD_THEME_BUTTON__GHOST`        | Applied when `view` is `'ghost'`                               |
-| `RD_THEME_BUTTON__S`            | Applied when `size` is `'s'`                                   |
-| `RD_THEME_BUTTON__M`            | Applied when `size` is `'m'`                                   |
-| `RD_THEME_BUTTON__L`            | Applied when `size` is `'l'`                                   |
-| `RD_THEME_BUTTON__SQUARE`       | Applied when `square` is `true`                                |
-| `RD_THEME_BUTTON__SQUARE_LEFT`  | Applied when `square` is `'left'`                              |
-| `RD_THEME_BUTTON__SQUARE_RIGHT` | Applied when `square` is `'right'`                             |
-| `RD_THEME_BUTTON__CIRCLE`       | Applied when `circle` is enabled                               |
 | `RD_THEME_BUTTON__LOADING`      | Applied while `loading` is `true`                              |
 | `RD_THEME_BUTTON__SPIN`         | Class name(s) of the loading spinner                           |
 
-Each variable is optional. Set only the ones you need, for example, minimal styles with a base class for all buttons and a class for the primary color:
+Each variable is optional. Set only the ones you need, for example, a base class for all buttons and a class for the loading state:
 
 ```bash
 //! .env
-RD_THEME_BUTTON='.my-button{padding:8px 16px;border:0;border-radius:4px;cursor:pointer}.my-button-primary{background:#06f;color:#fff}'
+RD_THEME_BUTTON='.my-button{cursor:pointer}.my-button-loading{opacity:.6}'
 RD_THEME_BUTTON__ROOT=my-button
-RD_THEME_BUTTON__PRIMARY=my-button-primary
+RD_THEME_BUTTON__LOADING=my-button-loading
 ```
 
 ### Replacing the component

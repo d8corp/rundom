@@ -198,7 +198,7 @@ export default function UIPage () {
                   <Button size='s' view='soft'>Cancel</Button>
                 </Flex>
                 <Flex gap={8} align='center'>
-                  <Input flex size='s' placeholder='Search' before={<SearchIcon />} />
+                  <Input style={{ flex: '1' }} size='s' placeholder='Search' before={<SearchIcon />} />
                   <CheckBox checked />
                   <RadioBox checked />
                 </Flex>

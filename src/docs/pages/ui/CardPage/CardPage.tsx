@@ -1,14 +1,15 @@
 import type { HighlightExamples } from '@docs/ui'
 
-import type { BoxProps } from '../../../../ui'
+import { message } from '../../../../helpers'
 import {
-  Body, Box,
+  Body,
   Card,
   CardTitle,
   CopyIcon,
   Description,
   Flex,
-  Header, Link,
+  Header,
+  Link,
   Preview,
   SearchIcon,
   SunIcon,
@@ -17,15 +18,13 @@ import { MarkdownTemplate } from '../../../templates'
 import description from './CardPage.md'
 
 export default function CardPage () {
-  const handleOpen = () => alert('Card clicked')
-
   const examples: HighlightExamples = {
-    children: (
+    basic: (
       <Card>
         Card content goes here.
       </Card>
     ),
-    content: (
+    body: (
       <Card>
         <Body>
           Card content goes here.
@@ -33,7 +32,7 @@ export default function CardPage () {
       </Card>
     ),
     preview: (
-      <Card as={Flex} vertical width={220}>
+      <Card width={220}>
         <Preview>
           <SearchIcon size={24} />
         </Preview>
@@ -44,7 +43,7 @@ export default function CardPage () {
       </Card>
     ),
     header: (
-      <Card as={Flex} vertical width={260}>
+      <Card width={260}>
         <Header>
           Card header
         </Header>
@@ -55,7 +54,7 @@ export default function CardPage () {
     ),
     size: (
       <Flex gap={16} align='center' wrap>
-        <Card as={Flex} vertical size='s' width={180}>
+        <Card size='s' width={180}>
           <Preview>
             <SunIcon size={20} />
           </Preview>
@@ -63,7 +62,7 @@ export default function CardPage () {
             <CardTitle>Small</CardTitle>
           </Body>
         </Card>
-        <Card as={Flex} vertical size='m' width={220}>
+        <Card size='m' width={220}>
           <Preview>
             <CopyIcon size={24} />
           </Preview>
@@ -71,7 +70,7 @@ export default function CardPage () {
             <CardTitle>Medium</CardTitle>
           </Body>
         </Card>
-        <Card as={Flex} vertical size='l' width={260}>
+        <Card size='l' width={260}>
           <Preview>
             <SearchIcon size={28} />
           </Preview>
@@ -81,25 +80,6 @@ export default function CardPage () {
         </Card>
       </Flex>
     ),
-    clickable: (
-      <Card width={220} onclick={handleOpen}>
-        <Body vertical>
-          <CardTitle>Open</CardTitle>
-          <Description>Click the card to trigger the handler.</Description>
-        </Body>
-      </Card>
-    ),
-    hoverable: (
-      <Card as={Box} interact='hoverable' width={220}>
-        <Preview>
-          <SunIcon size={24} />
-        </Preview>
-        <Body vertical>
-          <CardTitle>Hoverable</CardTitle>
-          <Description>Hover the card to see the lift.</Description>
-        </Body>
-      </Card>
-    ),
     width: (
       <Card width={120} height={120}>
         <Body>
@@ -108,18 +88,21 @@ export default function CardPage () {
       </Card>
     ),
     link: (
-      <Card
-        as={(props: BoxProps<typeof Link>) => <Box as={Link} {...props} />}
-        href='/ui/components'
-        interact='clickable'
-        width={220}
-      >
+      <Card as={Link} href='/ui/components' width={220} clickable>
         <Preview>
           <SearchIcon size={24} />
         </Preview>
         <Body vertical>
           <CardTitle>Components</CardTitle>
           <Description>Browse all components from a single page.</Description>
+        </Body>
+      </Card>
+    ),
+    clickable: (
+      <Card width={220} clickable onclick={() => message('Card clicked')}>
+        <Body vertical>
+          <CardTitle>Clickable card</CardTitle>
+          <Description>Card with the clickable style.</Description>
         </Body>
       </Card>
     ),

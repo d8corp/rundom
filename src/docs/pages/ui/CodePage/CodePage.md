@@ -5,9 +5,10 @@ The `<Code>` component renders inline code text using the `<code>` element.
 | Prop           | Type                      | Description                                                                 |
 |----------------|---------------------------|-----------------------------------------------------------------------------|
 | **children**   | `JSX.Element`             | Code content to render                                                      |
-| **class**      | `string`                  | Additional CSS class(es) to apply to the root element                       |
+| **class**      | `ObservableProp<string>`  | Additional CSS class(es) of the code element                                |
 | **style**      | `HTMLStyleProp`           | Inline styles to apply to the root element                                  |
 
+`<Code>` is a [\<Box>](/ui/box) rendered as a `<code>` element, so the Box props such as `color`, `view` and `size` are available, as well as the layout props such as `gap` and `padding`.
 In addition to the props listed above, `<Code>` accepts all standard `<code>` element attributes such as `id`, `title`, and event handlers.
 
 ## Basic usage

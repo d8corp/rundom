@@ -24,12 +24,12 @@ The dropdown clears the query and calls `onSearch` with an empty string every ti
 | **selected**                          | `ObservableProp<GetOptionValue<T, M, K>>` | Selection: a single value, or an array when `multiple` is `true`  |
 | **values**                            | `ObservableProp<T[]>`                     | Values to display; every value becomes a row                      |
 | EXTEND                                |                                           |                                                                   |
-| **size**                              | `ObservableProp<SMLSize>`                 | Field and row size: `'s'`, `'m'` (default) or `'l'`               |
+| **size**                              | `ObservableProp<SMLSize>`                 | Box and row size: `'s'`, `'m'` (default) or `'l'`                 |
 | EVENTS                                |                                           |                                                                   |
 | [**onSearch**](#search)               | `(query: string) => void`                 | Called with the query after typing or debounce                    |
 | **onSelect**                          | `SelectOnSelect<T, M, K>`                 | Called after the selection changes                                |
 
-In addition to the props listed above, `<Select>` accepts the other [\<Box>](/ui/box) props such as `color`, `view`, `level` and `interact`, plus the layout props inherited from [\<Flex>](/ui/flex).
+In addition to the props listed above, `<Select>` accepts the other [\<Box>](/ui/box) props such as `color`, `view`, `level` and `interact`.
 
 ## Basic usage
 ---

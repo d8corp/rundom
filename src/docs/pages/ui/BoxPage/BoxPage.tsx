@@ -1,6 +1,6 @@
 import type { HighlightExamples } from '@docs/ui'
 
-import { Box, CheckIcon, Flex } from '../../../../ui'
+import { Box, CheckIcon, Flex, Link } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './BoxPage.md'
 
@@ -10,6 +10,13 @@ export default function BoxPage () {
   const handleClick = () => alert('Box clicked')
 
   const examples: HighlightExamples = {
+    as: (
+      <Flex gap={8} align='center' wrap>
+        <Box as='section'>section</Box>
+        <Box as='a' href='https://github.com/d8corp/rundom' target='_blank'>link</Box>
+        <Box as={Link} href='/ui/box' color='primary'>Link component</Box>
+      </Flex>
+    ),
     basic: (
       <Flex gap={8} align='center'>
         <Box />

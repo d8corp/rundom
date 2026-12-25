@@ -103,7 +103,7 @@ export default function ButtonPage () {
     ),
     squareCircle: (
       <Flex gap={8} align='center'>
-        <Button>
+        <Button square>
           <SearchIcon />
         </Button>
         <Button color='accent'>
@@ -112,7 +112,7 @@ export default function ButtonPage () {
         <Button circle>
           <SearchIcon />
         </Button>
-        <Button circle>
+        <Button circle square='left'>
           <SearchIcon />
           Square left
         </Button>

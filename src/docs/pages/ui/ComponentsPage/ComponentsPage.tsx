@@ -17,6 +17,7 @@ import {
   Field,
   Flex,
   Input,
+  Link,
   Markdown,
   Option,
   Options,
@@ -136,13 +137,13 @@ export default function ComponentsPage () {
           preview: (
             <Flex vertical gap={6} flex>
               <Flex gap={6} justify='stretch'>
-                <Box view='dashed' flex />
-                <Box view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
               </Flex>
               <Flex gap={6} justify='stretch'>
-                <Box view='dashed' flex />
-                <Box view='dashed' flex />
-                <Box view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
               </Flex>
             </Flex>
           ),
@@ -168,12 +169,12 @@ export default function ComponentsPage () {
           preview: (
             <Flex vertical gap={10} flex>
               <Flex gap={10}>
-                <Box view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
                 <Divider vertical />
-                <Box view='dashed' flex />
+                <Box as={Flex} view='dashed' flex />
               </Flex>
               <Divider />
-              <Box view='dashed' size='s' flex />
+              <Box as={Flex} view='dashed' size='s' flex />
             </Flex>
           ),
         },
@@ -255,7 +256,7 @@ export default function ComponentsPage () {
           description: 'Wraps content with an optional label, icon and actions.',
           keywords: 'field input label form before after icon',
           preview: (
-            <Field size='s' style={{ width: '150px' }}>
+            <Field style={{ width: '150px' }}>
               Jane Doe
             </Field>
           ),
@@ -387,7 +388,7 @@ export default function ComponentsPage () {
           description: 'Shows a selectable list of options next to a trigger.',
           keywords: 'dropdown select menu list choices options picker',
           preview: (
-            <Card vertical size='s' padding={4} width={140}>
+            <Card as={Flex} vertical size='s' padding={4} width={140}>
               <Options
                 values={['Apple', 'Banana', 'Cherry']}
                 selected='Apple'
@@ -503,8 +504,7 @@ export default function ComponentsPage () {
                   <For of={() => group.value.items} key='href'>
                     {item => (
                       <Card
-                        element='a'
-                        vertical
+                        as={Link}
                         href={() => item.value.href}
                       >
                         <Preview height={140}>{() => item.value.preview}</Preview>

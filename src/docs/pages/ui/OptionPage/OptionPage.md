@@ -12,7 +12,7 @@ It extends [\<Box>](/ui/box), so layout, colors, sizes, views, and interaction p
 | [**selected**](#states) | `ObservableProp<boolean>`                         | Switches the row to the filled view                         |
 | [**disabled**](#states) | `ObservableProp<boolean>`                         | Blocks clicks and removes the clickable interaction         |
 | **children** | `JSXElement`                                      | Custom row content; when omitted, `value` is rendered       |
-| **class**    | `ObservableProp<string \| Partial<OptionStyles>>` | CSS class name(s) or an object that overrides styles        |
+| **class**    | `ObservableProp<string>`                          | Additional CSS class(es) of the option                      |
 
 In addition to the props listed above, `<Option>` accepts all [\<Box>](/ui/box) props, including `onclick`, `style`, `color`, `size`, and `view`.
 

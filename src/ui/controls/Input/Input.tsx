@@ -1,11 +1,12 @@
+import { classes } from 'html-classes'
 import SyncTimer from 'sync-timer'
 
 import { Show } from '../../../components'
-import { useClear, useDebounceSlotEvent, useStyles } from '../../../hooks'
+import { useClear, useDebounceSlotEvent } from '../../../hooks'
 import type { BaseElementProps, HTMLRef, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, injectBoolAttr, RDSlot, Ref, use } from '../../../utils'
+import { addUiCSS, getSlotEvent, inject, injectAll, injectBoolAttr, RDSlot, Ref, use } from '../../../utils'
 import { CloseIcon } from '../../icons'
-import type { BoxProps, BoxStyles } from '../../primitive'
+import type { BoxProps } from '../../primitive'
 import { Box } from '../../primitive'
 
 if (import.meta.env?.RD_THEME_INPUT) {
@@ -18,7 +19,7 @@ export const inputStyles = {
   input: import.meta.env?.RD_THEME_INPUT__INPUT,
 }
 
-export type InputStyles = typeof inputStyles & BoxStyles
+export type InputStyles = typeof inputStyles
 
 /** Options for focusing the input after mount. */
 export interface InputFocusOptions extends FocusOptions {
@@ -26,8 +27,8 @@ export interface InputFocusOptions extends FocusOptions {
   timeout?: number
 }
 
-/** Props for `<Input>`: field props plus native input behavior. */
-export type InputProps<T extends string = string, S extends InputStyles = InputStyles> = Merge<BoxProps<'label', S>, {
+/** Props for `<Input>`: box props plus native input behavior. */
+export type InputProps<T extends string = string> = Merge<BoxProps<'label'>, {
   /** Focuses the input after mount; a number or `timeout` delays focusing. */
   autofocus?: boolean | number | InputFocusOptions
   /** Shows a clear button while the input has a value. */
@@ -64,7 +65,7 @@ export type InputProps<T extends string = string, S extends InputStyles = InputS
  * Text input built on `<Field>` with a clear button, autofocus, debounce, readonly and disabled states.
  * The native `<input>` receives user input; `value` keeps it in sync reactively.
  */
-export function InputComponent<T extends string = '', S extends InputStyles = InputStyles> ({
+export function InputComponent<T extends string = ''> ({
   value = new RDSlot<T>(function inputNoValue () { return '' as T }),
   inputRef = new Ref<HTMLInputElement>(),
   name,
@@ -80,15 +81,17 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
   maxLength,
   type,
   onChange,
+  class: className,
   ...props
-}: InputProps<T, S>) {
+}: InputProps<T>) {
   if (typeof value === 'string') {
     const defaultValue = value
 
     value = new RDSlot(function inputDefaultValue () { return defaultValue })
   }
 
-  const styles = useStyles(inputStyles, props.class)
+  const styles = { ...inputStyles }
+  const root = injectAll([inputStyles.root, className], classes)
   const setValue = getSlotEvent(value, onChange)
   const setDebouncedValue = useDebounceSlotEvent(value, setValue, debounce)
 
@@ -121,12 +124,12 @@ export function InputComponent<T extends string = '', S extends InputStyles = In
 
   return (
     <Box
-      element='label'
+      as='label'
       view='surface'
       level='block'
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'hoverable')}
       {...props}
-      class={styles}
+      class={root}
     >
       {before}
       <input

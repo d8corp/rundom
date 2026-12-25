@@ -3,10 +3,9 @@ import { classes } from 'html-classes'
 import type { ControlBoxProps, ControlBoxStyles } from '../ControlBox'
 import { ControlBox } from '../ControlBox'
 
-import { useStyles } from '../../../hooks'
+import type { DynamicType } from '../../../components'
 import type { ObservableProp } from '../../../types'
 import { addUiCSS, inject, injectAll } from '../../../utils'
-import type { FlexElement } from '../../primitive'
 
 export type CheckBoxChecked = boolean | null
 
@@ -22,7 +21,7 @@ export const checkBoxStyles = {
 export type CheckBoxStyles = typeof checkBoxStyles & ControlBoxStyles
 
 /** Props for `<CheckBox>`: box props plus native checkbox behavior. */
-export type CheckBoxProps<T extends FlexElement = 'div', S extends CheckBoxStyles = CheckBoxStyles> = Omit<ControlBoxProps<T, S>, 'checked'> & {
+export type CheckBoxProps<T extends DynamicType = 'div'> = Omit<ControlBoxProps<T>, 'checked'> & {
   checked?: ObservableProp<CheckBoxChecked>
 }
 
@@ -30,20 +29,20 @@ export type CheckBoxProps<T extends FlexElement = 'div', S extends CheckBoxStyle
  * Checkbox with a hidden native `<input type="checkbox">` for forms and accessibility.
  * Supports normal, checked and indeterminate states.
  */
-function CheckBoxComponent<T extends FlexElement = 'div', S extends CheckBoxStyles = CheckBoxStyles> (
-  props: CheckBoxProps<T, S>,
-) {
-  const styles = useStyles(checkBoxStyles, props.class)
-
+function CheckBoxComponent<T extends DynamicType = 'div'> ({
+  class: className,
+  ...props
+}: CheckBoxProps<T>) {
   const root = injectAll([
-    styles.root,
-    inject(props.checked, checked => checked === null && styles.indeterminate),
+    checkBoxStyles.root,
+    inject(props.checked, checked => checked === null && checkBoxStyles.indeterminate),
+    className,
   ], classes)
 
   return (
     <ControlBox
-      {...props as ControlBoxProps<T, S>}
-      class={{ ...styles, root }}
+      {...props as ControlBoxProps<T>}
+      class={root}
     />
   )
 }
