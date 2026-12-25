@@ -72,14 +72,11 @@ export default function BoxPage () {
       <Flex gap={8} align='center' wrap>
         <Box level='container'>
           container
-          <Box level='block'>
-            block
-            <Box level='content'>
-              content
-              <Box level='inline'>
-                inline
-                <Box level='dot'>dot</Box>
-              </Box>
+          <Box level='content'>
+            content
+            <Box level='inline'>
+              inline
+              <Box level='dot'>dot</Box>
             </Box>
           </Box>
         </Box>
@@ -89,27 +86,21 @@ export default function BoxPage () {
       <Flex gap={16} align='center' wrap>
         <Box size='l' level='container'>
           container l
-          <Box size='l' level='block'>
-            block
-            <Box size='l' level='content'>
-              content
-              <Box size='l' level='inline'>
-                inline
-                <Box size='l' level='dot'>dot</Box>
-              </Box>
+          <Box size='l' level='content'>
+            content
+            <Box size='l' level='inline'>
+              inline
+              <Box size='l' level='dot'>dot</Box>
             </Box>
           </Box>
         </Box>
         <Box size='s' level='container'>
           container s
-          <Box size='s' level='block'>
-            block
-            <Box size='s' level='content'>
-              content
-              <Box size='s' level='inline'>
-                inline
-                <Box size='s' level='dot'>dot</Box>
-              </Box>
+          <Box size='s' level='content'>
+            content
+            <Box size='s' level='inline'>
+              inline
+              <Box size='s' level='dot'>dot</Box>
             </Box>
           </Box>
         </Box>

@@ -447,7 +447,7 @@ button {
   }
 
   &_inline.box_l,
-  &_block.box_s,
+  &_container.box_s,
   &_content.box_m {
     --box-size: 24px;
     --box-line-height: 16px;
@@ -457,8 +457,7 @@ button {
     --box-gap: 4px;
   }
 
-  &_container.box_s,
-  &_block.box_m,
+  &_container.box_m,
   &_content.box_l {
     --box-size: 34px;
     --box-line-height: 24px;
@@ -468,23 +467,13 @@ button {
     --box-gap: 5px;
   }
 
-  &_container.box_m,
-  &_block.box_l {
+  &_container.box_l {
     --box-size: 48px;
     --box-line-height: 34px;
     --box-font-size: 18px;
     --box-padding: 6px;
     --box-border-radius: 14px;
     --box-gap: 7px;
-  }
-
-  &_container.box_l {
-    --box-size: 64px;
-    --box-line-height: 48px;
-    --box-font-size: 36px;
-    --box-padding: 7px;
-    --box-border-radius: 16px;
-    --box-gap: 8px;
   }
 
   &[data-live] {

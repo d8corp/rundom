@@ -321,16 +321,16 @@ export default function UIPage () {
           >
             <Preview class={styles.atlasPreview}>
               <Flex gap={10} align='center'>
-                <Box view='filled' color='accent' level='container' size='m' circle>
+                <Box view='filled' color='accent' level='container' size='l' circle>
                   <SunIcon size={20} />
                 </Box>
-                <Box view='soft' color='primary' level='container' size='m' circle>
+                <Box view='soft' color='primary' level='container' size='l' circle>
                   <MoonIcon size={20} />
                 </Box>
-                <Box view='dashed' color='success' level='container' size='m' circle>
+                <Box view='dashed' color='success' level='container' size='l' circle>
                   <SearchIcon size={20} />
                 </Box>
-                <Box view='ghost' color='warning' level='container' size='m' circle>
+                <Box view='ghost' color='warning' level='container' size='l' circle>
                   <TerminalIcon size={20} />
                 </Box>
               </Flex>

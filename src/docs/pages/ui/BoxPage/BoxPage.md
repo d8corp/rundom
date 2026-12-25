@@ -9,7 +9,7 @@ It serves as the base for buttons, fields, cards, and other framed components.
 | [**circle**](#circle) | `ObservableProp<boolean>` | Renders a circle (default: `false`) |
 | [**color**](#color) | `ObservableProp<BoxColor>` | Sets the semantic color. Available: `'neutral'` (default), `'primary'`, `'accent'`, `'info'`, `'success'`, `'warning'`, `'danger'` |
 | [**interact**](#interact) | `ObservableProp<BoxInteract \| undefined>` | Controls interaction. Available: `'auto'` (default), `'hoverable'`, `'clickable'`, `'disabled'`, `'none'` |
-| [**level**](#level) | `ObservableProp<BoxLevel>` | Selects the scale level. Available: `'inline'`, `'content'` (default), `'block'`, `'container'` |
+| [**level**](#level) | `ObservableProp<BoxLevel>` | Selects the scale level. Available: `'container'`, `'content'` (default), `'inline'`, `'dot'` |
 | [**size**](#size) | `ObservableProp<BoxSize>` | Selects the size step within the level. Available: `'s'`, `'m'` (default), `'l'` |
 | [**square**](#square) | `ObservableProp<boolean \| 'left' \| 'right'>` | Removes the extra horizontal padding to keep the box compact, or removes it on the `'left'`/`'right'` side only (default: `false`) |
 | [**view**](#view) | `ObservableProp<BoxView>` | Sets the visual style. Available: `'filled'`, `'soft'` (default), `'surface'`, `'dashed'`, `'ghost'` |
@@ -157,10 +157,10 @@ rundom(
 
 Use the `level` prop to choose the scale role of the box:
 
-- `'inline'`: compact elements that live inside text or controls, such as badges, chips, and inner indicators.
+- `'container'`: the largest scale for containers, prominent blocks, and display-level elements.
 - `'content'` (default): regular content blocks and controls.
-- `'block'`: larger, more prominent blocks and controls.
-- `'container'`: the largest scale for containers and display-level elements.
+- `'inline'`: compact elements that live inside text or controls, such as badges, chips, and inner indicators.
+- `'dot'`: the smallest scale for tiny indicators and markers.
 
 Together with `size`, `level` selects one scale step from the theme, which sets the dimensions, font size, line height, padding, gap, and corner radius.
 Every level supports all three sizes: use `level` to express the role and `size` to adjust it within that role.
@@ -175,11 +175,11 @@ rundom(
   <Flex gap={8} align='center' wrap>
     <Box level='container'>
       container
-      <Box level='block'>
-        block
-        <Box level='content'>
-          content
-          <Box level='inline'>inline</Box>
+      <Box level='content'>
+        content
+        <Box level='inline'>
+          inline
+          <Box level='dot'>dot</Box>
         </Box>
       </Box>
     </Box>
@@ -450,10 +450,10 @@ The default styles of `<Box>` come from the theme and are configured with enviro
 | `RD_THEME_BOX__SURFACE` | Class name(s) applied when `view` is `'surface'` |
 | `RD_THEME_BOX__DASHED` | Class name(s) applied when `view` is `'dashed'` |
 | `RD_THEME_BOX__GHOST` | Class name(s) applied when `view` is `'ghost'` |
-| `RD_THEME_BOX__INLINE` | Class name(s) applied when `level` is `'inline'` |
-| `RD_THEME_BOX__CONTENT` | Class name(s) applied when `level` is `'content'` |
-| `RD_THEME_BOX__BLOCK` | Class name(s) applied when `level` is `'block'` |
 | `RD_THEME_BOX__CONTAINER` | Class name(s) applied when `level` is `'container'` |
+| `RD_THEME_BOX__CONTENT` | Class name(s) applied when `level` is `'content'` |
+| `RD_THEME_BOX__INLINE` | Class name(s) applied when `level` is `'inline'` |
+| `RD_THEME_BOX__DOT` | Class name(s) applied when `level` is `'dot'` |
 | `RD_THEME_BOX__S` | Class name(s) applied when `size` is `'s'` |
 | `RD_THEME_BOX__M` | Class name(s) applied when `size` is `'m'` |
 | `RD_THEME_BOX__L` | Class name(s) applied when `size` is `'l'` |

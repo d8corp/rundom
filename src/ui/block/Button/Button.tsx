@@ -68,7 +68,7 @@ function ButtonComponent<T extends DynamicType = 'button'> ({
       as='button'
       view='soft'
       color='primary'
-      level='block'
+      level='container'
       {...(props as BoxProps<T>)}
       interact={injectAll([interact, disabled], ([interact, disabled]) => disabled ? 'disabled' : interact)}
       class={root}

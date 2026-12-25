@@ -214,7 +214,7 @@ export function SelectComponent<
     <Box
       as='label'
       view='surface'
-      level='block'
+      level='container'
       tabindex={0}
       interact='clickable'
       {...props}

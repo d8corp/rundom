@@ -126,7 +126,7 @@ export function InputComponent<T extends string = ''> ({
     <Box
       as='label'
       view='surface'
-      level='block'
+      level='container'
       interact={inject(disabled, disabled => disabled ? 'disabled' : 'hoverable')}
       {...props}
       class={root}
