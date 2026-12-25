@@ -19,8 +19,6 @@ export const buttonStyles = {
   spin: import.meta.env?.RD_THEME_BUTTON__SPIN,
 }
 
-export type ButtonStyles = typeof buttonStyles
-
 /** Props for `<Button>`: box props plus button-specific behavior. */
 export type ButtonProps<T extends DynamicType = 'button'> = Merge<BoxProps<T>, {
   /** Shows a spinner and blocks interaction while set. */

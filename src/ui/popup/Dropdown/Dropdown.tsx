@@ -17,8 +17,6 @@ export const dropdownStyles = {
   root: import.meta.env?.RD_THEME_DROPDOWN__ROOT,
 }
 
-export type DropdownStyles = typeof dropdownStyles
-
 export type DropdownPropsOptions<
   V extends boolean = false,
   T extends OptionsValues<V> = OptionsValues<V>,

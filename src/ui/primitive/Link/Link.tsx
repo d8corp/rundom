@@ -13,8 +13,6 @@ export const linkStyles = {
   active: import.meta.env?.RD_THEME_LINK__ACTIVE,
 }
 
-export type LinkStyles = typeof linkStyles
-
 const CLEAR_HREF = /([?#].*)?$/
 
 function clearHref (url: string) {

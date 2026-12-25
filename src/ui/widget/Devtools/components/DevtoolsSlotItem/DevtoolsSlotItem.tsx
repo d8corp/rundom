@@ -17,8 +17,6 @@ export const devtoolsSlotItemStyles = {
   value: import.meta.env?.RD_THEME_DEVTOOLS_SLOT_ITEM__VALUE,
 }
 
-export type DevtoolsSlotItemStyles = typeof devtoolsSlotItemStyles
-
 export type DevtoolsSlotItemProps = Merge<HTMLProps<'div'>, {
   slot: Slot<Slot>
 }>

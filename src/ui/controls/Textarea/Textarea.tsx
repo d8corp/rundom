@@ -33,8 +33,6 @@ export const textareaStyles = {
   verticalResize: import.meta.env?.RD_THEME_TEXTAREA__RESIZE_VERTICAL,
 }
 
-export type TextareaStyles = typeof textareaStyles
-
 /** Options for focusing the input after mount. */
 export interface TextareaFocusOptions extends FocusOptions {
   /** Delay before focusing, in milliseconds. */

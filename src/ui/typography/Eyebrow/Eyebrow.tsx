@@ -15,8 +15,6 @@ export const eyebrowStyles = {
   root: import.meta.env?.RD_THEME_EYEBROW__ROOT,
 }
 
-export type EyebrowStyles = typeof eyebrowStyles
-
 /** Props for `<Eyebrow>`: all `<Text>` props. */
 export interface EyebrowProps extends TextProps {}
 

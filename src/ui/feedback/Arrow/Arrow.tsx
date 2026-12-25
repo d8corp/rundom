@@ -15,8 +15,6 @@ export const arrowStyles = {
   right: import.meta.env?.RD_THEME_ARROW__RIGHT,
 }
 
-export type ArrowStyle = typeof arrowStyles
-
 export type ArrowDirection = 'down' | 'top' | 'left' | 'right'
 
 export interface ArrowProps extends HTMLProps<'span'> {

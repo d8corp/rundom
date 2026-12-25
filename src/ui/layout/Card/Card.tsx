@@ -20,8 +20,6 @@ export const cardStyles = {
 
 export type CardType = DynamicType
 
-export type CardStyles = typeof cardStyles
-
 /** Props for `<Card>`: element props, the `as` element and surface and sizing props. */
 export type CardProps<T extends CardType = 'div'> = Merge<DynamicProps<T>, {
   /** Adds the pointer cursor, hover lift and focus ring. Defaults to `Boolean(onclick)`. */

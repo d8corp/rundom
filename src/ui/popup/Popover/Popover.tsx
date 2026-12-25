@@ -45,8 +45,6 @@ export const popoverStyles = {
   end: import.meta.env?.RD_THEME_POPOVER__END,
 }
 
-export type PopoverStyles = typeof popoverStyles
-
 /** Props for `<Popover>`: card props and positioning and trigger behavior. */
 export type PopoverProps = Merge<CardProps, {
   /** Adapter that connects trigger events and keeps the card in sync. */

@@ -12,8 +12,6 @@ export const cardTitleStyles = {
   root: import.meta.env?.RD_THEME_CARD_TITLE__ROOT,
 }
 
-export type CardTitleStyles = typeof cardTitleStyles
-
 /** Props for `<CardTitle>`: native props of the rendered element. */
 export type CardTitleProps<T extends DynamicType = 'div'> = DynamicProps<T>
 

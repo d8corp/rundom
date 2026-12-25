@@ -16,8 +16,6 @@ export const spinStyles = {
 const dotArray = [...new Array(Number(import.meta.env?.RD_THEME__SPIN_DOT_COUNT ?? 6))]
   .map(() => import.meta.env?.RD_THEME__SPIN_DOT || 'circle')
 
-export type SpinStyles = typeof spinStyles
-
 /** Props for `<Spin>`: icon props plus the component styles. */
 export type SpinProps = IconProps
 

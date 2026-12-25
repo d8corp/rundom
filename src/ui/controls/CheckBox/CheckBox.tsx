@@ -18,8 +18,6 @@ export const checkBoxStyles = {
   indeterminate: import.meta.env?.RD_THEME_CHECK_BOX__INDETERMINATE,
 }
 
-export type CheckBoxStyles = typeof checkBoxStyles
-
 /** Props for `<CheckBox>`: box props plus native checkbox behavior. */
 export type CheckBoxProps<T extends DynamicType = 'div'> = Omit<ControlBoxProps<T>, 'checked'> & {
   checked?: ObservableProp<CheckBoxChecked>

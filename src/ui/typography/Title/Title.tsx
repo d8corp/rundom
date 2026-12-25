@@ -13,8 +13,6 @@ export const titleStyles = {
   root: import.meta.env?.RD_THEME_TITLE__ROOT,
 }
 
-export type TitleStyles = typeof titleStyles
-
 export interface TitleProps extends HTMLProps<'h1'> {
   /** Heading level from `1` to `6`; defaults to `1`. */
   depth?: TitleDepth

@@ -21,7 +21,6 @@ const flexStyles = {
   wrap: import.meta.env?.RD_THEME_FLEX__WRAP,
 }
 
-export type FlexStyles = typeof flexStyles
 export type FlexElement = DynamicType
 export type FlexPadding = number | [number, number] | [number, number, number] | [number, number, number, number]
 export type FlexGap = number | [number, number]

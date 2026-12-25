@@ -8,7 +8,7 @@ so the usual browser behavior keeps working: keyboard focus, form submission, an
 Accessibility comes for free too — the control is focusable with `Tab`, toggled with `Space`, and exposes its `checked` / `unchecked` state to assistive technologies.
 
 Beyond the two normal states, `<CheckBox>` also supports an **indeterminate** `null` state — useful for a "Select All" control that currently represents a partial selection.
-The state can be static or reactive, and the component inherits all [\<Box>](/ui/box) and [\<Flex>](/ui/flex) props except `children`.
+The state can be static or reactive, and the component inherits all [\<Box>](/ui/box) props except `children`.
 
 **Extends: [\<Box>](/ui/box)**
 

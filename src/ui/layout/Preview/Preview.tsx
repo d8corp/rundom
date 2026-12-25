@@ -13,8 +13,6 @@ export const previewStyles = {
   root: import.meta.env?.RD_THEME_PREVIEW__ROOT,
 }
 
-export type PreviewStyles = typeof previewStyles
-
 /** Props for `<Preview>`: native props of the rendered element plus dimensions. */
 export type PreviewProps<T extends DynamicType = 'div'> = Merge<DynamicProps<T>, {
   /** Preview width; numbers are converted to pixels. */

@@ -14,8 +14,6 @@ export const optionStyles = {
   root: import.meta.env?.RD_THEME_OPTION__ROOT,
 }
 
-export type OptionStyles = typeof optionStyles
-
 export type OptionProps<T extends DynamicType = 'div'> = Merge<BoxProps<T>, {
   /** Highlights the option as selected. */
   selected?: ObservableProp<boolean>
