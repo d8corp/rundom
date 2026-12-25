@@ -5,19 +5,18 @@ It offers color themes, sizes, shapes, fine-grained reactivity, and built-in man
 
 **Extends: [\<Box>](/ui/box)**
 
-| Prop         | Type                                                                                                   | Description                                                                                                        |
-|--------------|--------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| [**as**](#as-property) | `HTMLElementTagName \| Component \| Slot`                                                       | Tag name or component to render, e.g. `'button'` or `<Link>` (default: `'button'`)                                 |
-| **children** | `JSX.Element`                                                                                          | Content to render inside the button                                                                                |
-| [**circle**](#square-and-circle) | `ObservableProp<boolean>`                                                                              | Gives the button fully rounded edges: a circle with `square`, a pill otherwise (default: `false`)                  |
-| **class**    | `ObservableProp<string>`                                                                               | Additional CSS class(es) of the button                                                                             |
-| [**color**](#color) | `'primary'` \| `'accent'` \| `'neutral'` \| `'info'` \| `'success'` \| `'warning'` \| `'danger'` | Color theme that reflects the purpose of the action, e.g. `'danger'` for destructive ones (default: `'primary'`) |
-| [**disabled**](#disabled) | `ObservableProp<boolean>`                                                                              | Disables user interactions and applies the disabled style (default: `false`)                                       |
-| **href**     | `string`                                                                                               | Link address, used with `as={Link}` or another link component                                                      |
-| [**loading**](#loading) | `ObservableProp<boolean>`                                                                              | Shows the loading spinner (default: `false`)                                                                       |
-| [**size**](#size) | `ObservableProp<'s' \| 'm' \| 'l'>`                                                              | Size of the button (default: `'m'`)                                                                                |
+| Prop                          | Type                                                                                                   | Description                                                                                                        |
+|-------------------------------|--------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| [**as**](#as-property)        | `HTMLElementTagName \| Component \| Slot`                                                       | Tag name or component to render, e.g. `'button'` or `<Link>` (default: `'button'`)                                 |
+| [**disabled**](#disabled)     | `ObservableProp<boolean>`                                                                              | Disables user interactions and applies the disabled style (default: `false`)                                       |
+| [**loading**](#loading)       | `ObservableProp<boolean>`                                                                              | Shows the loading spinner (default: `false`)                                                                       |
+| EXTEND                        |                                                                                                        |                                                                                                                    |
+| [**circle**](#square-and-circle) | `ObservableProp<boolean>`                                                                           | Gives the button fully rounded edges: a circle with `square`, a pill otherwise (default: `false`)                  |
+| [**color**](#color)           | `'primary'` \| `'accent'` \| `'neutral'` \| `'info'` \| `'success'` \| `'warning'` \| `'danger'` | Color theme that reflects the purpose of the action, e.g. `'danger'` for destructive ones (default: `'primary'`) |
+| [**size**](#size)             | `ObservableProp<'s' \| 'm' \| 'l'>`                                                              | Size of the button (default: `'m'`)                                                                                |
 | [**square**](#square-and-circle) | `ObservableProp<boolean \| 'left' \| 'right'>`                                                   | Removes the extra horizontal padding, or only on the `'left'`/`'right'` side (default: `false`)                    |
-| [**onclick**](#onclick) | `(e: MouseEvent) => void \| Promise<void>`                                                      | Click handler. May be asynchronous                                                                                 |
+| EVENTS                        |                                                                                                        |                                                                                                                    |
+| [**onclick**](#onclick)       | `(e: MouseEvent) => void \| Promise<void>`                                                      | Click handler. May be asynchronous                                                                                 |
 
 ## onclick
 ---
@@ -179,7 +178,7 @@ rundom(
 
 Use `square` and `circle` to change the shape of the button:
 
-- `square`: equal width and height, ideal for icon-only buttons.
+- `square`: removes the extra horizontal padding. Use it when another box or container is inside, so the top and side paddings are equal.
 - `circle`: fully rounded edges. Combined with `square` it makes a circle, on its own it makes a pill.
 
 ```tsx
@@ -190,7 +189,7 @@ import { rundom, Button, Flex, SearchIcon } from 'rundom'
 
 rundom(
   <Flex gap={8} align='center'>
-    <Button square>
+    <Button>
       <SearchIcon />
     </Button>
     <Button color='accent'>
@@ -199,7 +198,7 @@ rundom(
     <Button circle>
       <SearchIcon />
     </Button>
-    <Button circle square='left'>
+    <Button circle>
       <SearchIcon />
       Square left
     </Button>
@@ -211,7 +210,7 @@ rundom(
 ---
 
 Use the `as` prop to change the rendered HTML tag.
-With `as="a"`, `<Button>` works like the [\<Link>](/ui/link) component: pass `href`, and internal links use client-side navigation.
+With `as={Link}`, `<Button>` works like the [\<Link>](/ui/link) component: the link props, such as `href`, come from the rendered component, and internal links use client-side navigation.
 
 ```tsx
 //! View
@@ -264,8 +263,8 @@ rundom(
 ---
 
 `<Button>` inherits from the [\<Box>](/ui/box) component, so all Box properties are available on Button.
-This means you can use `color`, `view`, `level`, `size`, `square`, `circle` and the layout props such as `gap`, `align` and `flex` directly on the button.
-The example uses `gap` to arrange an icon and a text inside the button:
+This means you can use `color`, `view`, `level`, `size`, `square`, `circle` and `interact` directly on the button.
+The example uses [\<Flex>](/ui/flex) to arrange an icon and a text inside the button:
 
 ```tsx
 //! View
@@ -290,7 +289,7 @@ rundom(
 )
 ```
 
-This makes it easy to arrange icons, text, and other elements inside the button without wrapping them in additional containers.
+`<Button>` takes no layout props, so put a [\<Flex>](/ui/flex) inside when the content needs a different arrangement.
 
 ## Theme
 ---
