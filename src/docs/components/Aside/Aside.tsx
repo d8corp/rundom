@@ -1,7 +1,7 @@
 import { get } from 'rune-hub'
 
 import { For } from '../../../components'
-import { Flex, Link } from '../../../ui'
+import { Flex, Link, Scrollbar } from '../../../ui'
 import { getAsideTimeline, hideAside, titleLinks } from '../../state'
 import styles from './Aside.module.scss'
 
@@ -9,7 +9,7 @@ export function Aside () {
   return (
     <Flex as='aside' vertical class={styles.root}>
       <div class={styles.background} onclick={hideAside} />
-      <Flex flex vertical gap={12} class={styles.scrollbar}>
+      <Scrollbar as={Flex} flex vertical gap={12} class={styles.scrollbar}>
         <div class={styles.title}>
           On this page
         </div>
@@ -27,7 +27,7 @@ export function Aside () {
             )}
           </For>
         </Flex>
-      </Flex>
+      </Scrollbar>
     </Flex>
   )
 }
