@@ -89,7 +89,7 @@ export function FlexComponent<T extends DynamicType = 'div'> ({
       style={{
         'justify-content': injectAsIs(justify),
         'align-items': injectAsIs(align),
-        flex: inject(flex, flex => String(flex === true ? 1 : flex || undefined)),
+        flex: inject(flex, flex => flex === undefined || flex === false ? undefined : String(flex === true ? 1 : flex)),
         padding: inject(padding, padding => padding === undefined ? undefined : Array.isArray(padding) ? `${padding.join('px ')}px` : `${padding}px`),
         gap: inject(gap, gap => gap === undefined ? undefined : Array.isArray(gap) ? `${gap[0]}px ${gap[1]}px` : `${gap}px`),
         ...style,
