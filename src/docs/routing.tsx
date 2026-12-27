@@ -81,6 +81,11 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'details',
+            component: lazy(() => import('./pages/ui/DetailsPage')),
+          },
+          {
+            index: true,
             path: 'box',
             component: lazy(() => import('./pages/ui/BoxPage')),
           },

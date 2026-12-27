@@ -1,6 +1,6 @@
 ---
 description: built-in components, UI layers, hooks, utils, docs and theme. Read when adding files or locating code.
-updated: 2026-12-14
+updated: 2026-12-27
 ---
 
 # Repository Structure
@@ -17,7 +17,7 @@ updated: 2026-12-14
   - `<Try>`: catching rendering errors.
 - `src/ui/`: design system, split into layers:
   - `primitive/` (`Flex`, `Box`, `Link`, `Spin`)
-  - `layout/` (`Card`, `Scrollbar`, `VirtualList`)
+  - `layout/` (`Card`, `Details`, `Scrollbar`, `VirtualList`)
   - `block/` (`Button`, `Field`)
   - `inline/` (`Code`, `Divider`)
   - `interaction/` (`Input`, `CheckBox`, `RadioBox`, `Toggle`, `Option`, `Options`)

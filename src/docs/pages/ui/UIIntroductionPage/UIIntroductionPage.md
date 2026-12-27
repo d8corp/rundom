@@ -133,7 +133,7 @@ rundom(
 | Area       | Components                                                                                       |
 |------------|--------------------------------------------------------------------------------------------------|
 | Typography | [Typography](/ui/typography), [Markdown](/ui/markdown), [Text](/ui/text), [Title](/ui/title), [Description](/ui/description), [Eyebrow](/ui/eyebrow) |
-| Layout     | [Flex](/ui/flex), [Box](/ui/box), [Divider](/ui/divider), [Scrollbar](/ui/scrollbar)              |
+| Layout     | [Flex](/ui/flex), [Box](/ui/box), [Divider](/ui/divider), [Scrollbar](/ui/scrollbar), [Details](/ui/details) |
 | Controls   | [Button](/ui/button), [Field](/ui/field), [Input](/ui/input), [Textarea](/ui/textarea), [Select](/ui/select), [CheckBox](/ui/check-box), [RadioBox](/ui/radio-box), [Toggle](/ui/toggle), [Options](/ui/options), [Option](/ui/option) |
 | Inline     | [Code](/ui/code), [Link](/ui/link)                                                                |
 | Feedback   | [Arrow](/ui/arrow), [Message](/ui/message), [Spin](/ui/spin)                                                          |

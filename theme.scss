@@ -756,6 +756,54 @@ button {
   }
 }
 
+.details {
+  interpolate-size: allow-keywords;
+
+  & > .details_summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    cursor: pointer;
+    list-style: none;
+    @include transition(margin .2s);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(-45deg);
+      @include transition(transform .2s);
+    }
+  }
+
+  &[open] > .details_summary::before {
+    transform: rotate(45deg);
+  }
+
+  &[open] > .details_summary {
+    margin-bottom: 8px;
+  }
+
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition-behavior: allow-discrete;
+    @include transition((block-size .2s, content-visibility .2s allow-discrete));
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
 .popover {
   --popover-offset: 4px;
   --popover-offset-size: 5px;
@@ -1870,4 +1918,3 @@ pre,
 .scrollbar_stable {
   scrollbar-gutter: stable;
 }
-

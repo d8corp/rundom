@@ -12,6 +12,7 @@ import {
   CheckBox,
   Code,
   Description,
+  Details,
   Divider,
   Eyebrow,
   Field,
@@ -203,6 +204,17 @@ export default function ComponentsPage () {
                 <Description>Preview and body</Description>
               </Body>
             </Card>
+          ),
+        },
+        {
+          title: 'Details',
+          href: '/ui/details',
+          description: 'Shows and hides additional content on demand.',
+          keywords: 'disclosure collapse expand summary toggle open',
+          preview: (
+            <Details summary='Details' opened style={{ width: '140px' }}>
+              <Text size='s' color='muted'>Hidden content</Text>
+            </Details>
           ),
         },
       ],

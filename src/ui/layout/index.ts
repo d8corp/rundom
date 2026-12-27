@@ -1,6 +1,7 @@
 export * from './Body'
 export * from './Card'
 export * from './CardTitle'
+export * from './Details'
 export * from './Label'
 export * from './Preview'
 export * from './Scrollbar'
