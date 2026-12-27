@@ -1,7 +1,7 @@
 import type { HighlightExamples } from '@docs/ui'
 import { Slot } from 'rune-hub'
 
-import { Button, Details, Flex, Text } from '../../../../ui'
+import { Button, Details, Eyebrow, Flex, Link, Text } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './DetailsPage.md'
 
@@ -28,15 +28,13 @@ export default function DetailsPage () {
     ),
     customSummary: (
       <Details
-        summary={(
-          <Flex gap={8} align='center'>
-            <Text weight='600'>Shipping</Text>
-            <Text size='s' color='dim'>Free</Text>
-          </Flex>
-        )}
+        summary={<Eyebrow color='text'>Layout</Eyebrow>}
+        style={{ width: '180px' }}
       >
-        <Flex vertical padding={[8, 0, 0, 0]}>
-          Orders ship within two business days.
+        <Flex vertical gap={4} padding={[8, 0, 0, 0]}>
+          <Link href='/ui/details'>Details</Link>
+          <Link href='/ui/card'>Card</Link>
+          <Link href='/ui/flex'>Flex</Link>
         </Flex>
       </Details>
     ),

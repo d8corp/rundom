@@ -771,21 +771,10 @@ button {
     &::-webkit-details-marker {
       display: none;
     }
-
-    &::before {
-      content: '';
-      flex-shrink: 0;
-      width: 6px;
-      height: 6px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(-45deg);
-      @include transition(transform .2s);
-    }
   }
 
-  &[open] > .details_summary::before {
-    transform: rotate(45deg);
+  & > .details_summary > .arrow {
+    flex-shrink: 0;
   }
 
   &[open] > .details_summary {

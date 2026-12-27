@@ -1,7 +1,8 @@
 import { classes } from 'html-classes'
 
 import type { HTMLProps, JSXElement, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, injectAll, RDSlot, use } from '../../../utils'
+import { addUiCSS, getSlotEvent, inject, injectAll, RDSlot, use } from '../../../utils'
+import { Arrow } from '../../feedback'
 
 if (import.meta.env?.RD_THEME_DETAILS) {
   addUiCSS(import.meta.env.RD_THEME_DETAILS, 'details')
@@ -61,6 +62,7 @@ export function DetailsComponent ({
       ontoggle={handleToggle}
     >
       <summary class={detailsStyles.summary} onclick={handleSummaryClick}>
+        <Arrow direction={inject(opened, opened => opened ? 'down' : 'right')} />
         {summary}
       </summary>
       {children}

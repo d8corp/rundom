@@ -13,7 +13,7 @@ afterEach(() => {
 })
 
 describe('Details', () => {
-  it('renders native details, summary and children without wrappers', () => {
+  it('renders native details, summary, arrow and children without wrappers', () => {
     rundom(
       <Details summary='Summary' class='custom'>
         <span>Content</span>
@@ -25,6 +25,7 @@ describe('Details', () => {
 
     expect(details.className).toBe('custom')
     expect(summary.textContent).toBe('Summary')
+    expect(summary.firstElementChild?.tagName).toBe('SPAN')
     expect(details.children.length).toBe(2)
     expect(details.children[1].tagName).toBe('SPAN')
     expect(details.open).toBe(false)

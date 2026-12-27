@@ -40,25 +40,23 @@ rundom(
 ### Custom summary
 ---
 
-Pass JSX to `summary` to render a composed header:
+Pass JSX to `summary` to render a composed header, for example a Side menu group with an [\<Eyebrow>](/ui/eyebrow) title:
 
 ```tsx
 //! View
 //> customSummary
 //! Code
-import { rundom, Details, Flex, Text } from 'rundom'
+import { rundom, Details, Eyebrow, Flex, Link } from 'rundom'
 
 rundom(
   <Details
-    summary={(
-      <Flex gap={8} align='center'>
-        <Text weight='600'>Shipping</Text>
-        <Text size='s' color='dim'>Free</Text>
-      </Flex>
-    )}
+    summary={<Eyebrow color='text'>Layout</Eyebrow>}
+    style={{ width: '180px' }}
   >
-    <Flex vertical padding={[8, 0, 0, 0]}>
-      Orders ship within two business days.
+    <Flex vertical gap={4} padding={[8, 0, 0, 0]}>
+      <Link href='/ui/details'>Details</Link>
+      <Link href='/ui/card'>Card</Link>
+      <Link href='/ui/flex'>Flex</Link>
     </Flex>
   </Details>
 )
@@ -166,7 +164,8 @@ The default styles of `<Details>` come from the theme and are configured with en
 | `RD_THEME_DETAILS__ROOT` | Class name(s) of the root `<details>` element, always applied |
 | `RD_THEME_DETAILS__SUMMARY` | Class name(s) of the `<summary>` element, always applied |
 
-The default theme provides the disclosure marker and the open and close animation.
+The disclosure arrow is the [\<Arrow>](/ui/arrow) component: it points right while the block is closed and down while it is open, and follows the Arrow theme.
+The default `<Details>` theme styles the summary layout and animates opening and closing.
 A custom theme can replace both.
 
 ### Replacing the component
