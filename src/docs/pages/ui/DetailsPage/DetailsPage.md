@@ -138,10 +138,10 @@ rundom(
     <Details summary='Track changes' opened={() => opened.value} onToggle={handleToggle}>
       Click the summary to change the state.
     </Details>
-    <Flex gap={8} align='center' wrap>
+    <Flex vertical gap={8} align='center' wrap>
       <Text>Opened: {() => String(opened.value)}</Text>
       <Text>Toggle events: {() => String(count.value)}</Text>
-      <Flex as='label' vertical align='center' gap={8}>
+      <Flex as='label' align='center' gap={8}>
         <Toggle checked={disabled} />
         Disabled
       </Flex>
