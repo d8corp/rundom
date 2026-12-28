@@ -17,7 +17,7 @@ updated: 2026-12-27
   - `<Try>`: catching rendering errors.
 - `src/ui/`: design system, split into layers:
   - `primitive/` (`Flex`, `Box`, `Link`, `Spin`)
-  - `layout/` (`Card`, `Details`, `Scrollbar`, `VirtualList`)
+  - `layout/` (`Card`, `Details`, `Scrollbar`, `Table`, `TableCell`, `TableHeaderCell`, `TableRow`, `VirtualList`)
   - `block/` (`Button`, `Field`)
   - `inline/` (`Code`, `Divider`)
   - `interaction/` (`Input`, `CheckBox`, `RadioBox`, `Toggle`, `Option`, `Options`)
