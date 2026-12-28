@@ -13,7 +13,7 @@ export default function DetailsPage () {
 
   const toggleControlled = () => controlledOpened.set(!controlledOpened.raw)
 
-  const handleToggleOpened = (value: boolean) => {
+  const handleToggle = (value: boolean) => {
     eventModel.set(value)
     eventCount.set(eventCount.raw + 1)
   }
@@ -21,16 +21,11 @@ export default function DetailsPage () {
   const examples: HighlightExamples = {
     basic: (
       <Details summary='What is rundom?'>
-        <Flex vertical padding={[8, 0, 0, 0]}>
-          A UI component library and reactive DOM runtime.
-        </Flex>
+        A UI component library and reactive DOM runtime.
       </Details>
     ),
     customSummary: (
-      <Details
-        summary={<Eyebrow color='text'>Layout</Eyebrow>}
-        style={{ width: '180px' }}
-      >
+      <Details summary={<Eyebrow color='text'>Layout</Eyebrow>}>
         <Flex vertical gap={4} padding={[8, 0, 0, 0]}>
           <Link href='/ui/details'>Details</Link>
           <Link href='/ui/card'>Card</Link>
@@ -41,9 +36,7 @@ export default function DetailsPage () {
     controlled: (
       <Flex vertical gap={8}>
         <Details summary='Controlled details' opened={controlledOpened}>
-          <Flex vertical padding={[8, 0, 0, 0]}>
-            The parent keeps the open state.
-          </Flex>
+          The parent keeps the open state.
         </Details>
         <Flex gap={8} align='center'>
           <Button onclick={toggleControlled}>Toggle</Button>
@@ -53,17 +46,13 @@ export default function DetailsPage () {
     ),
     readonly: (
       <Details summary='Opened by default' opened>
-        <Flex vertical padding={[8, 0, 0, 0]}>
-          This block is open and does not toggle on click.
-        </Flex>
+        This block is open and does not toggle on click.
       </Details>
     ),
-    onChangeOpened: (
+    onToggle: (
       <Flex vertical gap={8}>
-        <Details summary='Track changes' opened={eventOpened} onChangeOpened={handleToggleOpened}>
-          <Flex vertical padding={[8, 0, 0, 0]}>
-            Click the summary to change the state.
-          </Flex>
+        <Details summary='Track changes' opened={eventOpened} onToggle={handleToggle}>
+          Click the summary to change the state.
         </Details>
         <Flex gap={8} align='center' wrap>
           <Text>Opened: {() => String(eventModel.value)}</Text>

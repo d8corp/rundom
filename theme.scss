@@ -775,6 +775,7 @@ button {
 
   & > .details_summary > .arrow {
     flex-shrink: 0;
+    --rd-arrow-size: .75em;
   }
 
   &[open] > .details_summary {

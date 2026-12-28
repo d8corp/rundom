@@ -22,7 +22,7 @@ export type DetailsProps = Merge<
     /** Content of the `<summary>` element. */
     summary?: JSXElement
     /** Called when the block requests a new open state. */
-    onChangeOpened?: (opened: boolean) => void
+    onToggle?: (opened: boolean) => void
   }
 >
 
@@ -33,13 +33,13 @@ export type DetailsProps = Merge<
 export function DetailsComponent ({
   opened = new RDSlot(() => false),
   summary,
-  onChangeOpened,
+  onToggle,
   children,
   class: className,
   ...props
 }: DetailsProps) {
   const root = injectAll([detailsStyles.root, className], classes)
-  const setOpened = getSlotEvent(opened, onChangeOpened)
+  const setOpened = getSlotEvent(opened, onToggle)
 
   const handleSummaryClick = (e: MouseEvent) => {
     e.preventDefault()

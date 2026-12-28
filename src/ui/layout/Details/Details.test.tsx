@@ -35,7 +35,7 @@ describe('Details', () => {
     const changes: boolean[] = []
 
     rundom(
-      <Details summary='Summary' onChangeOpened={value => changes.push(value)}>
+      <Details summary='Summary' onToggle={value => changes.push(value)}>
         Content
       </Details>,
     )
@@ -61,7 +61,7 @@ describe('Details', () => {
     const changes: boolean[] = []
 
     rundom(
-      <Details summary='Summary' opened={opened} onChangeOpened={value => changes.push(value)}>
+      <Details summary='Summary' opened={opened} onToggle={value => changes.push(value)}>
         Content
       </Details>,
     )
@@ -84,7 +84,7 @@ describe('Details', () => {
     expect(changes).toEqual([true])
   })
 
-  it('works with a read-only observable and onChangeOpened', async () => {
+  it('works with a read-only observable and onToggle', async () => {
     const model = new Slot(() => false)
     const opened = () => model.value
     const changes: boolean[] = []
@@ -95,7 +95,7 @@ describe('Details', () => {
     }
 
     rundom(
-      <Details summary='Summary' opened={opened} onChangeOpened={handleToggle}>
+      <Details summary='Summary' opened={opened} onToggle={handleToggle}>
         Content
       </Details>,
     )
@@ -115,7 +115,7 @@ describe('Details', () => {
     const changes: boolean[] = []
 
     rundom(
-      <Details summary='Summary' opened onChangeOpened={value => changes.push(value)}>
+      <Details summary='Summary' opened onToggle={value => changes.push(value)}>
         Content
       </Details>,
     )
@@ -137,7 +137,7 @@ describe('Details', () => {
     const changes: boolean[] = []
 
     rundom(
-      <Details summary='Summary' opened={opened} onChangeOpened={value => changes.push(value)}>
+      <Details summary='Summary' opened={opened} onToggle={value => changes.push(value)}>
         Content
       </Details>,
     )

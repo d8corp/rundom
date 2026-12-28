@@ -1,7 +1,9 @@
-import { get, Slot, slot } from 'rune-hub'
+import { get, on, Slot, slot } from 'rune-hub'
 
 import { For, Show } from '../../../components'
+import { useClear } from '../../../hooks'
 import { Details, Eyebrow, Flex, Input, Link, Scrollbar, SearchIcon } from '../../../ui'
+import { locationURL, use } from '../../../utils'
 import { menuContext } from '../../constants'
 import { hideSide, isMobile } from '../../state'
 import type { MenuItem } from '../../types'
@@ -52,6 +54,28 @@ export function Side () {
 
   const isSearchOpened = () => Boolean(get(sideSearch).trim())
 
+  const isActiveGroup = (group: MenuItem) => group.children.some(item => {
+    const href = use(item.href)
+
+    if (typeof href !== 'string' || !href.startsWith('/')) return false
+
+    const full = `${import.meta.env?.RD_BASE_URL || ''}${href}`
+    const url = locationURL.value || ''
+
+    return url === full ||
+      url.startsWith(`${full}/`) ||
+      url.startsWith(`${full}?`) ||
+      url.startsWith(`${full}#`)
+  })
+
+  useClear(on(() => {
+    for (const group of currentMenu) {
+      if (isActiveGroup(group)) {
+        getGroupOpened(group.title).set(true)
+      }
+    }
+  }))
+
   return (
     <Flex as='aside' vertical gap={16} class={styles.root}>
       <Show when={isMobile}>
@@ -76,7 +100,7 @@ export function Side () {
               <Details
                 summary={<Eyebrow color='text'>{() => group.value.title}</Eyebrow>}
                 opened={() => isSearchOpened() || opened.value}
-                onChangeOpened={(value) => {
+                onToggle={(value) => {
                   if (!isSearchOpened()) {
                     opened.set(value)
                   }
