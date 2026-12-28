@@ -122,26 +122,26 @@ The example mirrors the requested changes into a model. Enable the Disabled togg
 import { rundom, Details, Flex, Text, Toggle } from 'rundom'
 import { Slot } from 'rune-hub'
 
-const eventModel = new Slot(() => false)
-const eventCount = new Slot(() => 0)
+const opened = new Slot(() => false)
+const count = new Slot(() => 0)
 const disabled = new Slot(() => false)
 
 const handleToggle = (value: boolean) => {
   if (!disabled.raw) {
-    eventModel.set(value)
-    eventCount.set(eventCount.raw + 1)
+    opened.set(value)
+    count.set(count.raw + 1)
   }
 }
 
 rundom(
   <Flex vertical gap={8}>
-    <Details summary='Track changes' opened={() => eventModel.value} onToggle={handleToggle}>
+    <Details summary='Track changes' opened={() => opened.value} onToggle={handleToggle}>
       Click the summary to change the state.
     </Details>
     <Flex gap={8} align='center' wrap>
-      <Text>Opened: {() => String(eventModel.value)}</Text>
-      <Text>Toggle events: {() => String(eventCount.value)}</Text>
-      <Flex as='label' gap={8}>
+      <Text>Opened: {() => String(opened.value)}</Text>
+      <Text>Toggle events: {() => String(count.value)}</Text>
+      <Flex as='label' vertical align='center' gap={8}>
         <Toggle checked={disabled} />
         Disabled
       </Flex>

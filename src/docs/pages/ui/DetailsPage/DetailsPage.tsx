@@ -5,20 +5,39 @@ import { Button, Details, Eyebrow, Flex, Link, Text, Toggle } from '../../../../
 import { MarkdownTemplate } from '../../../templates'
 import description from './DetailsPage.md'
 
-export default function DetailsPage () {
+function OnToggleExample () {
   const opened = new Slot(() => false)
-  const eventModel = new Slot(() => false)
-  const eventCount = new Slot(() => 0)
+  const count = new Slot(() => 0)
   const disabled = new Slot(() => false)
-
-  const toggleOpened = () => opened.set(!opened.raw)
 
   const handleToggle = (value: boolean) => {
     if (!disabled.raw) {
-      eventModel.set(value)
-      eventCount.set(eventCount.raw + 1)
+      opened.set(value)
+      count.set(count.raw + 1)
     }
   }
+
+  return (
+    <Flex vertical gap={8}>
+      <Details summary='Track changes' opened={() => opened.value} onToggle={handleToggle}>
+        Click the summary to change the state.
+      </Details>
+      <Flex gap={8} align='center' wrap>
+        <Text>Opened: {() => String(opened.value)}</Text>
+        <Text>Toggle events: {() => String(count.value)}</Text>
+        <Flex as='label' vertical align='center' gap={8}>
+          <Toggle checked={disabled} />
+          Disabled
+        </Flex>
+      </Flex>
+    </Flex>
+  )
+}
+
+export default function DetailsPage () {
+  const opened = new Slot(() => false)
+
+  const toggleOpened = () => opened.set(!opened.raw)
 
   const examples: HighlightExamples = {
     basic: (
@@ -51,21 +70,7 @@ export default function DetailsPage () {
         This block is open and does not toggle on click.
       </Details>
     ),
-    onToggle: (
-      <Flex vertical gap={8}>
-        <Details summary='Track changes' opened={() => eventModel.value} onToggle={handleToggle}>
-          Click the summary to change the state.
-        </Details>
-        <Flex gap={8} align='center' wrap>
-          <Text>Opened: {() => String(eventModel.value)}</Text>
-          <Text>Toggle events: {() => String(eventCount.value)}</Text>
-          <Flex as='label' gap={8}>
-            <Toggle checked={disabled} />
-            Disabled
-          </Flex>
-        </Flex>
-      </Flex>
-    ),
+    onToggle: <OnToggleExample />,
   }
 
   return <MarkdownTemplate text={description} examples={examples} />
