@@ -2,11 +2,12 @@ import { classes } from 'html-classes'
 import Prism from 'prismjs'
 import { Slot } from 'rune-hub'
 
+import type { DynamicType } from '../../../components'
 import { Show } from '../../../components'
 import { message } from '../../../helpers'
 import { useEffect } from '../../../hooks'
 import type { JSXElement, ObservableProp } from '../../../types'
-import type { FlexElement, FlexProps, IconProps } from '../../../ui'
+import type { FlexProps, IconProps } from '../../../ui'
 import { Button, CheckIcon, CopyIcon, Flex, HtmlIcon, JsonIcon, Markdown, TerminalIcon, TypeScriptIcon, Typography } from '../../../ui'
 import { inject, injectAll, Ref, use, viewTransition } from '../../../utils'
 import $styles from './Highlight.module.scss'
@@ -21,13 +22,13 @@ const icons = {
   json: <JsonIcon />,
 } satisfies Record<string, JSXElement>
 
-export type HighlightProps<T extends FlexElement = 'div'> = FlexProps<T> & {
+export type HighlightProps<T extends DynamicType = 'div'> = FlexProps<T> & {
   code: string
   lang: string
   examples?: HighlightExamples
 }
 
-export function Highlight<T extends FlexElement = 'div'> ({
+export function Highlight<T extends DynamicType = 'div'> ({
   code,
   lang,
   examples,

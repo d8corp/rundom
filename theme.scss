@@ -104,6 +104,26 @@ button {
   }
 }
 
+.grid {
+  display: grid;
+
+  &_inline {
+    display: inline-grid;
+  }
+
+  &_column-flow {
+    grid-auto-flow: column;
+  }
+
+  &_dense {
+    grid-auto-flow: dense;
+  }
+
+  &_horizontal.grid_dense {
+    grid-auto-flow: column dense;
+  }
+}
+
 .link {
   color: $color-primary;
   text-decoration: none;
