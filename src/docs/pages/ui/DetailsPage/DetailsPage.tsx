@@ -1,21 +1,23 @@
 import type { HighlightExamples } from '@docs/ui'
 import { Slot } from 'rune-hub'
 
-import { Button, Details, Eyebrow, Flex, Link, Text } from '../../../../ui'
+import { Button, Details, Eyebrow, Flex, Link, Text, Toggle } from '../../../../ui'
 import { MarkdownTemplate } from '../../../templates'
 import description from './DetailsPage.md'
 
 export default function DetailsPage () {
-  const controlledOpened = new Slot(() => false)
+  const opened = new Slot(() => false)
   const eventModel = new Slot(() => false)
   const eventCount = new Slot(() => 0)
-  const eventOpened = () => eventModel.value
+  const disabled = new Slot(() => false)
 
-  const toggleControlled = () => controlledOpened.set(!controlledOpened.raw)
+  const toggleOpened = () => opened.set(!opened.raw)
 
   const handleToggle = (value: boolean) => {
-    eventModel.set(value)
-    eventCount.set(eventCount.raw + 1)
+    if (!disabled.raw) {
+      eventModel.set(value)
+      eventCount.set(eventCount.raw + 1)
+    }
   }
 
   const examples: HighlightExamples = {
@@ -35,12 +37,12 @@ export default function DetailsPage () {
     ),
     controlled: (
       <Flex vertical gap={8}>
-        <Details summary='Controlled details' opened={controlledOpened}>
+        <Details summary='Controlled details' opened={opened}>
           The parent keeps the open state.
         </Details>
         <Flex gap={8} align='center'>
-          <Button onclick={toggleControlled}>Toggle</Button>
-          <Text>Opened: {() => String(controlledOpened.value)}</Text>
+          <Button onclick={toggleOpened}>Toggle</Button>
+          Opened: {() => String(opened.value)}
         </Flex>
       </Flex>
     ),
@@ -51,12 +53,16 @@ export default function DetailsPage () {
     ),
     onToggle: (
       <Flex vertical gap={8}>
-        <Details summary='Track changes' opened={eventOpened} onToggle={handleToggle}>
+        <Details summary='Track changes' opened={() => eventModel.value} onToggle={handleToggle}>
           Click the summary to change the state.
         </Details>
         <Flex gap={8} align='center' wrap>
           <Text>Opened: {() => String(eventModel.value)}</Text>
           <Text>Toggle events: {() => String(eventCount.value)}</Text>
+          <Flex as='label' gap={8}>
+            <Toggle checked={disabled} />
+            Disabled
+          </Flex>
         </Flex>
       </Flex>
     ),

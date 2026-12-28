@@ -72,20 +72,20 @@ The example keeps the open state in a `Slot` and mirrors it with a button:
 //! View
 //> controlled
 //! Code
-import { rundom, Button, Details, Flex, Text } from 'rundom'
+import { rundom, Button, Details, Flex } from 'rundom'
 import { Slot } from 'rune-hub'
 
-const controlledOpened = new Slot(() => false)
-const toggleControlled = () => controlledOpened.set(!controlledOpened.raw)
+const opened = new Slot(() => false)
+const toggleOpened = () => opened.set(!opened.raw)
 
 rundom(
   <Flex vertical gap={8}>
-    <Details summary='Controlled details' opened={controlledOpened}>
+    <Details summary='Controlled details' opened={opened}>
       The parent keeps the open state.
     </Details>
     <Flex gap={8} align='center'>
-      <Button onclick={toggleControlled}>Toggle</Button>
-      <Text>Opened: {() => String(controlledOpened.value)}</Text>
+      <Button onclick={toggleOpened}>Toggle</Button>
+      Opened: {() => String(opened.value)}
     </Flex>
   </Flex>
 )
@@ -111,32 +111,40 @@ rundom(
 
 `onToggle` receives the new state when `<summary>` is clicked or when `<details>` is toggled outside `<summary>` while the state differs.
 When `opened` is a read-only observable, pass `onToggle` to mirror the requested changes into your own state.
-Changing a controlled `Slot` directly updates the block without emitting `onToggle`:
+Changing a controlled `Slot` directly updates the block without emitting `onToggle`.
+
+The example mirrors the requested changes into a model. Enable the Disabled toggle to ignore `onToggle` and keep the current state:
 
 ```tsx
 //! View
 //> onToggle
 //! Code
-import { rundom, Details, Flex, Text } from 'rundom'
+import { rundom, Details, Flex, Text, Toggle } from 'rundom'
 import { Slot } from 'rune-hub'
 
-const model = new Slot(() => false)
+const eventModel = new Slot(() => false)
 const eventCount = new Slot(() => 0)
-const opened = () => model.value
+const disabled = new Slot(() => false)
 
 const handleToggle = (value: boolean) => {
-  model.set(value)
-  eventCount.set(eventCount.raw + 1)
+  if (!disabled.raw) {
+    eventModel.set(value)
+    eventCount.set(eventCount.raw + 1)
+  }
 }
 
 rundom(
   <Flex vertical gap={8}>
-    <Details summary='Track changes' opened={opened} onToggle={handleToggle}>
+    <Details summary='Track changes' opened={() => eventModel.value} onToggle={handleToggle}>
       Click the summary to change the state.
     </Details>
     <Flex gap={8} align='center' wrap>
-      <Text>Opened: {() => String(model.value)}</Text>
+      <Text>Opened: {() => String(eventModel.value)}</Text>
       <Text>Toggle events: {() => String(eventCount.value)}</Text>
+      <Flex as='label' gap={8}>
+        <Toggle checked={disabled} />
+        Disabled
+      </Flex>
     </Flex>
   </Flex>
 )

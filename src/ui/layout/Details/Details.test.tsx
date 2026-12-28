@@ -111,6 +111,28 @@ describe('Details', () => {
     expect(changes).toEqual([true])
   })
 
+  it('keeps a read-only observable unchanged when onToggle ignores the request', async () => {
+    const model = new Slot(() => false)
+    const opened = () => model.value
+    const changes: boolean[] = []
+
+    rundom(
+      <Details summary='Summary' opened={opened} onToggle={value => changes.push(value)}>
+        Content
+      </Details>,
+    )
+
+    const details = document.querySelector('details')!
+    const summary = details.querySelector('summary')!
+
+    summary.click()
+    await flush()
+
+    expect(model.value).toBe(false)
+    expect(details.open).toBe(false)
+    expect(changes).toEqual([true])
+  })
+
   it('treats a static boolean as read-only', async () => {
     const changes: boolean[] = []
 
