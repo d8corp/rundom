@@ -101,6 +101,11 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'table',
+            component: lazy(() => import('./pages/ui/TablePage')),
+          },
+          {
+            index: true,
             path: 'text',
             component: lazy(() => import('./pages/ui/TextPage')),
           },

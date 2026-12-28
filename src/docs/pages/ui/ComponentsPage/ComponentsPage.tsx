@@ -27,6 +27,7 @@ import {
   Scrollbar,
   Select,
   Spin,
+  Table,
   TerminalIcon,
   Text,
   Textarea,
@@ -215,6 +216,19 @@ export default function ComponentsPage () {
             <Details summary='Details' opened style={{ width: '140px' }}>
               <Text size='s' color='muted'>Hidden content</Text>
             </Details>
+          ),
+        },
+        {
+          title: 'Table',
+          href: '/ui/table',
+          description: 'Displays tabular data with columns, rows and custom cell renderers.',
+          keywords: 'table grid data rows columns cells header',
+          preview: (
+            <Table
+              columns={['Name', 'Role']}
+              data={[{ Name: 'Alice', Role: 'Admin' }]}
+              style={{ width: '150px' }}
+            />
           ),
         },
       ],
