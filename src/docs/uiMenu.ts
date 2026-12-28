@@ -63,6 +63,10 @@ export const uiMenu: MenuItem[] = [
         children: '<Card>',
       },
       {
+        href: '/ui/details',
+        children: '<Details>',
+      },
+      {
         href: '/ui/flex',
         children: '<Flex>',
       },

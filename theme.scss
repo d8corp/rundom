@@ -776,6 +776,44 @@ button {
   }
 }
 
+.details {
+  interpolate-size: allow-keywords;
+
+  & > .details_summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    cursor: pointer;
+    list-style: none;
+    @include transition(margin .2s);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  & > .details_summary > .arrow {
+    flex-shrink: 0;
+    --rd-arrow-size: .75em;
+  }
+
+  &[open] > .details_summary {
+    margin-bottom: 8px;
+  }
+
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition-behavior: allow-discrete;
+    @include transition((block-size .2s, content-visibility .2s allow-discrete));
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
 .popover {
   --popover-offset: 4px;
   --popover-offset-size: 5px;
@@ -1890,4 +1928,3 @@ pre,
 .scrollbar_stable {
   scrollbar-gutter: stable;
 }
-
