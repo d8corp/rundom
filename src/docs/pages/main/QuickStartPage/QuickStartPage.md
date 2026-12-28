@@ -100,20 +100,6 @@ The following steps break down the generated files, explain how they work togeth
 Open `src/index.ts` in a project created by the Rundom CLI, or `src/index.tsx` in the Vite and InnetJS templates. This is where your application comes to life:
 
 ```tsx
-//! Vite / InnetJS
-import { rundom } from 'rundom'
-
-function App () {
-  return (
-    <div>
-      <h1>Hello, Innet!</h1>
-      <p>Your first reactive application</p>
-    </div>
-  )
-}
-
-rundom(<App />)
-//! Rundom CLI
 import { rundom } from 'rundom'
 
 rundom('Hello World!')
