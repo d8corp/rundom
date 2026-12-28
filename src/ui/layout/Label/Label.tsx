@@ -1,6 +1,7 @@
 import { classes } from 'html-classes'
 
-import type { HTMLProps } from '../../../types'
+import type { DynamicProps, DynamicType } from '../../../components'
+import { Dynamic } from '../../../components'
 import { addUiCSS, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_LABEL) {
@@ -11,12 +12,12 @@ export const labelStyles = {
   root: import.meta.env?.RD_THEME_LABEL__ROOT,
 }
 
-export type LabelProps = HTMLProps<'span'>
+export type LabelProps<T extends DynamicType = 'span'> = DynamicProps<T>
 
-export function LabelComponent ({ class: className, ...props }: LabelProps) {
+export function LabelComponent<T extends DynamicType = 'span'> ({ class: className, ...props }: LabelProps<T>) {
   const root = injectAll([labelStyles.root, className], classes)
 
-  return <span {...props} class={root} />
+  return <Dynamic as='span' {...(props as DynamicProps<T>)} class={root} />
 }
 
 export const Label = import.meta.env?.RD_UI_LABEL

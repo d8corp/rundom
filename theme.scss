@@ -656,6 +656,18 @@ button {
   cursor: pointer;
 }
 
+.header {
+  grid-area: header;
+}
+
+.body {
+  grid-area: body;
+}
+
+.label {
+  grid-area: label;
+}
+
 .body,
 .header,
 .card-title {
@@ -1243,6 +1255,7 @@ h3.title {
 }
 
 .description {
+  grid-area: description;
   display: block;
   line-height: 1.5;
 }
