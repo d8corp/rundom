@@ -796,6 +796,12 @@ button {
   & > .details_summary > .arrow {
     flex-shrink: 0;
     --rd-arrow-size: .75em;
+    rotate: -90deg;
+    @include transition(rotate .2s)
+  }
+
+  &[open] > .details_summary > .arrow {
+    rotate: 0deg;
   }
 
   &[open] > .details_summary {

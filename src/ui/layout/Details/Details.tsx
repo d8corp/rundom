@@ -1,7 +1,7 @@
 import { classes } from 'html-classes'
 
 import type { HTMLProps, JSXElement, Merge, ObservableProp } from '../../../types'
-import { addUiCSS, getSlotEvent, inject, injectAll, RDSlot, use } from '../../../utils'
+import { addUiCSS, getSlotEvent, injectAll, use } from '../../../utils'
 import { Arrow } from '../../feedback'
 
 if (import.meta.env?.RD_THEME_DETAILS) {
@@ -15,7 +15,7 @@ export const detailsStyles = {
 
 /** Props for `<Details>`: native details props without `open` and `ontoggle`. */
 export type DetailsProps = Merge<
-  Omit<HTMLProps<'details'>, 'open' | 'ontoggle'>,
+  HTMLProps<'details'>,
   {
     /** Open state. Defaults to an internal `Slot` that starts closed. */
     opened?: ObservableProp<boolean>
@@ -31,7 +31,7 @@ export type DetailsProps = Merge<
  * Renders `children` directly inside `<details>` after `<summary>`.
  */
 export function DetailsComponent ({
-  opened = new RDSlot(() => false),
+  opened,
   summary,
   onToggle,
   children,
@@ -41,15 +41,10 @@ export function DetailsComponent ({
   const root = injectAll([detailsStyles.root, className], classes)
   const setOpened = getSlotEvent(opened, onToggle)
 
-  const handleSummaryClick = (e: MouseEvent) => {
-    e.preventDefault()
-    setOpened?.(!use(opened))
-  }
-
   const handleToggle = (e: Event) => {
     const next = (e.currentTarget as HTMLDetailsElement).open
 
-    if (next !== use(opened)) {
+    if (opened === undefined || next !== use(opened)) {
       setOpened?.(next)
     }
   }
@@ -57,12 +52,12 @@ export function DetailsComponent ({
   return (
     <details
       {...props}
-      open={() => use(opened)}
+      open={opened}
       class={root}
       ontoggle={handleToggle}
     >
-      <summary class={detailsStyles.summary} onclick={handleSummaryClick}>
-        <Arrow direction={inject(opened, opened => opened ? 'down' : 'right')} />
+      <summary class={detailsStyles.summary}>
+        <Arrow />
         {summary}
       </summary>
       {children}

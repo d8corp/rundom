@@ -4,23 +4,24 @@
 It keeps the browser semantics, keyboard support and accessibility.
 
 `summary` sets the content of the `<summary>` element, and `children` are rendered directly inside `<details>` after it, without extra wrappers.
-The open state is controlled with `opened`. The native `open` and `ontoggle` props are not accepted.
+The open state is controlled with `opened`, and `onToggle` reports native toggle changes.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| [**opened**](#opened) | `ObservableProp<boolean>` | Open state. Defaults to an internal `Slot` that starts closed |
+| [**opened**](#opened) | `ObservableProp<boolean>` | Open state. When omitted, the native `<details>` element manages it |
 | [**summary**](#summary) | `JSXElement` | Content of the `<summary>` element |
 | EVENTS |  |  |
-| [**onToggle**](#ontoggle) | `(opened: boolean) => void` | Called with the requested open state |
+| [**onToggle**](#ontoggle) | `(opened: boolean) => void` | Called with the new open state when the block is toggled |
 
-In addition to the props listed above, `<Details>` accepts the native attributes of `<details>` except `open` and `ontoggle`.
+In addition to the props listed above, `<Details>` accepts all native `<details>` attributes such as `class`, `style`, `id` and `title`.
+The native `open` state and `toggle` event are handled through `opened` and `onToggle`.
 
 ## Summary
 ---
 
 `summary` sets the content of the `<summary>` element.
 It accepts any JSX, so the header can be composed from other components.
-When `summary` is omitted, the summary element stays empty and the block still toggles:
+When `summary` is omitted, only the disclosure [\<Arrow>](/ui/arrow) is rendered in `<summary>`, and the block still toggles:
 
 ```tsx
 //! View
@@ -38,21 +39,17 @@ rundom(
 ### Custom summary
 ---
 
-Pass JSX to `summary` to render a composed header, for example a Side menu group with an [\<Eyebrow>](/ui/eyebrow) title:
+Pass JSX to `summary` to render a composed header, for example an [\<Eyebrow>](/ui/eyebrow) label:
 
 ```tsx
 //! View
 //> customSummary
 //! Code
-import { rundom, Details, Eyebrow, Flex, Link } from 'rundom'
+import { rundom, Details, Eyebrow } from 'rundom'
 
 rundom(
-  <Details summary={<Eyebrow color='text'>Layout</Eyebrow>}>
-    <Flex vertical gap={4} padding={[8, 0, 0, 0]}>
-      <Link href='/ui/details'>Details</Link>
-      <Link href='/ui/card'>Card</Link>
-      <Link href='/ui/flex'>Flex</Link>
-    </Flex>
+  <Details summary={<Eyebrow color='text'>What is rundom?</Eyebrow>}>
+    A UI component library and reactive DOM runtime.
   </Details>
 )
 ```
@@ -62,9 +59,9 @@ rundom(
 
 `opened` controls whether the block is open:
 
-- Omitted: `<Details>` creates an internal `Slot` that starts closed; clicking `<summary>` toggles it.
-- A `Slot`: the state is controlled by the parent. Clicking `<summary>` writes the new value into the same `Slot` and calls `onToggle`.
-- A static boolean or another read-only observable: the block only displays the value. Clicking `<summary>` does not change it, but `onToggle` still receives the requested value.
+- Omitted: `<Details>` uses the native `<details>` state. The block starts closed and toggles when `<summary>` is clicked.
+- A `Slot`: the state is kept in sync with the `Slot`. Clicking `<summary>` writes the new value into the `Slot` and calls `onToggle`; changing the `Slot` directly updates the block without calling `onToggle`.
+- A boolean or getter: the value is applied to the native open state. Clicking `<summary>` still toggles the block and calls `onToggle` with the new value; for a getter, update the source value in `onToggle` to keep them in sync.
 
 The example keeps the open state in a `Slot` and mirrors it with a button:
 
@@ -91,7 +88,7 @@ rundom(
 )
 ```
 
-Pass a static boolean to display the block in a fixed state:
+Pass a static boolean to open the block initially:
 
 ```tsx
 //! View
@@ -101,7 +98,7 @@ import { rundom, Details } from 'rundom'
 
 rundom(
   <Details summary='Opened by default' opened>
-    This block is open and does not toggle on click.
+    This block starts open.
   </Details>
 )
 ```
@@ -109,44 +106,28 @@ rundom(
 ## onToggle
 ---
 
-`onToggle` receives the new state when `<summary>` is clicked or when `<details>` is toggled outside `<summary>` while the state differs.
-When `opened` is a read-only observable, pass `onToggle` to mirror the requested changes into your own state.
+`onToggle` receives the new open state when the block is toggled, including when `<details>` is toggled outside `<summary>`.
+With a getter or another read-only source, pass `onToggle` to mirror the requested changes into your own state.
 Changing a controlled `Slot` directly updates the block without emitting `onToggle`.
 
-The example mirrors the requested changes into a model. Enable the Disabled toggle to ignore `onToggle` and keep the current state:
+The example shows a message when the block opens:
 
 ```tsx
 //! View
 //> onToggle
 //! Code
-import { rundom, Details, Flex, Text, Toggle } from 'rundom'
-import { Slot } from 'rune-hub'
-
-const opened = new Slot(() => false)
-const count = new Slot(() => 0)
-const disabled = new Slot(() => false)
+import { rundom, Details, message } from 'rundom'
 
 const handleToggle = (value: boolean) => {
-  if (!disabled.raw) {
-    opened.set(value)
-    count.set(count.raw + 1)
+  if (value) {
+    message('Opened!')
   }
 }
 
 rundom(
-  <Flex vertical gap={8}>
-    <Details summary='Track changes' opened={() => opened.value} onToggle={handleToggle}>
-      Click the summary to change the state.
-    </Details>
-    <Flex vertical gap={8}>
-      <Text>Opened: {() => String(opened.value)}</Text>
-      <Text>Toggle events: {() => String(count.value)}</Text>
-      <Flex as='label' align='center' gap={8}>
-        <Toggle checked={disabled} />
-        Disabled
-      </Flex>
-    </Flex>
-  </Flex>
+  <Details summary='Track changes' onToggle={handleToggle}>
+    Click the summary to change the state.
+  </Details>
 )
 ```
 
@@ -161,8 +142,8 @@ The default styles of `<Details>` come from the theme and are configured with en
 | `RD_THEME_DETAILS__ROOT` | Class name(s) of the root `<details>` element, always applied |
 | `RD_THEME_DETAILS__SUMMARY` | Class name(s) of the `<summary>` element, always applied |
 
-The disclosure arrow is the [\<Arrow>](/ui/arrow) component: it points right while the block is closed and down while it is open, and follows the Arrow theme.
-The default `<Details>` theme styles the summary layout, sizes the arrow and animates opening and closing.
+The summary includes the [\<Arrow>](/ui/arrow) component, so the arrow follows the Arrow theme.
+The default `<Details>` theme styles the summary layout, handles the arrow in the open and closed states and animates opening and closing.
 A custom theme can replace both.
 
 ### Replacing the component
