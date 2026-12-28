@@ -21,7 +21,6 @@ const flexStyles = {
   wrap: import.meta.env?.RD_THEME_FLEX__WRAP,
 }
 
-export type FlexElement = DynamicType
 export type FlexPadding = number | [number, number] | [number, number, number] | [number, number, number, number]
 export type FlexGap = number | [number, number]
 export type FlexBaseAlign = 'normal' | 'stretch' | 'center' | 'start' | 'end' | 'flex-start' | 'flex-end' | 'safe center' | 'unsafe center' | GlobalCSSValue
@@ -68,7 +67,6 @@ export function FlexComponent<T extends DynamicType = 'div'> ({
   vertical,
   wrap,
   style,
-  as: Element = 'div' as T,
   class: className,
   ...props
 }: FlexProps<T>) {
@@ -84,7 +82,6 @@ export function FlexComponent<T extends DynamicType = 'div'> ({
   return (
     <Dynamic<T>
       {...props as DynamicProps<T>}
-      as={Element}
       class={root}
       style={{
         'justify-content': injectAsIs(justify),

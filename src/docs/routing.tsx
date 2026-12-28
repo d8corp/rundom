@@ -96,6 +96,11 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'grid',
+            component: lazy(() => import('./pages/ui/GridPage')),
+          },
+          {
+            index: true,
             path: 'text',
             component: lazy(() => import('./pages/ui/TextPage')),
           },
