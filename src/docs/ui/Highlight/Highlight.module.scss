@@ -1,3 +1,5 @@
+@use 'src/docs/styles/colors' as *;
+
 .root {
   margin-bottom: 32px;
   font-size: 14px;
@@ -9,15 +11,15 @@
   top: calc(var(--header-size) - 2px);
   padding-top: 10px;
   margin-bottom: 56px;
-  color: #a9b7c6;
+  color: $color-text-dim;
   z-index: 1;
 }
 
 .title {
   font-size: 18px;
-  color: var(--rd__root_color-muted);
-  border: 1px solid var(--rd--secondary-border);
-  background: light-dark(var(--rd-color-bg-elevated), var(--rd-color-bg-surface));
+  color: $color-text-muted;
+  border: 1px solid light-dark(#{$color-neutral-90}, #{$color-neutral-40});
+  background: light-dark(#{$color-neutral-95}, #{$color-neutral-25});
   border-radius: 16px 16px 0 0;
   height: 48px;
 }
@@ -28,9 +30,9 @@
 
 .code {
   padding: 20px;
-  border: 1px solid var(--rd--secondary-border);
+  border: 1px solid light-dark(#{$color-neutral-90}, #{$color-neutral-40});
   border-top: none;
-  background: light-dark(var(--rd-color-bg-contrast), var(--rd-color-bg-deep));
+  background: light-dark(#{$color-neutral-100}, #{$color-neutral-10});
   border-radius: 0 0 16px 16px;
   margin-top: -56px;
 }
@@ -56,11 +58,11 @@
   line-height: 1em;
 
   &:hover {
-    color: var(--rd__primary_background-hover);
+    color: $color-text;
   }
 }
 
 .selected {
-  color: var(--rd__primary_background);
-  border-bottom-color: var(--rd__primary_background);
+  color: $color-primary;
+  border-bottom-color: $color-primary;
 }

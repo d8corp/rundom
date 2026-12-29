@@ -981,55 +981,103 @@ button {
 }
 
 .table {
+  --table-radius: 10px;
   --table-font-size: .875rem;
   --table-header-font-size: .75rem;
-  --table-cell-padding: 8px 12px;
-  --table-header-cell-padding: 8px 12px;
+  --table-cell-padding: 10px 14px;
+  --table-header-cell-padding: 10px 14px;
+  --table-background: light-dark(#fff, #{$color-neutral-10});
+  --table-header-background: light-dark(#{$color-neutral-95}, #{$color-neutral-25});
+  --table-border-color: light-dark(#{$color-neutral-90}, #{$color-neutral-40});
+  --table-row-background-hover: light-dark(#{$color-neutral-95}, #{$color-neutral-30});
 
   width: 100%;
-  border-collapse: collapse;
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--table-radius);
+  border-collapse: separate;
   border-spacing: 0;
+  background-color: var(--table-background);
   color: $color-text;
   font-size: var(--table-font-size);
   line-height: 1.5;
   text-align: left;
 
   &_s {
+    --table-radius: 8px;
     --table-font-size: .75rem;
     --table-header-font-size: .6875rem;
-    --table-cell-padding: 4px 8px;
-    --table-header-cell-padding: 4px 8px;
+    --table-cell-padding: 6px 10px;
+    --table-header-cell-padding: 6px 10px;
   }
 
   &_m {
+    --table-radius: 10px;
     --table-font-size: .875rem;
     --table-header-font-size: .75rem;
-    --table-cell-padding: 8px 12px;
-    --table-header-cell-padding: 8px 12px;
+    --table-cell-padding: 10px 14px;
+    --table-header-cell-padding: 10px 14px;
   }
 
   &_l {
+    --table-radius: 12px;
     --table-font-size: 1rem;
     --table-header-font-size: .875rem;
-    --table-cell-padding: 12px 16px;
-    --table-header-cell-padding: 12px 16px;
+    --table-cell-padding: 14px 18px;
+    --table-header-cell-padding: 14px 18px;
+  }
+
+  & > thead > .table-row > .table-header-cell:first-child {
+    border-top-left-radius: calc(var(--table-radius) - 1px);
+  }
+
+  & > thead > .table-row > .table-header-cell:last-child {
+    border-top-right-radius: calc(var(--table-radius) - 1px);
+  }
+
+  &:has(> tbody:empty) > thead > .table-row > .table-header-cell:first-child {
+    border-bottom-left-radius: calc(var(--table-radius) - 1px);
+  }
+
+  &:has(> tbody:empty) > thead > .table-row > .table-header-cell:last-child {
+    border-bottom-right-radius: calc(var(--table-radius) - 1px);
+  }
+
+  & > tbody > .table-row:last-child > .table-cell:first-child {
+    border-bottom-left-radius: calc(var(--table-radius) - 1px);
+  }
+
+  & > tbody > .table-row:last-child > .table-cell:last-child {
+    border-bottom-right-radius: calc(var(--table-radius) - 1px);
   }
 }
 
 .table-row {
-  border-bottom: $border;
+  &:last-child > .table-cell {
+    border-bottom: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover > .table-cell {
+      background-color: var(--table-row-background-hover, light-dark(#{$color-neutral-95}, #{$color-neutral-30}));
+    }
+  }
 }
 
 .table-cell {
-  padding: var(--table-cell-padding, 8px 12px);
+  padding: var(--table-cell-padding, 10px 14px);
+  border-bottom: 1px solid var(--table-border-color, light-dark(#{$color-neutral-90}, #{$color-neutral-40}));
   vertical-align: middle;
+  @include transition(background-color .2s);
 }
 
 .table-header-cell {
-  padding: var(--table-header-cell-padding, 8px 12px);
+  padding: var(--table-header-cell-padding, 10px 14px);
+  border-bottom: 1px solid var(--table-border-color, light-dark(#{$color-neutral-90}, #{$color-neutral-40}));
+  background-color: var(--table-header-background, light-dark(#{$color-neutral-95}, #{$color-neutral-25}));
   color: $color-text-muted;
   font-size: var(--table-header-font-size, .75rem);
   font-weight: 600;
+  letter-spacing: .02em;
   line-height: 1.4;
   text-align: left;
   vertical-align: middle;
@@ -1200,18 +1248,18 @@ button {
 
     tr:hover {
       & > td {
-        background: light-dark(var(--rd-color-bg-hover), var(--rd-color-bg-contrast));
+        background: light-dark(#{$color-neutral-95}, #{$color-neutral-30});
       }
     }
 
     th {
-      background: light-dark(#7C3AED1F, #8B5CF61F);
+      background: light-dark(#{$color-neutral-95}, #{$color-neutral-25});
       font-weight: 900;
       text-align: left;
       padding: 12px 18px;
       font-size: 14px;
       letter-spacing: 0.02em;
-      color: var(--rd__primary_background_hover);
+      color: $color-text-muted;
       position: relative;
 
       &:first-child:before {
@@ -1226,7 +1274,7 @@ button {
     td {
       padding: 4px 12px;
       vertical-align: top;
-      background: var(--rd-color-bg-elevated);
+      background: light-dark(#{$color-neutral-100}, #{$color-neutral-10});
       transition: background-color .2s;
       position: relative;
 
