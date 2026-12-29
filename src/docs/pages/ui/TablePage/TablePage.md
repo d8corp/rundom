@@ -88,52 +88,6 @@ rundom(
 )
 ```
 
-## Columns key
----
-
-`columnsKey` tells the internal [\<For>](/for) how to identify each column. Pass a field name such as `'id'` or a function that receives the column item. With object columns, this keeps columns stable when the iterable is replaced by new instances that carry the same key:
-
-```tsx
-//! View
-//> columnsKey
-//! Code
-import {
-  rundom,
-  Table,
-  TableCell,
-  TableHeaderCell,
-} from 'rundom'
-
-const columns = [
-  { id: 'name', title: 'Name' },
-  { id: 'role', title: 'Role' },
-] as const
-
-const rows = [
-  { id: '1', name: 'Alice', role: 'Admin' },
-  { id: '2', name: 'Bob', role: 'Editor' },
-]
-
-rundom(
-  <Table
-    columns={columns}
-    columnsKey='id'
-    rows={rows}
-    rowsKey='id'
-    renderHeaderCell={({ props, column }) => (
-      <TableHeaderCell {...props}>
-        {column.title}
-      </TableHeaderCell>
-    )}
-    renderCell={({ props, row, columnKey }) => (
-      <TableCell {...props}>
-        {row[columnKey]}
-      </TableCell>
-    )}
-  />
-)
-```
-
 ## Rows key
 ---
 
@@ -159,34 +113,74 @@ rundom(
 
 Without `rowsKey`, rows are compared by reference, so pass `rowsKey` when rows come from external updates.
 
-## Size
+## Columns key
 ---
 
-The `size` prop changes the table typography and cell spacing. It accepts `'s'`, `'m'` (default), and `'l'`:
+`columnsKey` tells the internal [\<For>](/for) how to identify each column. Pass a field name such as `'id'` or a function that receives the column item. With object columns, this keeps columns stable when the iterable is replaced by new instances that carry the same key:
 
 ```tsx
 //! View
-//> size
+//> columnsKey
 //! Code
-import { rundom, Flex, Table } from 'rundom'
-
-const rows = [
-  { name: 'Alice', role: 'Admin' },
-  { name: 'Bob', role: 'Editor' },
-]
+import {
+  rundom,
+  Table,
+  TableCell,
+  TableHeaderCell,
+} from 'rundom'
 
 rundom(
-  <Flex vertical gap={12}>
-    {(['s', 'm', 'l'] as const).map(size => (
-      <Table
-        columns={['name', 'role']}
-        rows={rows}
-        size={size}
-      />
-    ))}
-  </Flex>
+  <Table
+    rows={[
+      { name: 'Alice', role: 'Admin' },
+      { name: 'Bob', role: 'Editor' },
+    ]}
+    columns={[
+      { id: 'name', title: 'Name' },
+      { id: 'role', title: 'Role' },
+    ] as const}
+    columnsKey='id'
+  />
 )
 ```
+
+## Render header cell
+---
+
+Pass `renderHeaderCell` to replace the default header cell renderer. It receives `{ props, column, columnIndex, columnKey }`; spread `props` into `<TableHeaderCell>` and render the column title or any custom content:
+
+```tsx
+//! View
+//> renderHeaderCell
+//! Code
+import {
+  rundom,
+  Table,
+  TableHeaderCell,
+} from 'rundom'
+
+rundom(
+  <Table
+    rows={[
+      { name: 'Alice', role: 'Admin' },
+      { name: 'Bob', role: 'Editor' },
+    ]}
+    columns={[
+      { id: 'name', title: 'Name' },
+      { id: 'role', title: 'Role' },
+    ] as const}
+    columnsKey='id'
+    renderHeaderCell={({ props, column }) => (
+      <TableHeaderCell {...props}>
+        {column.title}
+      </TableHeaderCell>
+    )}
+  />
+)
+```
+
+Like the cell renderer, this callback is reactive: update the columns iterable and the header cells update in place.
+`column` is a plain value for static columns and a reactive slot for reactive ones. See [Typing](#typing) for when TypeScript requires `renderHeaderCell`.
 
 ## Render cell
 ---
@@ -219,40 +213,6 @@ The renderer params are `{ props, row, rowIndex, rowKey, column, columnIndex, co
 `props` contains the default content and is ready for `<TableCell>`.
 `row` and `column` are plain values for static collections and reactive slots for reactive ones, so read them with `use` or inside a reactive expression to track updates.
 The renderer is reactive: updating `rows` or `columns` updates the cells in place. See [Typing](#typing) for when TypeScript requires `renderCell`.
-
-## Render header cell
----
-
-Pass `renderHeaderCell` to replace the default header cell renderer. It receives `{ props, column, columnIndex, columnKey }`; spread `props` into `<TableHeaderCell>` and render the column title or any custom content:
-
-```tsx
-//! View
-//> renderHeaderCell
-//! Code
-import {
-  rundom,
-  Table,
-  TableHeaderCell,
-} from 'rundom'
-
-rundom(
-  <Table
-    columns={['name', 'role']}
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
-    renderHeaderCell={({ props, column }) => (
-      <TableHeaderCell {...props}>
-        {column.toUpperCase()}
-      </TableHeaderCell>
-    )}
-  />
-)
-```
-
-Like the cell renderer, this callback is reactive: update the columns iterable and the header cells update in place.
-`column` is a plain value for static columns and a reactive slot for reactive ones. See [Typing](#typing) for when TypeScript requires `renderHeaderCell`.
 
 ## Render row
 ---
@@ -289,6 +249,35 @@ rundom(
 
 Spread `props` into `<TableRow>` to keep the default cells and add attributes or handlers for the row. Just like the other renderers, `row` and `rowIndex` are plain values for static collections and reactive slots for reactive ones.
 
+## Size
+---
+
+The `size` prop changes the table typography and cell spacing. It accepts `'s'`, `'m'` (default), and `'l'`:
+
+```tsx
+//! View
+//> size
+//! Code
+import { rundom, Flex, Table } from 'rundom'
+
+const rows = [
+  { name: 'Alice', role: 'Admin' },
+  { name: 'Bob', role: 'Editor' },
+]
+
+rundom(
+  <Flex vertical gap={12}>
+    {(['s', 'm', 'l'] as const).map(size => (
+      <Table
+        columns={['name', 'role']}
+        rows={rows}
+        size={size}
+      />
+    ))}
+  </Flex>
+)
+```
+
 ## Header props
 ---
 
@@ -308,8 +297,7 @@ rundom(
       { name: 'Bob', role: 'Editor' },
     ]}
     headerProps={{
-      class: 'users-header',
-      style: { 'background-color': '#f4f4f5' },
+      style: { height: '50px' },
     }}
   />
 )
