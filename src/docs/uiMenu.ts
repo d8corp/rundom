@@ -79,6 +79,18 @@ export const uiMenu: MenuItem[] = [
         children: '<Table>',
       },
       {
+        href: '/ui/table-row',
+        children: '<TableRow>',
+      },
+      {
+        href: '/ui/table-cell',
+        children: '<TableCell>',
+      },
+      {
+        href: '/ui/table-header-cell',
+        children: '<TableHeaderCell>',
+      },
+      {
         href: '/ui/box',
         children: '<Box>',
       },
