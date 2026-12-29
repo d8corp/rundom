@@ -28,9 +28,6 @@ import {
   Select,
   Spin,
   Table,
-  TableCell,
-  TableHeaderCell,
-  TableRow,
   TerminalIcon,
   Text,
   Textarea,
@@ -232,66 +229,6 @@ export default function ComponentsPage () {
               rows={[{ Name: 'Alice', Role: 'Admin' }]}
               style={{ width: '150px' }}
             />
-          ),
-        },
-        {
-          title: 'TableRow',
-          href: '/ui/table-row',
-          description: 'Renders a row of a table on the native tr element.',
-          keywords: 'table row tr cells layout',
-          preview: (
-            <table style={{ width: '150px' }}>
-              <tbody>
-                <TableRow>
-                  <TableCell>Alice</TableCell>
-                  <TableCell>Admin</TableCell>
-                </TableRow>
-              </tbody>
-            </table>
-          ),
-        },
-        {
-          title: 'TableCell',
-          href: '/ui/table-cell',
-          description: 'Renders a body cell of a table on the native td element.',
-          keywords: 'table cell td data body',
-          preview: (
-            <table style={{ width: '150px' }}>
-              <thead>
-                <TableRow>
-                  <TableHeaderCell>Name</TableHeaderCell>
-                  <TableHeaderCell>Role</TableHeaderCell>
-                </TableRow>
-              </thead>
-              <tbody>
-                <TableRow>
-                  <TableCell>Alice</TableCell>
-                  <TableCell>Admin</TableCell>
-                </TableRow>
-              </tbody>
-            </table>
-          ),
-        },
-        {
-          title: 'TableHeaderCell',
-          href: '/ui/table-header-cell',
-          description: 'Renders a header cell of a table on the native th element.',
-          keywords: 'table header cell th title column',
-          preview: (
-            <table style={{ width: '150px' }}>
-              <thead>
-                <TableRow>
-                  <TableHeaderCell>Name</TableHeaderCell>
-                  <TableHeaderCell>Role</TableHeaderCell>
-                </TableRow>
-              </thead>
-              <tbody>
-                <TableRow>
-                  <TableCell>Alice</TableCell>
-                  <TableCell>Admin</TableCell>
-                </TableRow>
-              </tbody>
-            </table>
           ),
         },
       ],
