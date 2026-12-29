@@ -9,7 +9,6 @@ import {
   TableHeaderCell,
   TableRow,
 } from '../../../../ui'
-import { use } from '../../../../utils'
 import { MarkdownTemplate } from '../../../templates'
 import description from './TablePage.md'
 
@@ -31,7 +30,7 @@ export default function TablePage () {
   const columns = [
     { id: 'name', title: 'Name' },
     { id: 'role', title: 'Role' },
-  ]
+  ] as const
 
   const data = [
     { id: '1', name: 'Alice', role: 'Admin' },
@@ -66,18 +65,17 @@ export default function TablePage () {
         columnsKey='id'
         data={data}
         key='id'
-        renderHeaderCell={({ props, column }) => (
-          <TableHeaderCell {...props}>
-            {use(column).title}
-          </TableHeaderCell>
-        )}
-      >
-        {({ props, row, column }) => (
+        renderCell={({ props, row, column }) => (
           <TableCell {...props}>
-            {(use(row) as Record<string, string>)[use(column).id]}
+            {row[column.id]}
           </TableCell>
         )}
-      </Table>
+        renderHeaderCell={({ props, column }) => (
+          <TableHeaderCell {...props}>
+            {column.title}
+          </TableHeaderCell>
+        )}
+      />
     ),
     key: (
       <Table
@@ -91,18 +89,17 @@ export default function TablePage () {
     ),
     children: (
       <Table
-        columns={['name', 'role']}
+        columns={['name', 'role'] as const}
+        renderCell={({ props, row, column }) => (
+          <TableCell {...props}>
+            {row[column].toUpperCase()}
+          </TableCell>
+        )}
         data={[
           { name: 'Alice', role: 'Admin' },
           { name: 'Bob', role: 'Editor' },
         ]}
-      >
-        {({ props, row, column }) => (
-          <TableCell {...props}>
-            {String((use(row) as Record<string, string>)[use(column) as string]).toUpperCase()}
-          </TableCell>
-        )}
-      </Table>
+      />
     ),
     renderHeaderCell: (
       <Table
@@ -113,7 +110,7 @@ export default function TablePage () {
         ]}
         renderHeaderCell={({ props, column }) => (
           <TableHeaderCell {...props}>
-            {String(use(column)).toUpperCase()}
+            {column.toUpperCase()}
           </TableHeaderCell>
         )}
       />
