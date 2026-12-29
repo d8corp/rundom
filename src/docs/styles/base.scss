@@ -325,9 +325,3 @@ td {
     }
   }
 }
-
-@property --rd-position {
-  syntax: '*';
-  initial-value: relative;
-  inherits: false;
-}
