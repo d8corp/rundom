@@ -979,13 +979,39 @@ button {
 }
 
 .table {
+  --table-font-size: .875rem;
+  --table-header-font-size: .75rem;
+  --table-cell-padding: 8px 12px;
+  --table-header-cell-padding: 8px 12px;
+
   width: 100%;
   border-collapse: collapse;
   border-spacing: 0;
   color: $color-text;
-  font-size: .875rem;
+  font-size: var(--table-font-size);
   line-height: 1.5;
   text-align: left;
+
+  &_s {
+    --table-font-size: .75rem;
+    --table-header-font-size: .6875rem;
+    --table-cell-padding: 4px 8px;
+    --table-header-cell-padding: 4px 8px;
+  }
+
+  &_m {
+    --table-font-size: .875rem;
+    --table-header-font-size: .75rem;
+    --table-cell-padding: 8px 12px;
+    --table-header-cell-padding: 8px 12px;
+  }
+
+  &_l {
+    --table-font-size: 1rem;
+    --table-header-font-size: .875rem;
+    --table-cell-padding: 12px 16px;
+    --table-header-cell-padding: 12px 16px;
+  }
 }
 
 .table-row {
@@ -993,14 +1019,14 @@ button {
 }
 
 .table-cell {
-  padding: 8px 12px;
+  padding: var(--table-cell-padding, 8px 12px);
   vertical-align: middle;
 }
 
 .table-header-cell {
-  padding: 8px 12px;
+  padding: var(--table-header-cell-padding, 8px 12px);
   color: $color-text-muted;
-  font-size: .75rem;
+  font-size: var(--table-header-font-size, .75rem);
   font-weight: 600;
   line-height: 1.4;
   text-align: left;

@@ -32,7 +32,7 @@ export default function TablePage () {
     { id: 'role', title: 'Role' },
   ] as const
 
-  const data = [
+  const tableRows = [
     { id: '1', name: 'Alice', role: 'Admin' },
     { id: '2', name: 'Bob', role: 'Editor' },
   ]
@@ -47,7 +47,7 @@ export default function TablePage () {
         ]}
       />
     ),
-    data: (
+    rows: (
       <Flex vertical gap={8} align='start'>
         <Table
           columns={['name', 'role']}
@@ -63,7 +63,7 @@ export default function TablePage () {
       <Table
         columns={columns}
         columnsKey='id'
-        rows={data}
+        rows={tableRows}
         rowsKey='id'
         renderCell={({ props, row, columnKey }) => (
           <TableCell {...props}>
@@ -77,7 +77,7 @@ export default function TablePage () {
         )}
       />
     ),
-    key: (
+    rowsKey: (
       <Table
         columns={['name', 'role']}
         rows={[
@@ -86,6 +86,20 @@ export default function TablePage () {
         ]}
         rowsKey='id'
       />
+    ),
+    size: (
+      <Flex vertical gap={12}>
+        {(['s', 'm', 'l'] as const).map(size => (
+          <Table
+            columns={['name', 'role']}
+            rows={[
+              { name: 'Alice', role: 'Admin' },
+              { name: 'Bob', role: 'Editor' },
+            ]}
+            size={size}
+          />
+        ))}
+      </Flex>
     ),
     renderCell: (
       <Table
@@ -112,6 +126,81 @@ export default function TablePage () {
           <TableHeaderCell {...props}>
             {column.toUpperCase()}
           </TableHeaderCell>
+        )}
+      />
+    ),
+    renderRow: (
+      <Table
+        columns={['name', 'role']}
+        rows={[
+          { id: '1', name: 'Alice', role: 'Admin' },
+          { id: '2', name: 'Bob', role: 'Editor' },
+        ]}
+        rowsKey='id'
+        renderRow={({ props, row }) => (
+          <TableRow
+            {...props}
+            style={{
+              'font-weight': row.role === 'Admin'
+                ? 'bold'
+                : undefined,
+            }}
+          />
+        )}
+      />
+    ),
+    headerProps: (
+      <Table
+        columns={['name', 'role']}
+        rows={[
+          { name: 'Alice', role: 'Admin' },
+          { name: 'Bob', role: 'Editor' },
+        ]}
+        headerProps={{
+          class: 'users-header',
+          style: { 'background-color': '#f4f4f5' },
+        }}
+      />
+    ),
+    bodyProps: (
+      <Table
+        columns={['name', 'role']}
+        rows={[
+          { name: 'Alice', role: 'Admin' },
+          { name: 'Bob', role: 'Editor' },
+        ]}
+        bodyProps={{
+          class: 'users-body',
+          style: { 'background-color': '#fafafa' },
+        }}
+      />
+    ),
+    headerRowProps: (
+      <Table
+        columns={['name', 'role']}
+        rows={[
+          { name: 'Alice', role: 'Admin' },
+          { name: 'Bob', role: 'Editor' },
+        ]}
+        headerRowProps={{
+          class: 'users-header-row',
+          style: { 'font-style': 'italic' },
+        }}
+      />
+    ),
+    typing: (
+      <Table
+        columns={['name', 'role'] as const}
+        rows={[
+          { userName: 'Alice', role: 'Admin' },
+          { userName: 'Bob', role: 'Editor' },
+        ]}
+        renderCell={({ props, row, columnKey }) => (
+          <TableCell {...props}>
+            {columnKey === 'name'
+              ? row.userName
+              : row.role}
+          </TableCell>
         )}
       />
     ),

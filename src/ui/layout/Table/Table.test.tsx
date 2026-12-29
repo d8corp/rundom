@@ -98,6 +98,52 @@ describe('Table', () => {
     expect(cells.map(cell => cell.dataset.column)).toEqual(['name', 'role', 'name', 'role'])
   })
 
+  it('forwards headerProps to the thead element', () => {
+    rundom(
+      <Table
+        columns={['name']}
+        headerProps={{
+          class: 'table-header',
+          'data-caption': 'Users',
+        }}
+        rows={[{ name: 'Alice' }]}
+      />,
+    )
+
+    const thead = document.querySelector('thead')!
+
+    expect(thead.className).toBe('table-header')
+    expect(thead.getAttribute('data-caption')).toBe('Users')
+  })
+
+  it('supports a custom row renderer', () => {
+    rundom(
+      <Table
+        columns={['name', 'role']}
+        rows={[
+          { id: 'a', name: 'Alice', role: 'Admin' },
+          { id: 'b', name: 'Bob', role: 'User' },
+        ]}
+        rowsKey='id'
+        renderRow={({ props, row, rowIndex, rowKey }) => (
+          <TableRow
+            {...props}
+            class={`row-${rowIndex}`}
+            data-row={String(rowKey)}
+            data-role={row.role}
+          />
+        )}
+      />,
+    )
+
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('tbody tr'))
+
+    expect(rows.map(row => row.className)).toEqual(['row-0', 'row-1'])
+    expect(rows.map(row => row.dataset.row)).toEqual(['a', 'b'])
+    expect(rows.map(row => row.dataset.role)).toEqual(['Admin', 'User'])
+    expect(rows.map(row => row.textContent)).toEqual(['AliceAdmin', 'BobUser'])
+  })
+
   it('updates rows when reactive data changes', async () => {
     const data = new Slot(() => [
       { id: 'a', name: 'Alice', role: 'Admin' },
