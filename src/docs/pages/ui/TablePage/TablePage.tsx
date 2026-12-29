@@ -41,7 +41,7 @@ export default function TablePage () {
     columns: (
       <Table
         columns={['name', 'role']}
-        data={[
+        rows={[
           { name: 'Alice', role: 'Admin' },
           { name: 'Bob', role: 'Editor' },
         ]}
@@ -51,8 +51,8 @@ export default function TablePage () {
       <Flex vertical gap={8} align='start'>
         <Table
           columns={['name', 'role']}
-          data={rows}
-          key='id'
+          rows={rows}
+          rowsKey='id'
         />
         <Button size='s' onclick={addRow}>
           Add row
@@ -63,11 +63,11 @@ export default function TablePage () {
       <Table
         columns={columns}
         columnsKey='id'
-        data={data}
-        key='id'
-        renderCell={({ props, row, column }) => (
+        rows={data}
+        rowsKey='id'
+        renderCell={({ props, row, columnKey }) => (
           <TableCell {...props}>
-            {row[column.id]}
+            {row[columnKey]}
           </TableCell>
         )}
         renderHeaderCell={({ props, column }) => (
@@ -80,22 +80,22 @@ export default function TablePage () {
     key: (
       <Table
         columns={['name', 'role']}
-        data={[
+        rows={[
           { id: '1', name: 'Alice', role: 'Admin' },
           { id: '2', name: 'Bob', role: 'Editor' },
         ]}
-        key='id'
+        rowsKey='id'
       />
     ),
-    children: (
+    renderCell: (
       <Table
-        columns={['name', 'role'] as const}
+        columns={['name', 'role']}
         renderCell={({ props, row, column }) => (
           <TableCell {...props}>
             {row[column].toUpperCase()}
           </TableCell>
         )}
-        data={[
+        rows={[
           { name: 'Alice', role: 'Admin' },
           { name: 'Bob', role: 'Editor' },
         ]}
@@ -104,7 +104,7 @@ export default function TablePage () {
     renderHeaderCell: (
       <Table
         columns={['name', 'role']}
-        data={[
+        rows={[
           { name: 'Alice', role: 'Admin' },
           { name: 'Bob', role: 'Editor' },
         ]}

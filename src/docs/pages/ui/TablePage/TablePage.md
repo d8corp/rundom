@@ -6,10 +6,10 @@ It provides only the base table view: sorting, filtering, pagination, and row se
 | Prop | Type | Description |
 |------|------|-------------|
 | [**children**](#children) | `RenderTableCell<C, D, CK, DK>` | Replaces the default cell renderer |
-| [**columns**](#columns) | `C extends ForOf` | Column items; accepts any static or reactive iterable |
 | [**columnsKey**](#columns-key) | `CK extends ForKey<C>` | Column identity for the internal `<For>`: a field name or a function |
 | [**data**](#data) | `D extends ForOf` | Row items; accepts any static or reactive iterable |
 | [**key**](#key) | `DK extends ForKey<D>` | Row identity for the internal `<For>`: a field name or a function |
+| [**renderCell**](#render-cell) | `C extends ForOf` | Column items; accepts any static or reactive iterable |
 | [**renderHeaderCell**](#render-header-cell) | `RenderTableHeaderCell<C, CK>` | Replaces the default header cell renderer |
 
 In addition to the props listed above, `<Table>` accepts native `<table>` attributes such as `class`, `style`, `id`, and event handlers.
@@ -149,14 +149,14 @@ rundom(
 
 Without `key`, rows are compared by reference, so pass `key` when rows come from external updates.
 
-## Children
+## Render Cell
 ---
 
 Pass a renderer as `children` to replace the default cell renderer, just like [\<Options>](/ui/options). The renderer receives the row, row props, and the current column. Spread `props` into `<TableCell>` to keep the default cell props and add your content:
 
 ```tsx
 //! View
-//> children
+//> renderCell
 //! Code
 import { rundom, Table, TableCell, use } from 'rundom'
 

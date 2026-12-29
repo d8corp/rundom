@@ -22,7 +22,7 @@ describe('Table', () => {
       <Table
         class='users'
         columns={['name', 'role']}
-        data={[
+        rows={[
           { name: 'Alice', role: 'Admin' },
           { name: 'Bob', role: 'User' },
         ]}
@@ -62,15 +62,14 @@ describe('Table', () => {
       <Table
         columns={columns}
         columnsKey='id'
-        data={rows}
-        key='id'
+        rows={rows}
+        rowsKey='id'
         renderHeaderCell={({ props, column }) => (
           <TableHeaderCell {...props} class='header-cell'>
             {`${use(column).title}!`}
           </TableHeaderCell>
         )}
-      >
-        {({ props, row, column, rowKey, columnKey }) => {
+        renderCell={({ props, row, column, rowKey, columnKey }) => {
           const rowValue = use(row) as Record<string, string>
           const columnValue = use(column)
 
@@ -85,7 +84,7 @@ describe('Table', () => {
             </TableCell>
           )
         }}
-      </Table>,
+      />,
     )
 
     const headers = Array.from(document.querySelectorAll('th'))
@@ -108,8 +107,8 @@ describe('Table', () => {
     rundom(
       <Table
         columns={['name', 'role']}
-        data={data}
-        key='id'
+        rows={data}
+        rowsKey='id'
       />,
     )
 
@@ -141,15 +140,14 @@ describe('Table', () => {
       <Table
         columns={columns}
         columnsKey='id'
-        data={data}
-        key='id'
+        rows={data}
+        rowsKey='id'
         renderHeaderCell={({ props, column }) => (
           <TableHeaderCell {...props}>
             {use(column).title}
           </TableHeaderCell>
         )}
-      >
-        {({ props, row, column }) => {
+        renderCell={({ props, row, column }) => {
           const rowValue = use(row) as Record<string, string>
           const columnValue = use(column)
 
@@ -159,7 +157,7 @@ describe('Table', () => {
             </TableCell>
           )
         }}
-      </Table>,
+      />,
     )
 
     expect(Array.from(document.querySelectorAll('th')).map(cell => cell.textContent))

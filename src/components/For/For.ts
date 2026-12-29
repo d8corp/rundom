@@ -55,9 +55,9 @@ export function getForKey<T, K> (value: T, key: K): GetForKey<T, K> {
   }
 }
 
-export type ForOf = ObservableProp<Iterable<any>>
+export type ForOf<T = any> = ObservableProp<Iterable<T>>
 
-export type ForType<O extends ForOf> = O extends ObservableProp<Iterable<infer T>> ? T : never
+export type ForType<O extends ForOf> = O extends ForOf<infer T> ? T : never
 
 export type ForValue<O extends ForOf, K extends ForKey<O> = ForKey<O>> =
   ForKey<O> extends K ? ForType<O> : O extends Iterable<infer T> ? T : Slot<ForType<O>>

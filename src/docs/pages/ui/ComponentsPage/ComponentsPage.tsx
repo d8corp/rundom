@@ -226,7 +226,7 @@ export default function ComponentsPage () {
           preview: (
             <Table
               columns={['Name', 'Role']}
-              data={[{ Name: 'Alice', Role: 'Admin' }]}
+              rows={[{ Name: 'Alice', Role: 'Admin' }]}
               style={{ width: '150px' }}
             />
           ),

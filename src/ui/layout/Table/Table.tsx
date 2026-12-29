@@ -15,7 +15,7 @@ import type {
   GetForKey,
 } from '../../../components'
 import { For } from '../../../components'
-import type { HTMLProps, Merge } from '../../../types'
+import type { HTMLProps, Merge, ObservableProp } from '../../../types'
 import { addUiCSS, inject, injectAll } from '../../../utils'
 
 if (import.meta.env?.RD_THEME_TABLE) {
@@ -26,20 +26,22 @@ export const tableStyles = {
   root: import.meta.env?.RD_THEME_TABLE__ROOT,
 }
 
+export type TableColumn<R extends ForOf = ForOf> = ObservableProp<Iterable<keyof ForType<R>>> | ForOf
+
 export interface TableRenderCellParams<
-  C extends ForOf = ForOf,
-  D extends ForOf = ForOf,
+  R extends ForOf = ForOf,
+  C extends TableColumn<R> = TableColumn<R>,
+  RK extends ForKey<R> = ForKey<R>,
   CK extends ForKey<C> = ForKey<C>,
-  DK extends ForKey<D> = ForKey<D>,
 > {
   /** Props ready to spread into `<TableCell>`. */
   props: TableCellProps
   /** Row item. */
-  row: ForValue<D, DK>
+  row: ForValue<R, RK>
   /** Row index. */
-  rowIndex: ForIndex<D>
+  rowIndex: ForIndex<R>
   /** Row identity produced by `key`. */
-  rowKey: GetForKey<ForType<D>, DK>
+  rowKey: GetForKey<ForType<R>, RK>
   /** Column item. */
   column: ForValue<C, CK>
   /** Column index. */
@@ -64,11 +66,11 @@ export interface TableRenderHeaderCellParams<
 
 /** Cell renderer invoked for every column of every row. */
 export type RenderTableCell<
-  C extends ForOf = ForOf,
-  D extends ForOf = ForOf,
+  R extends ForOf = ForOf,
+  C extends TableColumn<R> = TableColumn<R>,
+  RK extends ForKey<R> = ForKey<R>,
   CK extends ForKey<C> = ForKey<C>,
-  DK extends ForKey<D> = ForKey<D>,
-> = (params: TableRenderCellParams<C, D, CK, DK>) => JSX.Element
+> = (params: TableRenderCellParams<R, C, RK, CK>) => JSX.Element
 
 /** Header cell renderer invoked for every column. */
 export type RenderTableHeaderCell<
@@ -76,25 +78,40 @@ export type RenderTableHeaderCell<
   CK extends ForKey<C> = ForKey<C>,
 > = (params: TableRenderHeaderCellParams<C, CK>) => JSX.Element
 
-export type TableProps<
-  C extends ForOf = ForOf,
-  D extends ForOf = ForOf,
+export type TablePropsBase<
+  R extends ForOf = ForOf,
+  C extends TableColumn<R> = TableColumn<R>,
+  RK extends ForKey<R> = ForKey<R>,
   CK extends ForKey<C> = ForKey<C>,
-  DK extends ForKey<D> = ForKey<D>,
 > = Merge<Omit<HTMLProps<'table'>, 'children'>, {
-  /** Replaces the default cell renderer. */
-  renderCell?: RenderTableCell<C, D, CK, DK>
   /** Column items. Accepts any iterable and is reactive. */
   columns: C
   /** Field name or function that identifies each column. */
   columnsKey?: CK
   /** Row items. Accepts any iterable and is reactive. */
-  data: D
+  rows: R
   /** Field name or function that identifies each row. */
-  key?: DK
+  rowsKey?: RK
+}>
+
+export type TableProps<
+  R extends ForOf = ForOf,
+  C extends TableColumn<R> = TableColumn<R>,
+  RK extends ForKey<R> = ForKey<R>,
+  CK extends ForKey<C> = ForKey<C>,
+> = TablePropsBase<R, C, RK, CK> & (GetForKey<ForType<C>, CK> extends keyof ForType<R> ? {
+  /** Replaces the default cell renderer. */
+  renderCell?: RenderTableCell<R, C, RK, CK>
+} : {
+  /** Replaces the default cell renderer. */
+  renderCell: RenderTableCell<R, C, RK, CK>
+}) & (GetForKey<ForType<C>, CK> extends string | number ? {
   /** Replaces the default header cell renderer. */
   renderHeaderCell?: RenderTableHeaderCell<C, CK>
-}>
+} : {
+  /** Replaces the default header cell renderer. */
+  renderHeaderCell: RenderTableHeaderCell<C, CK>
+})
 
 export const baseRenderTableCell = ({ props }: TableRenderCellParams) => <TableCell {...props} />
 
@@ -108,20 +125,20 @@ export const baseRenderTableHeaderCell = ({ props }: TableRenderHeaderCellParams
  * so both accept any static or reactive iterable.
  */
 export function TableComponent<
-  C extends ForOf = ForOf,
-  D extends ForOf = ForOf,
+  R extends ForOf = ForOf,
+  C extends TableColumn<R> = TableColumn<R>,
+  RK extends ForKey<R> = ForKey<R>,
   CK extends ForKey<C> = ForKey<C>,
-  DK extends ForKey<D> = ForKey<D>,
 > ({
-  renderCell = baseRenderTableCell as unknown as RenderTableCell<C, D, CK, DK>,
+  renderCell = baseRenderTableCell as unknown as RenderTableCell<R, C, RK, CK>,
   columns,
   columnsKey,
-  data,
-  key,
+  rows,
+  rowsKey,
   renderHeaderCell = baseRenderTableHeaderCell as unknown as RenderTableHeaderCell<C, CK>,
   class: className,
   ...props
-}: TableProps<C, D, CK, DK>) {
+}: TableProps<R, C, RK, CK>) {
   const root = injectAll([tableStyles.root, className], classes)
 
   return (
@@ -141,7 +158,7 @@ export function TableComponent<
         </TableRow>
       </thead>
       <tbody>
-        <For of={data} key={key}>
+        <For of={rows} key={rowsKey}>
           {(row, rowIndex, rowKey) => (
             <TableRow>
               <For of={columns} key={columnsKey}>
