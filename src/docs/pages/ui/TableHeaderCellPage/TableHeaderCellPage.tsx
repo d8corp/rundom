@@ -22,20 +22,22 @@ const rows = [
 export default function TableHeaderCellPage () {
   const examples: HighlightExamples = {
     basic: (
-      <table>
-        <thead>
-          <TableRow>
-            <TableHeaderCell>Name</TableHeaderCell>
-            <TableHeaderCell>Role</TableHeaderCell>
-          </TableRow>
-        </thead>
-        <tbody>
-          <TableRow>
-            <TableCell>Alice</TableCell>
-            <TableCell>Admin</TableCell>
-          </TableRow>
-        </tbody>
-      </table>
+      <Table
+        columns={['name', 'role']}
+        rows={rows}
+      />
+    ),
+    renderHeaderCell: (
+      <Table
+        columns={columns}
+        columnsKey='id'
+        rows={rows}
+        renderHeaderCell={({ props, column }) => (
+          <TableHeaderCell {...props}>
+            {column.title}
+          </TableHeaderCell>
+        )}
+      />
     ),
     headers: (
       <table>
@@ -56,18 +58,6 @@ export default function TableHeaderCellPage () {
           </TableRow>
         </tbody>
       </table>
-    ),
-    renderHeaderCell: (
-      <Table
-        columns={columns}
-        columnsKey='id'
-        rows={rows}
-        renderHeaderCell={({ props, column }) => (
-          <TableHeaderCell {...props}>
-            {column.title}
-          </TableHeaderCell>
-        )}
-      />
     ),
   }
 

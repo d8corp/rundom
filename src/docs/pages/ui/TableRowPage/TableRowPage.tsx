@@ -15,7 +15,7 @@ const rows = [
   { id: '2', name: 'Bob', role: 'Editor' },
 ]
 
-const selectRow = () => message('Row selected')
+const showMessage = () => message('Row selected')
 
 export default function TableRowPage () {
   const examples: HighlightExamples = {
@@ -31,22 +31,6 @@ export default function TableRowPage () {
           <TableRow>
             <TableCell>Alice</TableCell>
             <TableCell>Admin</TableCell>
-          </TableRow>
-        </tbody>
-      </table>
-    ),
-    content: (
-      <table>
-        <tbody>
-          <TableRow>
-            <TableCell>
-              <strong>Alice</strong>
-            </TableCell>
-            <TableCell>Admin</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Bob</TableCell>
-            <TableCell>Editor</TableCell>
           </TableRow>
         </tbody>
       </table>
@@ -69,17 +53,19 @@ export default function TableRowPage () {
       />
     ),
     attributes: (
-      <table>
-        <tbody>
+      <Table
+        columns={['name', 'role']}
+        rows={rows}
+        rowsKey='id'
+        renderRow={({ props, row }) => (
           <TableRow
-            onclick={selectRow}
+            {...props}
+            data-role={row.role}
+            onclick={showMessage}
             style={{ 'font-weight': 'bold' }}
-          >
-            <TableCell>Alice</TableCell>
-            <TableCell>Admin</TableCell>
-          </TableRow>
-        </tbody>
-      </table>
+          />
+        )}
+      />
     ),
   }
 

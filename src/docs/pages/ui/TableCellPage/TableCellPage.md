@@ -1,47 +1,36 @@
 # TableCell
 
 The `<TableCell>` component renders a body cell of a table on the native `<td>` element.
-It is a part of [\<Table>](/ui/table) and can be used inside its renderers or directly inside a native `<table>`.
+It is a part of [\<Table>](/ui/table): the table renders a `<TableCell>` for every body cell and lets you customize it with [Render cell](/ui/table#render-cell).
+You can also render `<TableCell>` directly inside a native `<table>` when you build the markup manually.
 `<TableCell>` has no props of its own and accepts all standard `<td>` element attributes such as `colspan`, `rowspan`, `headers`, `class`, `style`, and event handlers.
 
 ## Basic usage
 ---
 
-Use `<TableCell>` inside a [\<TableRow>](/ui/table-row) for body cells:
+[\<Table>](/ui/table) renders `<TableCell>` for every body cell by default. Each cell displays the matching field of the row:
 
 ```tsx
 //! View
 //> basic
 //! Code
-import {
-  rundom,
-  TableCell,
-  TableHeaderCell,
-  TableRow,
-} from 'rundom'
+import { rundom, Table } from 'rundom'
 
 rundom(
-  <table>
-    <thead>
-      <TableRow>
-        <TableHeaderCell>Name</TableHeaderCell>
-        <TableHeaderCell>Role</TableHeaderCell>
-      </TableRow>
-    </thead>
-    <tbody>
-      <TableRow>
-        <TableCell>Alice</TableCell>
-        <TableCell>Admin</TableCell>
-      </TableRow>
-    </tbody>
-  </table>
+  <Table
+    columns={['name', 'role']}
+    rows={[
+      { name: 'Alice', role: 'Admin' },
+      { name: 'Bob', role: 'Editor' },
+    ]}
+  />
 )
 ```
 
 ## Content
 ---
 
-The cell renders its children as-is, so it can contain text or any JSX:
+Pass `renderCell` to customize the cell content while keeping the default cell props: spread `props` into `<TableCell>` and render text or any JSX:
 
 ```tsx
 //! View
@@ -49,31 +38,36 @@ The cell renders its children as-is, so it can contain text or any JSX:
 //! Code
 import {
   rundom,
+  Table,
   TableCell,
-  TableRow,
   Text,
 } from 'rundom'
 
+const rows = [
+  { name: 'Alice', role: 'Admin' },
+  { name: 'Bob', role: 'Editor' },
+]
+
 rundom(
-  <table>
-    <tbody>
-      <TableRow>
-        <TableCell>
-          <strong>Alice</strong>
-        </TableCell>
-        <TableCell>
-          <Text color='success'>Admin</Text>
-        </TableCell>
-      </TableRow>
-    </tbody>
-  </table>
+  <Table
+    columns={['name', 'role']}
+    rows={rows}
+    renderCell={({ props, row, column }) => (
+      <TableCell {...props}>
+        {column === 'role'
+          ? <Text color='success'>{row.role}</Text>
+          : <strong>{row.name}</strong>}
+      </TableCell>
+    )}
+  />
 )
 ```
 
 ## Spans
 ---
 
-Native `colspan` and `rowspan` merge cells across columns and rows:
+Native `colspan` and `rowspan` merge cells across columns and rows.
+Use the components directly inside a native `<table>` when you need this markup:
 
 ```tsx
 //! View
@@ -103,35 +97,6 @@ rundom(
       </TableRow>
     </tbody>
   </table>
-)
-```
-
-## In Table
----
-
-[\<Table>](/ui/table) renders `<TableCell>` for every body cell by default. Pass `renderCell` to customize it while keeping the default props: spread `props` into `<TableCell>` and render your content:
-
-```tsx
-//! View
-//> renderCell
-//! Code
-import { rundom, Table, TableCell } from 'rundom'
-
-const rows = [
-  { name: 'Alice', role: 'Admin' },
-  { name: 'Bob', role: 'Editor' },
-]
-
-rundom(
-  <Table
-    columns={['name', 'role']}
-    rows={rows}
-    renderCell={({ props, row, column }) => (
-      <TableCell {...props}>
-        {row[column].toUpperCase()}
-      </TableCell>
-    )}
-  />
 )
 ```
 

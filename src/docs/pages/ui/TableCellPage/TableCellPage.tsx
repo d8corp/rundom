@@ -18,34 +18,23 @@ const rows = [
 export default function TableCellPage () {
   const examples: HighlightExamples = {
     basic: (
-      <table>
-        <thead>
-          <TableRow>
-            <TableHeaderCell>Name</TableHeaderCell>
-            <TableHeaderCell>Role</TableHeaderCell>
-          </TableRow>
-        </thead>
-        <tbody>
-          <TableRow>
-            <TableCell>Alice</TableCell>
-            <TableCell>Admin</TableCell>
-          </TableRow>
-        </tbody>
-      </table>
+      <Table
+        columns={['name', 'role']}
+        rows={rows}
+      />
     ),
     content: (
-      <table>
-        <tbody>
-          <TableRow>
-            <TableCell>
-              <strong>Alice</strong>
-            </TableCell>
-            <TableCell>
-              <Text color='success'>Admin</Text>
-            </TableCell>
-          </TableRow>
-        </tbody>
-      </table>
+      <Table
+        columns={['name', 'role']}
+        rows={rows}
+        renderCell={({ props, row, column }) => (
+          <TableCell {...props}>
+            {column === 'role'
+              ? <Text color='success'>{row.role}</Text>
+              : <strong>{row.name}</strong>}
+          </TableCell>
+        )}
+      />
     ),
     spans: (
       <table>
@@ -64,17 +53,6 @@ export default function TableCellPage () {
           </TableRow>
         </tbody>
       </table>
-    ),
-    renderCell: (
-      <Table
-        columns={['name', 'role']}
-        rows={rows}
-        renderCell={({ props, row, column }) => (
-          <TableCell {...props}>
-            {row[column].toUpperCase()}
-          </TableCell>
-        )}
-      />
     ),
   }
 
