@@ -75,6 +75,10 @@ export const uiMenu: MenuItem[] = [
         children: '<Grid>',
       },
       {
+        href: '/ui/grid-item',
+        children: '<GridItem>',
+      },
+      {
         href: '/ui/table',
         children: '<Table>',
       },
