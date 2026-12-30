@@ -1,37 +1,6 @@
 # Table
 
-The `<Table>` component renders tabular data from `columns` and `rows` using native table elements.
-It provides only the base table view: sorting, filtering, pagination, and row selection stay outside the component. Empty `rows` render the header row without body rows.
-
-| Prop | Type | Description |
-|------|------|-------------|
-| [**columns**](#columns) | `C extends TableColumn<R>` | Column items; accepts any static or reactive iterable |
-| [**columnsKey**](#columns-key) | `CK extends ForKey<C>` | Column identity for the internal `<For>`: a field name or a function |
-| [**renderCell**](#render-cell) | `RenderTableCell<R, C, RK, CK>` | Replaces the default cell renderer |
-| [**renderHeaderCell**](#render-header-cell) | `RenderTableHeaderCell<C, CK>` | Replaces the default header cell renderer |
-| [**renderRow**](#render-row) | `RenderTableRow<R, RK>` | Replaces the default row renderer |
-| [**rows**](#rows) | `R extends ForOf` | Row items; accepts any static or reactive iterable |
-| [**rowsKey**](#rows-key) | `RK extends ForKey<R>` | Row identity for the internal `<For>`: a field name or a function |
-| [**size**](#size) | `ObservableProp<SMLSize>` | Table size: `'s'`, `'m'` (default), or `'l'` |
-| [**bodyProps**](#body-props) | `Omit<HTMLProps<'tbody'>, 'children'>` | Extra props forwarded to the internal `<tbody>` |
-| [**headerProps**](#header-props) | `Omit<HTMLProps<'thead'>, 'children'>` | Extra props forwarded to the internal `<thead>` |
-| [**headerRowProps**](#header-row-props) | `TableRowProps` | Extra props forwarded to the internal header `<TableRow>` |
-
-In addition to the props listed above, `<Table>` accepts native `<table>` attributes such as `class`, `style`, `id`, and event handlers.
-It renders native `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` elements without wrapper elements.
-[\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell) are standalone wrappers around `<tr>`, `<td>`, and `<th>`; they accept the native attributes of those elements.
-
-Keep row and column items as plain data and put functions and renderers in the component props (`columnsKey`, `rowsKey`, `renderCell`, `renderHeaderCell`, `renderRow`).
-
-## Columns
----
-
-`columns` is any iterable of column items, static or reactive. Columns have no required structure: a column can be a property name, an object, or any other value. By default:
-
-- a header cell renders the column key as text;
-- a body cell renders the row field named by the column key.
-
-The default body cell supports string keys only. The cell is empty when the key is not a string, the row has no such field, or the value is `null` or `undefined`. Use [Render cell](#render-cell) for such data:
+`<Table>` renders tabular data with native HTML table elements. You provide a collection of columns and rows; the component creates the table structure and keeps it in sync with static or reactive data.
 
 ```tsx
 //! Code
@@ -47,16 +16,160 @@ rundom(
   />
 )
 //! View
-//> columns
+//> basic
+//! HTML
+<table class="rd_table rd_table_m">
+  <thead>
+    <tr class="rd_table-row">
+      <th class="rd_table-header-cell">name</th>
+      <th class="rd_table-header-cell">role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="rd_table-row">
+      <td class="rd_table-cell">Alice</td>
+      <td class="rd_table-cell">Admin</td>
+    </tr>
+    <tr class="rd_table-row">
+      <td class="rd_table-cell">Bob</td>
+      <td class="rd_table-cell">Editor</td>
+    </tr>
+  </tbody>
+</table>
 ```
 
-Use [Columns key](#columns-key) when columns are objects, and [Render header cell](#render-header-cell), [Render cell](#render-cell), or [Render row](#render-row) for custom content.
-`columns` is an `ObservableProp`, so a plain iterable, a getter, or a `Slot` works; updates are reconciled by the internal [\<For>](/for).
+```html Hello World!
+<div>Hello World!</div>
+```
+
+A column key such as `'name'` is used twice: as the header text and as the row field to display.
+
+`<Table>` is intentionally a rendering primitive. It does not impose a data model or implement sorting, filtering, pagination, selection, loading. Those behaviors belong to the application, while `<Table>` focuses on rendering the result accessibly and efficiently.
+
+| Prop | Type | Description |
+|------|------|-------------|
+| [**columns**](#columns) [*](#columns)| `ObservableProp<Iterable<C>>` | Column items. Required |
+| [**rows**](#rows) [*](#rows)| `ObservableProp<Iterable<R>>` | Row items. Required |
+| [**columnsKey**](#columns-key) | `keyof C \| (column: C) => K` | Identifies each column |
+| [**renderCell**](#render-cell) | `RenderTableCell` | Replaces the default cell renderer |
+| [**renderHeaderCell**](#render-header-cell) | `RenderTableHeaderCell` | Replaces the default header cell renderer |
+| [**renderRow**](#render-row) | `RenderTableRow` | Replaces the default row renderer |
+| [**rowsKey**](#rows-key) | `keyof R \| (row: R) => K` | Identifies each row |
+| [**size**](#size) | `ObservableProp<'s' \| 'm' \| 'l'>` | Table size (default: `'m'`) |
+| [**bodyProps**](#body-props) | `HTMLProps<'tbody'>` | Props of the internal `<tbody>` |
+| [**headerProps**](#header-props) | `HTMLProps<'thead'>` | Props of the internal `<thead>` |
+| [**headerRowProps**](#header-row-props) | `TableRowProps` | Props of the header row |
+
+`<Table>` also accepts native `<table>` attributes such as `class`, `style`, `id`, and event handlers.
+
+## Columns
+---
+
+A column can be a string or any other value. Use objects when a column carries its own settings, such as a title, and tell the table which field identifies it with [`columnsKey`](#columns-key):
+
+```tsx
+//! View
+//> columns
+//! Code
+import { rundom, Table } from 'rundom'
+
+const columns = [
+  { id: 'name', title: 'Name' },
+  { id: 'role', title: 'Role' },
+] as const
+
+const rows = [
+  { name: 'Alice', role: 'Admin' },
+  { name: 'Bob', role: 'Editor' },
+]
+
+rundom(
+  <Table
+    columns={columns}
+    columnsKey='id'
+    rows={rows}
+  />
+)
+```
+
+The header shows the column key, so it reads `name` and `role` here. To show the titles, replace the header cell renderer.
+
+## Render header cell
+---
+
+`renderHeaderCell` receives `{ props, column, columnIndex, columnKey }`. Spread `props` into [\<TableHeaderCell>](/ui/table-header-cell) and put your content inside:
+
+```tsx
+//! View
+//> renderHeaderCell
+//! Code
+import {
+  rundom,
+  Table,
+  TableHeaderCell,
+} from 'rundom'
+
+const columns = [
+  { id: 'name', title: 'Full name' },
+  { id: 'role', title: 'Access level' },
+] as const
+
+const rows = [
+  { name: 'Alice', role: 'Admin' },
+  { name: 'Bob', role: 'Editor' },
+]
+
+rundom(
+  <Table
+    columns={columns}
+    columnsKey='id'
+    rows={rows}
+    renderHeaderCell={({ props, column }) => (
+      <TableHeaderCell {...props}>
+        {column.title}
+      </TableHeaderCell>
+    )}
+  />
+)
+```
+
+## Render cell
+---
+
+By default a cell shows the row field named by the column key. It is empty if the field is missing, `null`, or `undefined`, or if the key is not a string.
+
+`renderCell` lets you format values or render any content. It receives `{ props, row, rowIndex, rowKey, column, columnIndex, columnKey }`, and `props.children` holds the default content:
+
+```tsx
+//! View
+//> renderCell
+//! Code
+import { rundom, Table, TableCell } from 'rundom'
+
+const rows = [
+  { name: 'Alice', price: 1200 },
+  { name: 'Bob', price: 850 },
+]
+
+rundom(
+  <Table
+    columns={['name', 'price']}
+    rows={rows}
+    renderCell={({ props, row, columnKey }) => (
+      <TableCell {...props}>
+        {columnKey === 'price'
+          ? `$${row.price}`
+          : props.children}
+      </TableCell>
+    )}
+  />
+)
+```
 
 ## Rows
 ---
 
-`rows` is any iterable of rows, static or reactive. Every row renders a [\<TableRow>](/ui/table-row) with one cell per column. Just like `columns`, it accepts a plain iterable, a getter, or a `Slot`, and updates patch only the affected rows:
+`rows` can be an array or any other iterable, a getter, or a `Slot`. When reactive rows change, the table adds, moves, and removes only the affected rows:
 
 ```tsx
 //! View
@@ -66,29 +179,40 @@ import { rundom, Button, Flex, Table } from 'rundom'
 import { Slot } from 'rune-hub'
 
 const rows = new Slot(() => [
-  { id: '1', name: 'Alice', role: 'Admin' },
-  { id: '2', name: 'Bob', role: 'Editor' },
+  { id: 1, name: 'Alice' },
+  { id: 2, name: 'Bob' },
 ])
 
-const addRow = () => rows.set([
-  ...rows.raw,
-  {
-    id: String(rows.raw.length + 1),
-    name: `User ${rows.raw.length + 1}`,
-    role: 'Viewer',
-  },
-])
+let lastId = 2
+
+const addRow = () => {
+  lastId++
+
+  rows.set([
+    ...rows.raw,
+    { id: lastId, name: `User ${lastId}` },
+  ])
+}
+
+const removeRow = () => rows.set(
+  rows.raw.slice(0, -1),
+)
 
 rundom(
   <Flex vertical gap={8} align='start'>
     <Table
-      columns={['name', 'role']}
+      columns={['id', 'name']}
       rows={rows}
       rowsKey='id'
     />
-    <Button size='s' onclick={addRow}>
-      Add row
-    </Button>
+    <Flex gap={8}>
+      <Button size='s' onclick={addRow}>
+        Add
+      </Button>
+      <Button size='s' onclick={removeRow}>
+        Remove
+      </Button>
+    </Flex>
   </Flex>
 )
 ```
@@ -96,34 +220,71 @@ rundom(
 ## Rows key
 ---
 
-`rowsKey` tells the internal [\<For>](/for) how to identify each row. Pass a field name such as `'id'` or a function that receives the row item. With object rows, this keeps rows stable when the iterable is replaced by new instances that carry the same key:
+`rowsKey` is a field name or a function that returns the identity of a row. Set it whenever rows are replaced with new objects, for example after a server response. Without it rows are compared by reference. Keys must be unique.
+
+With reactive `rows` and `rowsKey`, the `row` passed to renderers is a `Slot`: the row keeps its DOM while its data changes. Read it with `inject` or `use` so your content follows the updates:
 
 ```tsx
 //! View
 //> rowsKey
 //! Code
-import { rundom, Table } from 'rundom'
+import {
+  rundom,
+  Button,
+  Flex,
+  inject,
+  Table,
+  TableCell,
+} from 'rundom'
+import { Slot } from 'rune-hub'
+
+const rows = new Slot(() => [
+  { id: 'a', name: 'Alice', score: 10 },
+  { id: 'b', name: 'Bob', score: 20 },
+])
+
+const addPoint = () => rows.set(
+  rows.raw.map(row => ({
+    ...row,
+    score: row.score + 1,
+  })),
+)
 
 rundom(
-  <Table
-    columns={['name', 'role']}
-    rows={[
-      { id: '1', name: 'Alice', role: 'Admin' },
-      { id: '2', name: 'Bob', role: 'Editor' },
-    ]}
-    rowsKey='id'
-  />
+  <Flex vertical gap={8} align='start'>
+    <Table
+      columns={['name', 'score']}
+      rows={rows}
+      rowsKey='id'
+      renderCell={({ props, row, columnKey }) => (
+        <TableCell {...props}>
+          {columnKey === 'score'
+            ? inject(row, row => `${row.score} pts`)
+            : props.children}
+        </TableCell>
+      )}
+    />
+    <Button size='s' onclick={addPoint}>
+      Add point
+    </Button>
+  </Flex>
 )
 ```
 
-Without `rowsKey`, rows are compared by reference, so pass `rowsKey` when rows come from external updates. Keys must be unique.
+| `rows` | `rowsKey` | `row` | `rowIndex` |
+|--------|-----------|-------|------------|
+| static | any | value | number |
+| reactive | not set | value | `Slot` |
+| reactive | set | `Slot` | `Slot` |
+
+The same rules apply to `column` and `columnIndex` with `columns` and `columnsKey`.
 
 ## Columns key
 ---
 
-`columnsKey` tells the internal [\<For>](/for) how to identify each column. Pass a field name such as `'id'` or a function that receives the column item. The resulting key is also what the default cells use: the header renders it, and the body reads the row field with that name. Keys must be unique.
+`columnsKey` identifies columns in the same way. The key it returns also drives the default content: it is the header text and the row field to display. Keys must be unique.
 
-Object columns keep their DOM when the iterable is replaced by new instances that carry the same key. Here `reverseColumns` replaces the columns, and the cells move with them:
+Here the columns are replaced with new objects in reverse order, and the existing cells move with them:
 
 ```tsx
 //! View
@@ -143,15 +304,17 @@ const reverseColumns = () => columns.set(
   columns.raw.map(({ id }) => ({ id })).reverse(),
 )
 
+const rows = [
+  { name: 'Alice', role: 'Admin' },
+  { name: 'Bob', role: 'Editor' },
+]
+
 rundom(
   <Flex vertical gap={8} align='start'>
     <Table
       columns={columns}
       columnsKey='id'
-      rows={[
-        { name: 'Alice', role: 'Admin' },
-        { name: 'Bob', role: 'Editor' },
-      ]}
+      rows={rows}
     />
     <Button size='s' onclick={reverseColumns}>
       Reverse columns
@@ -160,102 +323,47 @@ rundom(
 )
 ```
 
-## Render header cell
----
-
-Pass `renderHeaderCell` to replace the default header cell renderer. It receives `{ props, column, columnIndex, columnKey }`; spread `props` into [\<TableHeaderCell>](/ui/table-header-cell) and render the column title or any custom content:
-
-```tsx
-//! View
-//> renderHeaderCell
-//! Code
-import {
-  rundom,
-  Table,
-  TableHeaderCell,
-} from 'rundom'
-
-rundom(
-  <Table
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
-    columns={[
-      { id: 'name', title: 'Name' },
-      { id: 'role', title: 'Role' },
-    ] as const}
-    columnsKey='id'
-    renderHeaderCell={({ props, column }) => (
-      <TableHeaderCell {...props}>
-        {column.title}
-      </TableHeaderCell>
-    )}
-  />
-)
-```
-
-Like the cell renderer, this callback is reactive: update the columns iterable and the header cells update in place.
-`column` is a reactive slot when `columns` is reactive and `columnsKey` is set, and a plain value otherwise, so read it with `use` to support both. See [Typing](#typing) for when TypeScript requires `renderHeaderCell`.
-
-## Render cell
----
-
-Pass `renderCell` to replace the default cell renderer. Spread `props` into [\<TableCell>](/ui/table-cell) to keep the default cell props and add your content:
-
-```tsx
-//! View
-//> renderCell
-//! Code
-import { rundom, Table, TableCell } from 'rundom'
-
-rundom(
-  <Table
-    columns={['name', 'role']}
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
-    renderCell={({ props, row, column }) => (
-      <TableCell {...props}>
-        {row[column].toUpperCase()}
-      </TableCell>
-    )}
-  />
-)
-```
-
-The renderer params are `{ props, row, rowIndex, rowKey, column, columnIndex, columnKey }`.
-`props` contains the default content and is ready for [\<TableCell>](/ui/table-cell).
-`row` is a reactive slot when `rows` is reactive and `rowsKey` is set, and a plain value otherwise; `column` follows the same rule with `columns` and `columnsKey`. Read them with `use` to support both.
-The renderer is reactive: updating `rows` or `columns` updates the cells in place. See [Typing](#typing) for when TypeScript requires `renderCell`.
-
 ## Render row
 ---
 
-Pass `renderRow` to replace the default row renderer. It receives `{ props, row, rowIndex, rowKey }`; `props` is ready to spread into [\<TableRow>](/ui/table-row) and already contains the default cells as children:
+`renderRow` receives `{ props, row, rowIndex, rowKey }`. `props.children` already contains the cells, so spread `props` into [\<TableRow>](/ui/table-row) and add attributes or handlers. This example selects a row on click:
 
 ```tsx
 //! View
 //> renderRow
 //! Code
-import { rundom, Table, TableRow } from 'rundom'
+import {
+  rundom,
+  inject,
+  Table,
+  TableRow,
+} from 'rundom'
+import { Slot } from 'rune-hub'
+
+const selected = new Slot(() => 'a')
+
+const select = (id: string) => selected.set(id)
+
+const rows = [
+  { id: 'a', name: 'Alice', role: 'Admin' },
+  { id: 'b', name: 'Bob', role: 'Editor' },
+]
 
 rundom(
   <Table
     columns={['name', 'role']}
-    rows={[
-      { id: '1', name: 'Alice', role: 'Admin' },
-      { id: '2', name: 'Bob', role: 'Editor' },
-    ]}
+    rows={rows}
     rowsKey='id'
-    renderRow={({ props, row }) => (
+    renderRow={({ props, rowKey }) => (
       <TableRow
         {...props}
+        onclick={() => select(rowKey)}
         style={{
-          'font-weight': row.role === 'Admin'
-            ? 'bold'
-            : undefined,
+          cursor: 'pointer',
+          'font-weight': inject(
+            selected,
+            id => id === rowKey ? 'bold' : undefined,
+          ),
         }}
       />
     )}
@@ -263,12 +371,10 @@ rundom(
 )
 ```
 
-Spread `props` into [\<TableRow>](/ui/table-row) to keep the default cells and add attributes or handlers for the row. `row` follows the same rule as in [Render cell](#render-cell), and `rowIndex` is a reactive slot when `rows` is reactive.
-
 ## Size
 ---
 
-The `size` prop changes the table typography and cell spacing. It accepts `'s'`, `'m'` (default), and `'l'`:
+`size` accepts `'s'`, `'m'` (default), and `'l'`:
 
 ```tsx
 //! View
@@ -278,7 +384,6 @@ import { rundom, Flex, Table } from 'rundom'
 
 const rows = [
   { name: 'Alice', role: 'Admin' },
-  { name: 'Bob', role: 'Editor' },
 ]
 
 rundom(
@@ -294,10 +399,109 @@ rundom(
 )
 ```
 
+## Empty state
+---
+
+With no rows, the table renders only its header. Show your own message next to it:
+
+```tsx
+//! View
+//> empty
+//! Code
+import {
+  rundom,
+  Button,
+  Flex,
+  Table,
+  use,
+} from 'rundom'
+import { Slot } from 'rune-hub'
+
+const rows = new Slot(
+  (): { name: string }[] => [],
+)
+
+const toggleRows = () => rows.set(
+  rows.raw.length ? [] : [{ name: 'Alice' }],
+)
+
+rundom(
+  <Flex vertical gap={8} align='start'>
+    <Table columns={['name']} rows={rows} />
+    {() => use(rows).length ? null : 'No users yet'}
+    <Button size='s' onclick={toggleRows}>
+      Toggle data
+    </Button>
+  </Flex>
+)
+```
+
+## Sorting
+---
+
+Sort the data and pass the result to `rows`. A getter keeps the table up to date, and `rowsKey` lets existing rows move instead of being created again:
+
+```tsx
+//! View
+//> sorting
+//! Code
+import {
+  rundom,
+  Button,
+  Table,
+  TableHeaderCell,
+  use,
+} from 'rundom'
+import { Slot } from 'rune-hub'
+
+type Field = 'name' | 'score'
+
+const sortBy = new Slot((): Field => 'name')
+
+const sort = (field: Field) => sortBy.set(field)
+
+const users = [
+  { name: 'Carol', score: 30 },
+  { name: 'Alice', score: 20 },
+  { name: 'Bob', score: 10 },
+]
+
+const sortedUsers = () => {
+  const field = use(sortBy)
+
+  return [...users].sort((a, b) => (
+    a[field] > b[field] ? 1 : -1
+  ))
+}
+
+const columns: Field[] = ['name', 'score']
+
+rundom(
+  <Table
+    columns={columns}
+    rows={sortedUsers}
+    rowsKey='name'
+    renderHeaderCell={({ props, columnKey }) => (
+      <TableHeaderCell {...props}>
+        <Button
+          size='s'
+          view='ghost'
+          onclick={() => sort(columnKey)}
+        >
+          {columnKey}
+        </Button>
+      </TableHeaderCell>
+    )}
+  />
+)
+```
+
+The same approach works for filtering and pagination.
+
 ## Header props
 ---
 
-`headerProps` forwards native `<thead>` attributes such as `class`, `style`, and event handlers to the internal header element. `children` is omitted because the header row is generated from `columns`. Use [Header row props](#header-row-props) to customize the [\<TableRow>](/ui/table-row) inside the header:
+`headerProps` passes attributes and handlers to the internal `<thead>`:
 
 ```tsx
 //! View
@@ -308,38 +512,9 @@ import { rundom, Table } from 'rundom'
 rundom(
   <Table
     columns={['name', 'role']}
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
+    rows={[{ name: 'Alice', role: 'Admin' }]}
     headerProps={{
-      style: { height: '50px' },
-    }}
-  />
-)
-```
-
-## Body props
----
-
-`bodyProps` forwards native `<tbody>` attributes such as `class`, `style`, and event handlers to the internal body element. `children` is omitted because the body rows are generated from `rows`:
-
-```tsx
-//! View
-//> bodyProps
-//! Code
-import { rundom, Table } from 'rundom'
-
-rundom(
-  <Table
-    columns={['name', 'role']}
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
-    bodyProps={{
-      class: 'users-body',
-      style: { 'font-weight': '800' },
+      style: { 'text-transform': 'uppercase' },
     }}
   />
 )
@@ -348,7 +523,7 @@ rundom(
 ## Header row props
 ---
 
-`headerRowProps` forwards props to the internal [\<TableRow>](/ui/table-row) rendered inside `<thead>`, such as `class`, `style`, and event handlers. The row keeps the header cells generated from `columns`:
+`headerRowProps` passes props to the [\<TableRow>](/ui/table-row) inside the header:
 
 ```tsx
 //! View
@@ -359,14 +534,37 @@ import { rundom, Table } from 'rundom'
 rundom(
   <Table
     columns={['name', 'role']}
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
+    rows={[{ name: 'Alice', role: 'Admin' }]}
     headerRowProps={{
-      class: 'users-header-row',
       style: { 'font-style': 'italic' },
     }}
+  />
+)
+```
+
+## Body props
+---
+
+`bodyProps` passes attributes and handlers to the internal `<tbody>`. One handler here serves every cell:
+
+```tsx
+//! View
+//> bodyProps
+//! Code
+import { rundom, message, Table } from 'rundom'
+
+const handleClick = (e: MouseEvent) => {
+  const cell = (e.target as HTMLElement)
+    .closest('td')
+
+  if (cell) message(cell.textContent)
+}
+
+rundom(
+  <Table
+    columns={['name', 'role']}
+    rows={[{ name: 'Alice', role: 'Admin' }]}
+    bodyProps={{ onclick: handleClick }}
   />
 )
 ```
@@ -374,11 +572,10 @@ rundom(
 ## Typing
 ---
 
-`<Table>` infers row and column types from `columns`, `rows`, `columnsKey`, and `rowsKey` to catch mismatches at compile time.
+Row and column types are inferred from the props, so renderers know the shape of your data without annotations.
 
-- `renderCell` is optional while every column key is a string that names a required field of every row. Otherwise TypeScript requires `renderCell`: the field is missing or optional, the key is a number (for example, with array rows), or the row is not an object. For example, when rows change from `name` to `userName` but `columns` still contains `'name'`, map `'name'` to `row.userName` explicitly.
-- `renderHeaderCell` is optional while column keys can be displayed as text (`string | number`). With object columns or another non-text key type, TypeScript requires `renderHeaderCell`.
-- `columnsKey` and `rowsKey` determine the key types too: a field name yields the field value type, and a function yields its return type.
+- `renderCell` is required when a column key is not a string field of the row type. Below, rows have `userName`, but the column is called `name`.
+- `renderHeaderCell` is required when a column key is not a `string` or `number`, for example object columns without `columnsKey`.
 
 ```tsx
 //! View
@@ -386,31 +583,32 @@ rundom(
 //! Code
 import { rundom, Table, TableCell } from 'rundom'
 
-const columns = ['name', 'role'] as const
+const rows = [
+  { userName: 'Alice', role: 'Admin' },
+  { userName: 'Bob', role: 'Editor' },
+]
 
 rundom(
   <Table
-    columns={columns}
-    rows={[
-      { userName: 'Alice', role: 'Admin' },
-      { userName: 'Bob', role: 'Editor' },
-    ]}
+    columns={['name', 'role']}
+    rows={rows}
     renderCell={({ props, row, columnKey }) => (
       <TableCell {...props}>
         {columnKey === 'name'
           ? row.userName
-          : row.role}
+          : props.children}
       </TableCell>
     )}
   />
 )
 ```
 
+The check looks at field names only. An optional field passes it, and its cell is empty when there is no value.
+
 ## Table parts
 ---
 
-[\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell) are full components with their own pages, theme styles, and replacement hooks.
-They render native `<tr>`, `<td>`, and `<th>` elements and can be used directly inside a native `<table>` or inside the `renderCell`, `renderRow`, and `renderHeaderCell` renderers:
+For a layout that `columns` and `rows` cannot describe, such as a footer or merged cells, compose a native `<table>` from [\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell). They accept the native attributes of `<tr>`, `<td>`, and `<th>`. The classes of `<Table>` itself are not added to a native `<table>`:
 
 ```tsx
 //! View
@@ -427,21 +625,24 @@ rundom(
   <table>
     <thead>
       <TableRow>
-        <TableHeaderCell>Name</TableHeaderCell>
-        <TableHeaderCell>Role</TableHeaderCell>
+        <TableHeaderCell>Item</TableHeaderCell>
+        <TableHeaderCell>Price</TableHeaderCell>
       </TableRow>
     </thead>
     <tbody>
       <TableRow>
-        <TableCell>Alice</TableCell>
-        <TableCell>Admin</TableCell>
+        <TableCell>Coffee</TableCell>
+        <TableCell>$4</TableCell>
       </TableRow>
     </tbody>
+    <tfoot>
+      <TableRow>
+        <TableCell colspan={2}>Total: $4</TableCell>
+      </TableRow>
+    </tfoot>
   </table>
 )
 ```
-
-Each part accepts the native attributes of its element, such as `colspan`, `rowspan`, and `headers`.
 
 ## Theme
 ---
@@ -470,7 +671,8 @@ Each part can be replaced through its own environment variable: `RD_UI_TABLE`, `
 //! .env
 RD_UI_TABLE='@theme/table'
 //! theme/table.tsx
-import { TableComponent, TableProps } from 'rundom'
+import { TableComponent } from 'rundom'
+import type { TableProps } from 'rundom'
 
 export function Table (props: TableProps) {
   return <TableComponent {...props} data-testid='table' />
@@ -480,6 +682,6 @@ export function Table (props: TableProps) {
 ## What's Next?
 ---
 
-- Learn about [\<For>](/for) to understand row and column reconciliation
-- Explore [\<Options>](/ui/options) for a similar data-driven renderer with `children`
-- Use [\<Flex>](/ui/flex) around tables or inside cells for layout
+- [\<For>](/for) explains how rows and columns are reconciled
+- [\<TableCell>](/ui/table-cell) and [\<TableRow>](/ui/table-row) describe the table parts
+- [\<Flex>](/ui/flex) helps arrange content around a table and inside cells
