@@ -106,6 +106,21 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'table-row',
+            component: lazy(() => import('./pages/ui/TableRowPage')),
+          },
+          {
+            index: true,
+            path: 'table-cell',
+            component: lazy(() => import('./pages/ui/TableCellPage')),
+          },
+          {
+            index: true,
+            path: 'table-header-cell',
+            component: lazy(() => import('./pages/ui/TableHeaderCellPage')),
+          },
+          {
+            index: true,
             path: 'text',
             component: lazy(() => import('./pages/ui/TextPage')),
           },

@@ -19,7 +19,7 @@ It provides only the base table view: sorting, filtering, pagination, and row se
 
 In addition to the props listed above, `<Table>` accepts native `<table>` attributes such as `class`, `style`, `id`, and event handlers.
 It renders native `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` elements without wrapper elements.
-`<TableRow>`, `<TableCell>`, and `<TableHeaderCell>` are standalone wrappers around `<tr>`, `<td>`, and `<th>`; they accept the native attributes of those elements.
+[\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell) are standalone wrappers around `<tr>`, `<td>`, and `<th>`; they accept the native attributes of those elements.
 
 Keep row and column items as plain data and put functions and renderers in the component props (`columnsKey`, `rowsKey`, `renderCell`, `renderHeaderCell`, `renderRow`).
 
@@ -51,7 +51,7 @@ Use [Render header cell](#render-header-cell), [Render cell](#render-cell), and 
 ## Rows
 ---
 
-`rows` is any iterable of rows, static or reactive. Every row renders a `<TableRow>` with one cell per column. Just like `columns`, it accepts a plain iterable, a getter, or a `Slot`, and updates patch only the affected rows:
+`rows` is any iterable of rows, static or reactive. Every row renders a [\<TableRow>](/ui/table-row) with one cell per column. Just like `columns`, it accepts a plain iterable, a getter, or a `Slot`, and updates patch only the affected rows:
 
 ```tsx
 //! View
@@ -147,7 +147,7 @@ rundom(
 ## Render header cell
 ---
 
-Pass `renderHeaderCell` to replace the default header cell renderer. It receives `{ props, column, columnIndex, columnKey }`; spread `props` into `<TableHeaderCell>` and render the column title or any custom content:
+Pass `renderHeaderCell` to replace the default header cell renderer. It receives `{ props, column, columnIndex, columnKey }`; spread `props` into [\<TableHeaderCell>](/ui/table-header-cell) and render the column title or any custom content:
 
 ```tsx
 //! View
@@ -185,7 +185,7 @@ Like the cell renderer, this callback is reactive: update the columns iterable a
 ## Render cell
 ---
 
-Pass `renderCell` to replace the default cell renderer. Spread `props` into `<TableCell>` to keep the default cell props and add your content:
+Pass `renderCell` to replace the default cell renderer. Spread `props` into [\<TableCell>](/ui/table-cell) to keep the default cell props and add your content:
 
 ```tsx
 //! View
@@ -210,14 +210,14 @@ rundom(
 ```
 
 The renderer params are `{ props, row, rowIndex, rowKey, column, columnIndex, columnKey }`.
-`props` contains the default content and is ready for `<TableCell>`.
+`props` contains the default content and is ready for [\<TableCell>](/ui/table-cell).
 `row` and `column` are plain values for static collections and reactive slots for reactive ones, so read them with `use` or inside a reactive expression to track updates.
 The renderer is reactive: updating `rows` or `columns` updates the cells in place. See [Typing](#typing) for when TypeScript requires `renderCell`.
 
 ## Render row
 ---
 
-Pass `renderRow` to replace the default row renderer. It receives `{ props, row, rowIndex, rowKey }`; `props` is ready to spread into `<TableRow>` and already contains the default cells as children:
+Pass `renderRow` to replace the default row renderer. It receives `{ props, row, rowIndex, rowKey }`; `props` is ready to spread into [\<TableRow>](/ui/table-row) and already contains the default cells as children:
 
 ```tsx
 //! View
@@ -247,7 +247,7 @@ rundom(
 )
 ```
 
-Spread `props` into `<TableRow>` to keep the default cells and add attributes or handlers for the row. Just like the other renderers, `row` and `rowIndex` are plain values for static collections and reactive slots for reactive ones.
+Spread `props` into [\<TableRow>](/ui/table-row) to keep the default cells and add attributes or handlers for the row. Just like the other renderers, `row` and `rowIndex` are plain values for static collections and reactive slots for reactive ones.
 
 ## Size
 ---
@@ -281,7 +281,7 @@ rundom(
 ## Header props
 ---
 
-`headerProps` forwards native `<thead>` attributes such as `class`, `style`, and event handlers to the internal header element. `children` is omitted because the header row is generated from `columns`. Use [Header row props](#header-row-props) to customize the `<TableRow>` inside the header:
+`headerProps` forwards native `<thead>` attributes such as `class`, `style`, and event handlers to the internal header element. `children` is omitted because the header row is generated from `columns`. Use [Header row props](#header-row-props) to customize the [\<TableRow>](/ui/table-row) inside the header:
 
 ```tsx
 //! View
@@ -332,7 +332,7 @@ rundom(
 ## Header row props
 ---
 
-`headerRowProps` forwards props to the internal `<TableRow>` rendered inside `<thead>`, such as `class`, `style`, and event handlers. The row keeps the header cells generated from `columns`:
+`headerRowProps` forwards props to the internal [\<TableRow>](/ui/table-row) rendered inside `<thead>`, such as `class`, `style`, and event handlers. The row keeps the header cells generated from `columns`:
 
 ```tsx
 //! View
@@ -393,7 +393,7 @@ rundom(
 ## Table parts
 ---
 
-`<TableRow>`, `<TableCell>`, and `<TableHeaderCell>` are full components with their own theme styles and replacement hooks.
+[\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell) are full components with their own pages, theme styles, and replacement hooks.
 They render native `<tr>`, `<td>`, and `<th>` elements and can be used directly inside a native `<table>` or inside the `renderCell`, `renderRow`, and `renderHeaderCell` renderers:
 
 ```tsx

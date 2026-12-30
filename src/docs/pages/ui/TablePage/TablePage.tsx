@@ -27,16 +27,6 @@ export default function TablePage () {
     },
   ])
 
-  const columns = [
-    { id: 'name', title: 'Name' },
-    { id: 'role', title: 'Role' },
-  ] as const
-
-  const tableRows = [
-    { id: '1', name: 'Alice', role: 'Admin' },
-    { id: '2', name: 'Bob', role: 'Editor' },
-  ]
-
   const examples: HighlightExamples = {
     columns: (
       <Table
