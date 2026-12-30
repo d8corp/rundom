@@ -29,8 +29,6 @@ Keep row and column items as plain data and put functions and renderers in the c
 `columns` is any iterable of column items, static or reactive. Columns have no required structure: a column can be a property name, an object, or any other value. By default a header cell renders the column key as text, and a body cell displays the matching field of the row when the column key names one:
 
 ```tsx
-//! View
-//> columns
 //! Code
 import { rundom, Table } from 'rundom'
 
@@ -43,6 +41,8 @@ rundom(
     ]}
   />
 )
+//! View
+//> columns
 ```
 
 Use [Render header cell](#render-header-cell), [Render cell](#render-cell), and [Render row](#render-row) when columns are objects or cells and rows need custom content.
