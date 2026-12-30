@@ -13,6 +13,7 @@
 Create headings with the `depth` prop:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Flex, Title } from 'rundom'

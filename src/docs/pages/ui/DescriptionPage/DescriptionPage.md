@@ -16,6 +16,7 @@ It is a preset of [\<Text>](/ui/text): `color='muted'` and `size='xs'` by defaul
 Use `<Description>` under a title to add a short explanation:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Description, Flex, Title } from 'rundom'

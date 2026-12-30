@@ -36,7 +36,7 @@ rundom(
 </table>
 ```
 ```:basic View
-Example of basic not Found
+Unknown example: basic
 ```
 
 A column key such as `'name'` is used twice: as the header text and as the row field to display.
@@ -65,6 +65,7 @@ A column key such as `'name'` is used twice: as the header text and as the row f
 A column can be a string or any other value. Use objects when a column carries its own settings, such as a title, and tell the table which field identifies it with [`columnsKey`](#columns-key):
 
 ```:columns View
+Unknown example: columns
 ```
 ```tsx Code
 import { rundom, Table } from 'rundom'
@@ -96,6 +97,7 @@ The header shows the column key, so it reads `name` and `role` here. To show the
 `renderHeaderCell` receives `{ props, column, columnIndex, columnKey }`. Spread `props` into [\<TableHeaderCell>](/ui/table-header-cell) and put your content inside:
 
 ```:renderHeaderCell View
+Unknown example: renderHeaderCell
 ```
 ```tsx Code
 import {
@@ -136,6 +138,7 @@ By default a cell shows the row field named by the column key. It is empty if th
 `renderCell` lets you format values or render any content. It receives `{ props, row, rowIndex, rowKey, column, columnIndex, columnKey }`, and `props.children` holds the default content:
 
 ```:renderCell View
+Unknown example: renderCell
 ```
 ```tsx Code
 import { rundom, Table, TableCell } from 'rundom'
@@ -166,6 +169,7 @@ rundom(
 `rows` can be an array or any other iterable, a getter, or a `Slot`. When reactive rows change, the table adds, moves, and removes only the affected rows:
 
 ```:rows View
+Unknown example: rows
 ```
 ```tsx Code
 import { rundom, Button, Flex, Table } from 'rundom'
@@ -218,6 +222,7 @@ rundom(
 With reactive `rows` and `rowsKey`, the `row` passed to renderers is a `Slot`: the row keeps its DOM while its data changes. Read it with `inject` or `use` so your content follows the updates:
 
 ```:rowsKey View
+Unknown example: rowsKey
 ```
 ```tsx Code
 import {
@@ -279,6 +284,7 @@ The same rules apply to `column` and `columnIndex` with `columns` and `columnsKe
 Here the columns are replaced with new objects in reverse order, and the existing cells move with them:
 
 ```:columnsKey View
+Unknown example: columnsKey
 ```
 ```tsx Code
 import { rundom, Button, Flex, Table } from 'rundom'
@@ -320,6 +326,7 @@ rundom(
 `renderRow` receives `{ props, row, rowIndex, rowKey }`. `props.children` already contains the cells, so spread `props` into [\<TableRow>](/ui/table-row) and add attributes or handlers. This example selects a row on click:
 
 ```:renderRow View
+Unknown example: renderRow
 ```
 ```tsx Code
 import {
@@ -367,6 +374,7 @@ rundom(
 `size` accepts `'s'`, `'m'` (default), and `'l'`:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Flex, Table } from 'rundom'
@@ -394,6 +402,7 @@ rundom(
 With no rows, the table renders only its header. Show your own message next to it:
 
 ```:empty View
+Unknown example: empty
 ```
 ```tsx Code
 import {
@@ -430,6 +439,7 @@ rundom(
 Sort the data and pass the result to `rows`. A getter keeps the table up to date, and `rowsKey` lets existing rows move instead of being created again:
 
 ```:sorting View
+Unknown example: sorting
 ```
 ```tsx Code
 import {
@@ -491,6 +501,7 @@ The same approach works for filtering and pagination.
 `headerProps` passes attributes and handlers to the internal `<thead>`:
 
 ```:headerProps View
+Unknown example: headerProps
 ```
 ```tsx Code
 import { rundom, Table } from 'rundom'
@@ -512,6 +523,7 @@ rundom(
 `headerRowProps` passes props to the [\<TableRow>](/ui/table-row) inside the header:
 
 ```:headerRowProps View
+Unknown example: headerRowProps
 ```
 ```tsx Code
 import { rundom, Table } from 'rundom'
@@ -533,6 +545,7 @@ rundom(
 `bodyProps` passes attributes and handlers to the internal `<tbody>`. One handler here serves every cell:
 
 ```:bodyProps View
+Unknown example: bodyProps
 ```
 ```tsx Code
 import { rundom, message, Table } from 'rundom'
@@ -562,6 +575,7 @@ Row and column types are inferred from the props, so renderers know the shape of
 - `renderHeaderCell` is required when a column key is not a `string` or `number`, for example object columns without `columnsKey`.
 
 ```:typing View
+Unknown example: typing
 ```
 ```tsx Code
 import { rundom, Table, TableCell } from 'rundom'
@@ -594,6 +608,7 @@ The check looks at field names only. An optional field passes it, and its cell i
 For a layout that `columns` and `rows` cannot describe, such as a footer or merged cells, compose a native `<table>` from [\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell). They accept the native attributes of `<tr>`, `<td>`, and `<th>`. The classes of `<Table>` itself are not added to a native `<table>`:
 
 ```:parts View
+Unknown example: parts
 ```
 ```tsx Code
 import {

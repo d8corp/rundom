@@ -25,6 +25,7 @@ message('Copied to clipboard')
 Use the `message()` helper to show notifications. It creates the fixed container, stacks the messages and removes them when their timer ends:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Button, message } from 'rundom'
@@ -42,6 +43,7 @@ rundom(
 `type` selects the color scheme. `'info'` is used by default, matching the default of `message()`.
 
 ```:type View
+Unknown example: type
 ```
 ```tsx Code
 import { rundom, Button, Flex, message } from 'rundom'
@@ -67,6 +69,7 @@ rundom(
 `timeout` adds the progress indicator and is passed by `message()` when the notification will hide automatically.
 
 ```:timeout View
+Unknown example: timeout
 ```
 ```tsx Code
 import { rundom, Button, Flex, message } from 'rundom'

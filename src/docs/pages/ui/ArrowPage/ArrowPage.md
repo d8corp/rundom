@@ -15,6 +15,7 @@ It inherits the current text color, so a parent control can color it automatical
 ---
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Flex, Arrow } from 'rundom'
@@ -35,6 +36,7 @@ rundom(
 `direction` controls which way the arrow points: `'down'` (default), `'top'`, `'right'`, or `'left'`.
 
 ```:direction View
+Unknown example: direction
 ```
 ```tsx Code
 import { rundom, Flex, Arrow, RadioBox, type ArrowDirection } from 'rundom'
@@ -67,6 +69,7 @@ rundom(
 `size` sets the arrow dimensions in pixels. The default is `1em`.
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Flex, Arrow } from 'rundom'
@@ -87,6 +90,7 @@ rundom(
 `color` accepts any CSS color value. The default is `currentColor`, so the arrow follows the text color of its parent.
 
 ```:color View
+Unknown example: color
 ```
 ```tsx Code
 import { rundom, Flex, Arrow } from 'rundom'

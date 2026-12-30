@@ -41,6 +41,7 @@ Wrap the textarea in a [\<Field>](/ui/field) with a [\<Label>](/ui/label) when i
 `<Textarea>` renders a native `<textarea>` inside a [\<Box>](/ui/box) with the `surface` view, so it reuses the box structure and its props:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Textarea } from 'rundom'
@@ -55,6 +56,7 @@ rundom(<Textarea placeholder='Enter text' />)
 Each value changes the font size, the padding and the corner radius of the box around the textarea:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'
@@ -75,6 +77,7 @@ rundom(
 With a reactive value the native textarea is kept in sync without re-creating the component, so several textareas can share one source:
 
 ```:value View
+Unknown example: value
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'
@@ -96,6 +99,7 @@ rundom(
 `placeholder` is forwarded to the native textarea and accepts a reactive value:
 
 ```:placeholder View
+Unknown example: placeholder
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'
@@ -116,6 +120,7 @@ rundom(
 It accepts `'none'` (default), `'both'`, `'horizontal'` and `'vertical'`:
 
 ```:resize View
+Unknown example: resize
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'
@@ -140,6 +145,7 @@ Numbers are converted to pixels, while strings are used as CSS values.
 The native textarea fills the box, so the dimensions apply to the whole control, and all six props are reactive:
 
 ```:width View
+Unknown example: width
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'
@@ -176,6 +182,7 @@ rundom(
 Clicking it clears the value through the same `value`/`onChange` channel as typing:
 
 ```:clearable View
+Unknown example: clearable
 ```
 ```tsx Code
 import { rundom, Textarea } from 'rundom'
@@ -190,6 +197,7 @@ rundom(<Textarea clearable placeholder='Enter text' />)
 They are typically used for icons or action buttons:
 
 ```:beforeAfter View
+Unknown example: beforeAfter
 ```
 ```tsx Code
 import { rundom, CopyIcon, SearchIcon, Textarea } from 'rundom'
@@ -212,6 +220,7 @@ The textarea cannot be focused or edited, and its value is not submitted with th
 The prop is reactive, so the state can be toggled at runtime:
 
 ```:disabled View
+Unknown example: disabled
 ```
 ```tsx Code
 import { rundom, Flex, Textarea, Toggle } from 'rundom'
@@ -237,6 +246,7 @@ rundom(
 The textarea stays focusable, its value can be selected, and the value is submitted with the form, but the user cannot change it:
 
 ```:readonly View
+Unknown example: readonly
 ```
 ```tsx Code
 import { rundom, Flex, Textarea, Toggle } from 'rundom'
@@ -264,6 +274,7 @@ Unlike [disabled](#disabled), a read-only textarea keeps its normal focus and fo
 Pass `true` for immediate focus, a number for a delay in milliseconds, or a `TextareaFocusOptions` object with `timeout` plus native `FocusOptions` such as `preventScroll` and `focusVisible`:
 
 ```:autofocus View
+Unknown example: autofocus
 ```
 ```tsx Code
 import { rundom, Button, Flex, Show, Textarea } from 'rundom'
@@ -298,6 +309,7 @@ The example mounts the textarea on demand, so the focus effect can be triggered 
 The native textarea still updates immediately; only the reactive value is delayed:
 
 ```:debounce View
+Unknown example: debounce
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'
@@ -319,6 +331,7 @@ rundom(
 `name` is forwarded to the native textarea, so the value is submitted with the form like any other text field:
 
 ```:name View
+Unknown example: name
 ```
 ```tsx Code
 import { rundom, Button, Flex, Textarea, message } from 'rundom'
@@ -345,6 +358,7 @@ the browser blocks submission while the textarea is empty and shows its validati
 Like the other props, it accepts a reactive value.
 
 ```:required View
+Unknown example: required
 ```
 ```tsx Code
 import { rundom, Button, Flex, Textarea, message } from 'rundom'
@@ -370,6 +384,7 @@ rundom(
 It works together with `value`, so the textarea can be controlled by any reactive source:
 
 ```:onChange View
+Unknown example: onChange
 ```
 ```tsx Code
 import { rundom, Flex, Text, Textarea } from 'rundom'
@@ -404,6 +419,7 @@ rundom(
 `textareaRef` is an `HTMLRef<'textarea'>` that points to the native textarea after mount:
 
 ```:textareaRef View
+Unknown example: textareaRef
 ```
 ```tsx Code
 import { rundom, Button, Flex, Ref, Textarea } from 'rundom'
@@ -429,6 +445,7 @@ The browser stops accepting user input once the limit is reached, so extra typed
 A counter driven by `value` therefore never exceeds the limit.
 
 ```:maxLength View
+Unknown example: maxLength
 ```
 ```tsx Code
 import { rundom, Textarea, Text } from 'rundom'
@@ -460,6 +477,7 @@ Like the other props, it accepts a reactive value.
 The default `surface` view can be switched to `soft` when the textarea should carry a semantic color:
 
 ```:inherited View
+Unknown example: inherited
 ```
 ```tsx Code
 import { rundom, Flex, Textarea } from 'rundom'

@@ -56,6 +56,7 @@ import { Button, Flex, Input, Typography } from 'rundom'
 This small example combines a layout container, a text field, an icon, and a pair of buttons:
 
 ```:firstComponent View
+Unknown example: firstComponent
 ```
 ```tsx Code
 import { rundom, Button, Flex, Input, SearchIcon } from 'rundom'

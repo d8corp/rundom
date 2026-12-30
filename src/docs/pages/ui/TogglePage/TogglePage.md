@@ -28,6 +28,7 @@ By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='prima
 The simplest use case is a standalone toggle, off or on:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Flex, Toggle } from 'rundom'
@@ -46,6 +47,7 @@ rundom(
 `<Toggle>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
 ```:label View
+Unknown example: label
 ```
 ```tsx Code
 import { rundom, Flex, Text, Toggle } from 'rundom'
@@ -75,6 +77,7 @@ The `checked` prop controls the state of the toggle:
 Pass a `Slot` (or a getter) to drive the state from code:
 
 ```:checked View
+Unknown example: checked
 ```
 ```tsx Code
 import { rundom, Button, Flex, Text, Toggle } from 'rundom'
@@ -106,6 +109,7 @@ rundom(
 The `disabled` prop blocks user interactions and applies the disabled style:
 
 ```:disabled View
+Unknown example: disabled
 ```
 ```tsx Code
 import { rundom, Flex, Toggle } from 'rundom'
@@ -133,6 +137,7 @@ When `checked` is computed from another value, pair it with `onChange`: the togg
 while `onChange` updates the source. Here the mute toggle is on while the volume is zero:
 
 ```:onChange View
+Unknown example: onChange
 ```
 ```tsx Code
 import { rundom, Flex, Text, Toggle } from 'rundom'
@@ -159,6 +164,7 @@ rundom(
 `<Toggle>` extends [\<Box>](/ui/box), so all Box props are available: the `color` theme and the box `size`:
 
 ```:inherited View
+Unknown example: inherited
 ```
 ```tsx Code
 import { rundom, Flex, Toggle } from 'rundom'

@@ -11,6 +11,7 @@ You can also render `<TableHeaderCell>` directly inside a native `<table>` when 
 [\<Table>](/ui/table) renders `<TableHeaderCell>` for every header cell by default. Each header cell displays the column key:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Table } from 'rundom'
@@ -32,6 +33,7 @@ rundom(
 Pass `renderHeaderCell` to customize the header cell content while keeping the default props: spread `props` into `<TableHeaderCell>` and render the column title or any content:
 
 ```:renderHeaderCell View
+Unknown example: renderHeaderCell
 ```
 ```tsx Code
 import {
@@ -71,6 +73,7 @@ Use the native `headers` attribute on a cell to reference the header cells that 
 When you build a table manually inside a native `<table>`, render the header, rows, and cells directly:
 
 ```:headers View
+Unknown example: headers
 ```
 ```tsx Code
 import {

@@ -24,6 +24,7 @@ In addition to the props listed above, `<Options>` accepts native `<div>` attrib
 `values` is the data source of the list: every entry becomes a row, and the rows keep the order of the array. The default [\<Option>](/ui/option) renders string values as text.
 
 ```:baseValues View
+Unknown example: baseValues
 ```
 ```tsx Code
 import { rundom, Options } from 'rundom'
@@ -38,6 +39,7 @@ rundom(
 The prop is reactive like any other `ObservableProp`, so a plain array, a getter, or a `Slot` works. When the array changes, the list keeps the rows of the values that are still present and applies only the additions and removals:
 
 ```:values View
+Unknown example: values
 ```
 ```tsx Code
 import { rundom, Button, Flex, Options } from 'rundom'
@@ -71,6 +73,7 @@ An empty array renders an empty list. Values can also be objects — render the 
 `selected` controls the selection. It holds one value in single-selection mode and an array when `multiple` is `true`. The prop is reactive, so a `Slot` can both drive the selection and receive clicks:
 
 ```:selected View
+Unknown example: selected
 ```
 ```tsx Code
 import { rundom, Flex, Options, Text } from 'rundom'
@@ -99,6 +102,7 @@ Clicking a row updates the slot. If `selected` is omitted, the list keeps the se
 Set `multiple` to allow selecting several values at once. `selected` then holds an array, and clicking a row adds its value to the array or removes it:
 
 ```:multiple View
+Unknown example: multiple
 ```
 ```tsx Code
 import { rundom, Flex, Options, Text } from 'rundom'
@@ -128,6 +132,7 @@ Without `selected`, the list starts with an empty array and keeps it up to date 
 `onSelect` receives the next selection after a row click: one value, or an array when `multiple` is `true`. Use it to mirror the selection into other state or to apply changes when `selected` is controlled:
 
 ```:onSelect View
+Unknown example: onSelect
 ```
 ```tsx Code
 import { rundom, Flex, Options, Text } from 'rundom'
@@ -158,6 +163,7 @@ The list still tracks the selection internally when `selected` is omitted. When 
 Pass a renderer as `children` to replace the default `<Option>`. It receives the row props: `value`, `selected`, `size`, and `onclick`. `value` is a reactive slot, so read it inside a reactive child. Spread the props into `<Option>` to keep selection working:
 
 ```:children View
+Unknown example: children
 ```
 ```tsx Code
 import { rundom, Option, Options } from 'rundom'
@@ -188,6 +194,7 @@ The renderer may also be passed as a JSX child; both forms receive the same prop
 `size` changes the row metrics and typography. It accepts `'s'`, `'m'` (default), and `'l'`:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Flex, Options } from 'rundom'
@@ -213,6 +220,7 @@ Virtualization uses these metrics, so the row height and gap in the theme must m
 `key` tells the internal [\<For>](/for) how to identify a row. Pass a field name such as `'id'` or a function that receives the item. With objects, this keeps rows stable when the array is replaced by new instances that carry the same key:
 
 ```:key View
+Unknown example: key
 ```
 ```tsx Code
 import { rundom, Flex, Option, Options, Text } from 'rundom'
@@ -258,6 +266,7 @@ The key also defines the selection type: with `key='id'`, `selected` and `onSele
 Only the visible part of `values` is rendered. Rows outside the viewport are removed from the DOM, so scrolling a large list stays cheap:
 
 ```:virtualization View
+Unknown example: virtualization
 ```
 ```tsx Code
 import { rundom, Options } from 'rundom'

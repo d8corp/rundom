@@ -14,6 +14,7 @@ Use it when the condition describes why something should disappear: a banner is 
 A notice stays on the page until the user closes it:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Hide } from 'rundom'
@@ -40,6 +41,7 @@ rundom(
 For example, a document can be switched to read-only mode, where editing is not available. The condition `isReadOnly` already says when to remove the buttons:
 
 ```:readonly View
+Unknown example: readonly
 ```
 ```tsx Code
 import { rundom, Hide } from 'rundom'
@@ -75,6 +77,7 @@ With `<Show>` you would need one more `Slot` just to invert `isReadOnly`.
 Here the button disappears when the cart is full:
 
 ```:when View
+Unknown example: when
 ```
 ```tsx Code
 import { rundom, Hide } from 'rundom'
@@ -107,6 +110,7 @@ A function such as `() => count.value >= 3` would create the button again on eve
 When a product runs out, the `Buy` button gives way to a `Sold out` label:
 
 ```:fallback View
+Unknown example: fallback
 ```
 ```tsx Code
 import { rundom, Hide } from 'rundom'
@@ -139,6 +143,7 @@ Hidden children are removed from the page, not just made invisible. When they re
 Type something into both fields, then click `Collapse` twice:
 
 ```:children View
+Unknown example: children
 ```
 ```tsx Code
 import { rundom, Hide } from 'rundom'

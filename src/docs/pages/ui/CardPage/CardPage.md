@@ -30,6 +30,7 @@ In addition to the props listed above, `<Card>` accepts the native attributes of
 Use it for simple content, or compose the card from `<Preview>` and `<Body>` when you need the preview area and a padded body:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Card } from 'rundom'
@@ -48,6 +49,7 @@ rundom(
 It renders a plain element; pass `as={Flex}` when you need Flex layout props such as `vertical`:
 
 ```:body View
+Unknown example: body
 ```
 ```tsx Code
 import { rundom, Body, Card } from 'rundom'
@@ -68,6 +70,7 @@ Add `<Preview>` above the body to render the dotted preview area.
 It accepts any content and native element attributes; pass `as={Flex}` for layout props:
 
 ```:preview View
+Unknown example: preview
 ```
 ```tsx Code
 import {
@@ -101,6 +104,7 @@ Add `<Header>` above the body to render a semantic `<header>` with the themed he
 It renders a plain element; pass `as={Flex}` for layout props:
 
 ```:header View
+Unknown example: header
 ```
 ```tsx Code
 import { rundom, Body, Card, Description, Flex, Header } from 'rundom'
@@ -123,6 +127,7 @@ rundom(
 The `size` prop changes the corner radius and the spacing inside the card parts:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import {
@@ -174,6 +179,7 @@ rundom(
 Numbers are converted to pixels, while strings are used as-is:
 
 ```:width View
+Unknown example: width
 ```
 ```tsx Code
 import { rundom, Body, Card } from 'rundom'
@@ -195,6 +201,7 @@ With `href` and a link component, the card works like [\<Link>](/ui/link) and in
 Add `clickable` to get the clickable style:
 
 ```:link View
+Unknown example: link
 ```
 ```tsx Code
 import {
@@ -229,6 +236,7 @@ A clickable card gets the clickable style: the pointer cursor, the hover lift an
 `clickable` defaults to `Boolean(onclick)`, so an `onclick` handler is enough. Pass `clickable={false}` to turn the style off:
 
 ```:clickable View
+Unknown example: clickable
 ```
 ```tsx Code
 import { rundom, Card, Body, CardTitle, Description, Flex, message } from 'rundom'

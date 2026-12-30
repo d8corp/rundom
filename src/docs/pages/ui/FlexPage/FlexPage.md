@@ -28,6 +28,7 @@ The `align` prop controls cross-axis alignment via [align-items](https://develop
 The example below applies a few values to the same set of children:
 
 ```:align View
+Unknown example: align
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -52,6 +53,7 @@ The `justify` prop controls main-axis alignment via [justify-content](https://de
 The example below distributes a few values across the main axis:
 
 ```:justify View
+Unknown example: justify
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -79,6 +81,7 @@ The `gap` prop sets the space between children:
 - An array `[row, column]` applies separate row and column gaps
 
 ```:gap View
+Unknown example: gap
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -101,6 +104,7 @@ Set `inline` to render the container as `display: inline-flex` instead of `displ
 This keeps the container in the text flow, so it sits on the same line as the surrounding content:
 
 ```:inline View
+Unknown example: inline
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -126,6 +130,7 @@ It accepts a single number or an array with 1–4 values (like CSS shorthand).
 The example below shows a single value and arrays of 2, 3 and 4 values:
 
 ```:padding View
+Unknown example: padding
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -158,6 +163,7 @@ The `reverse` prop reverses the flex direction.
 The children are declared as 1, 2, 3 but are rendered in reverse order:
 
 ```:reverse View
+Unknown example: reverse
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -181,6 +187,7 @@ By default, `<Flex>` lays out children in a row.
 Set `vertical` to arrange them in a column:
 
 ```:vertical View
+Unknown example: vertical
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -204,6 +211,7 @@ The `wrap` prop enables multi-line flex layout using `flex-wrap: wrap`.
 Children that don't fit in a single line move to the next one:
 
 ```:wrap View
+Unknown example: wrap
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -229,6 +237,7 @@ rundom(
 Set `flex` or `flex={n}` on a child `<Flex>` to make it expand and fill the available space, while the other child keeps its size:
 
 ```:flex View
+Unknown example: flex
 ```
 ```tsx Code
 import { rundom, Flex } from 'rundom'
@@ -255,6 +264,7 @@ rundom(
 By default `<Flex>` renders a `<div>`. The `as` prop lets you pick any tag from `HTMLElementTagNameMap` or any component, which is handy when the layout should also carry a semantic meaning such as `<nav>`, `<header>`, `<ul>` or `<li>`:
 
 ```:as View
+Unknown example: as
 ```
 ```tsx Code
 import { rundom, Flex, Link } from 'rundom'

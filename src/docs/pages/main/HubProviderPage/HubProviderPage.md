@@ -13,6 +13,7 @@ Every slot and update created inside the children belongs to that hub, which mak
 Create a hub and pass it to the provider. Slots created while the children render belong to that hub:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, HubProvider, useAction } from 'rundom'

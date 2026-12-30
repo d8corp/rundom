@@ -11,6 +11,7 @@ You can also render `<TableCell>` directly inside a native `<table>` when you bu
 [\<Table>](/ui/table) renders `<TableCell>` for every body cell by default. Each cell displays the matching field of the row:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Table } from 'rundom'
@@ -32,6 +33,7 @@ rundom(
 Pass `renderCell` to customize the cell content while keeping the default cell props: spread `props` into `<TableCell>` and render text or any JSX:
 
 ```:content View
+Unknown example: content
 ```
 ```tsx Code
 import {
@@ -68,6 +70,7 @@ Native `colspan` and `rowspan` merge cells across columns and rows.
 Use the components directly inside a native `<table>` when you need this markup:
 
 ```:spans View
+Unknown example: spans
 ```
 ```tsx Code
 import {

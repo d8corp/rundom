@@ -16,6 +16,7 @@ In addition to the props listed above, `<Typography>` accepts all standard `<art
 Wrap HTML content inside `<Typography>` to apply typography styles:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Typography } from 'rundom'
@@ -35,6 +36,7 @@ rundom(
 `<Typography>` is often combined with `<Markdown>` to format rendered markdown content:
 
 ```:markdown View
+Unknown example: markdown
 ```
 ```tsx Code
 import { rundom, Typography, Markdown } from 'rundom'
@@ -159,6 +161,7 @@ rundom(
 Use `flex` to control flex layout behavior when `<Typography>` is placed inside a flex container:
 
 ```:flex View
+Unknown example: flex
 ```
 ```tsx Code
 import { rundom, Typography, Flex } from 'rundom'

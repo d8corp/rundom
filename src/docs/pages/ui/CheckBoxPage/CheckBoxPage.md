@@ -31,6 +31,7 @@ By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='prima
 The simplest use case is a standalone checkbox, unchecked or checked:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, CheckBox, Flex } from 'rundom'
@@ -49,6 +50,7 @@ rundom(
 `<CheckBox>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
 ```:label View
+Unknown example: label
 ```
 ```tsx Code
 import { rundom, CheckBox, Flex, Text } from 'rundom'
@@ -81,6 +83,7 @@ And because a real `<input type="checkbox">` is rendered, `name` and `value` are
 The example combines both: subscription is checked by default and restores its state on `reset`, while both values are included in the submitted data:
 
 ```:form View
+Unknown example: form
 ```
 ```tsx Code
 import { rundom, Button, CheckBox, Flex, Text, message } from 'rundom'
@@ -124,6 +127,7 @@ The `checked` prop controls the state of the checkbox and accepts three values:
 Pass a `Slot` (or a getter) to drive the state from code:
 
 ```:checked View
+Unknown example: checked
 ```
 ```tsx Code
 import { rundom, Button, CheckBox, Flex, Text } from 'rundom'
@@ -160,6 +164,7 @@ The `disabled` prop blocks user interactions and applies the disabled style.
 It works with all three states: `true`, `false`, and `null`:
 
 ```:disabled View
+Unknown example: disabled
 ```
 ```tsx Code
 import { rundom, CheckBox, Flex } from 'rundom'
@@ -191,6 +196,7 @@ When `checked` is computed from another value, pair it with `onChange`: the chec
 while `onChange` updates the source. Here the mute checkbox is checked while the volume is zero:
 
 ```:onChange View
+Unknown example: onChange
 ```
 ```tsx Code
 import { rundom, CheckBox, Flex, Text } from 'rundom'
@@ -217,6 +223,7 @@ rundom(
 A common use case for the indeterminate state is a "Select All" checkbox that reflects the state of its children:
 
 ```:selectAll View
+Unknown example: selectAll
 ```
 ```tsx Code
 import { rundom, CheckBox, Flex, Text } from 'rundom'
@@ -285,6 +292,7 @@ rundom(
 `<CheckBox>` extends [\<Box>](/ui/box), so all Box props are available: the `color` theme, the box `size` and `view`, and its interaction state:
 
 ```:inherited View
+Unknown example: inherited
 ```
 ```tsx Code
 import { rundom, CheckBox, Flex } from 'rundom'

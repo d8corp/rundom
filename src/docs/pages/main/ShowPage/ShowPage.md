@@ -14,6 +14,7 @@ When the condition is reactive, only the content of `<Show>` is replaced. The co
 Pass the condition to `when` and the content as children. A `Slot` keeps the output in sync with its value:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Show } from 'rundom'
@@ -48,6 +49,7 @@ To replace the content only when the condition changes, pass a `Slot` that holds
 For example, `new Slot(() => count.value > 2)`:
 
 ```:when View
+Unknown example: when
 ```
 ```tsx Code
 import { rundom, Show } from 'rundom'
@@ -78,6 +80,7 @@ The difference is visible when the children remember the value they were mounted
 Click `Add` several times and compare the two lines:
 
 ```:mounts View
+Unknown example: mounts
 ```
 ```tsx Code
 import { rundom, Show } from 'rundom'
@@ -115,6 +118,7 @@ Passing a function is fine when every change of the values it reads also changes
 `fallback` takes the place of the children while the condition is falsy. When it is omitted, nothing is rendered:
 
 ```:fallback View
+Unknown example: fallback
 ```
 ```tsx Code
 import { rundom, Show } from 'rundom'
@@ -146,6 +150,7 @@ A component inside `<Show>` runs again on every mount, so its local state starts
 Click the counter, then toggle it twice:
 
 ```:children View
+Unknown example: children
 ```
 ```tsx Code
 import { rundom, Show } from 'rundom'
@@ -184,6 +189,7 @@ To keep the state, declare the `Slot` outside the component that `<Show>` remove
 Sometimes the content of `<Show>` depends on data that is not there yet, for example a profile of a user who has not signed in. The example below greets the user by name after sign in and shows **Guest** before that.
 
 ```:reactive View
+Unknown example: reactive
 ```
 ```tsx Code
 import { rundom, Show } from 'rundom'

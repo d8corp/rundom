@@ -29,6 +29,7 @@ In addition to the props listed above, `<Popover>` accepts all [\<Card>](/ui/car
 Place `<Popover>` inside the element that should open it. The default `popoverClickAdapter` opens the card on click, keeps it open when the card is clicked, and closes it on an outside click:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover } from 'rundom'
@@ -52,6 +53,7 @@ Since `<Popover>` renders a [\<Card>](/ui/card), it accepts the card surface, si
 Compose the content with [\<Preview>](/ui/card#preview), [\<Body>](/ui/card#content), [\<CardTitle>](/ui/card#content) and [\<Description>](/ui/description):
 
 ```:card View
+Unknown example: card
 ```
 ```tsx Code
 import {
@@ -85,6 +87,7 @@ Adapters can return another adapter, which becomes the context of nested popover
 The built-in click and hover adapters use it to keep the parent open while a child card is in use, so clicking inside a child or moving the pointer into it does not close the parent:
 
 ```:nested View
+Unknown example: nested
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover, popoverHoverAdapter } from 'rundom'
@@ -167,6 +170,7 @@ Static sides and alignments are passed to the theme as classes; dynamic values a
 Static example with every side and alignment:
 
 ```:staticPlacement View
+Unknown example: staticPlacement
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover } from 'rundom'
@@ -209,6 +213,7 @@ rundom(
 Dynamic example:
 
 ```:dynamicPlacement View
+Unknown example: dynamicPlacement
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover } from 'rundom'
@@ -252,6 +257,7 @@ By default the card is positioned near the element that contains `<Popover>`.
 The example positions the card near another card while keeping the button as the trigger element:
 
 ```:target View
+Unknown example: target
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover, Ref } from 'rundom'
@@ -281,6 +287,7 @@ rundom(
 It accepts the same values as `target` and defaults to it:
 
 ```:triggerTarget View
+Unknown example: triggerTarget
 ```
 ```tsx Code
 import { rundom, Button, Card, Flex, Popover, Ref } from 'rundom'
@@ -310,6 +317,7 @@ Pass a `Slot` to keep the state in the parent: adapters write into the same `Slo
 If `opened` is a read-only observable instead of a `Slot`, pass `onChangeOpened` to mirror the changes into your state.
 
 ```:controlled View
+Unknown example: controlled
 ```
 ```tsx Code
 import { rundom, Body, Button, Flex, Popover } from 'rundom'
@@ -343,6 +351,7 @@ When `rect` is a `Slot`, adapters write into it and a computed `Slot` can derive
 The example keeps the target rectangle in a `Slot` and derives the size label from it with a computed `Slot`:
 
 ```:rect View
+Unknown example: rect
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover } from 'rundom'
@@ -381,6 +390,7 @@ The hide delay is configured with `RD_UI_POPOVER_HIDE_DELAY` and is 300 ms by de
 `delay` is experimental and may be removed in the future.
 
 ```:delay View
+Unknown example: delay
 ```
 ```tsx Code
 import { rundom, Button, Flex, Popover, popoverHoverAdapter } from 'rundom'
@@ -404,6 +414,7 @@ By default the card keeps a hover-triggered popover open while the pointer is ov
 `noninteractive` disables pointer events on the card, so it behaves like a non-interactive hint:
 
 ```:noninteractive View
+Unknown example: noninteractive
 ```
 ```tsx Code
 import {
@@ -466,6 +477,7 @@ An adapter may return another adapter. The returned adapter receives the params 
 The example switches between the click, click-open, hover and focus adapters:
 
 ```:trigger View
+Unknown example: trigger
 ```
 ```tsx Code
 import {
@@ -515,6 +527,7 @@ rundom(
 The click and hover adapters observe the target size and call `update` when it changes, so the card follows a resizing target without extra setup. The example changes the width of the surrounding card with the `Resize` button:
 
 ```:updateSize View
+Unknown example: updateSize
 ```
 ```tsx Code
 import { rundom, Body, Button, Card, Flex, Popover } from 'rundom'
@@ -550,6 +563,7 @@ rundom(
 Build a custom adapter when the built-in behavior does not fit. The example keeps the card next to the target while the page scrolls instead of closing it, and leaves opening to a separate button. The card stays open until the button is pressed again:
 
 ```:adapter View
+Unknown example: adapter
 ```
 ```tsx Code
 import {
@@ -623,6 +637,7 @@ Pass a function that refreshes `rect` and calls `update` to reposition the card,
 `popoverContextMenuAdapter` opens the card at the pointer on right click and closes it on scroll or an outside click. It is experimental:
 
 ```:contextMenu View
+Unknown example: contextMenu
 ```
 ```tsx Code
 import { rundom, Card, Flex, Popover, popoverContextMenuAdapter } from 'rundom'
@@ -644,6 +659,7 @@ rundom(
 `popoverSelectionAdapter` opens the card next to the current text selection on `mouseup`, tracks the selection while scrolling and closes it on `mousedown`. It is experimental:
 
 ```:selectionAdapter View
+Unknown example: selectionAdapter
 ```
 ```tsx Code
 import { rundom, Card, Flex, Popover, popoverSelectionAdapter } from 'rundom'

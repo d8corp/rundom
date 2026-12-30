@@ -17,6 +17,7 @@ In addition to the props listed above, `<Divider>` accepts all standard `<hr>` e
 By default, `<Divider>` renders as a horizontal `<hr>` element:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
@@ -40,6 +41,7 @@ Use the `size` prop to control the thickness of the divider:
 - `'l'` — large
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
@@ -62,6 +64,7 @@ rundom(
 Set `vertical` to `true` to render a vertical divider:
 
 ```:vertical View
+Unknown example: vertical
 ```
 ```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
@@ -82,6 +85,7 @@ By default, the divider has margins.
 Set `flush` to `true` to remove them, so the divider reaches the edges of its container:
 
 ```:flush View
+Unknown example: flush
 ```
 ```tsx Code
 import { rundom, Divider, Flex } from 'rundom'

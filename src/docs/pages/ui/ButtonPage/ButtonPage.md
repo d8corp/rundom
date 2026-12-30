@@ -24,6 +24,7 @@ It offers color themes, sizes, shapes, fine-grained reactivity, and built-in man
 Pass a function to `onclick` to handle clicks:
 
 ```:onclick View
+Unknown example: onclick
 ```
 ```tsx Code
 import { rundom, Button, message } from 'rundom'
@@ -40,6 +41,7 @@ rundom(
 The handler can return a `Promise`, so you can use `async` functions directly:
 
 ```:onclickAsync View
+Unknown example: onclickAsync
 ```
 ```tsx Code
 import { rundom, Button } from 'rundom'
@@ -61,6 +63,7 @@ rundom(
 If `loading` is a `Slot` and `onclick` returns a `Promise`, `<Button>` turns `loading` on while the promise is pending and resets it when the promise settles:
 
 ```:onclickLoading View
+Unknown example: onclickLoading
 ```
 ```tsx Code
 import { rundom, Button } from 'rundom'
@@ -100,6 +103,7 @@ The exact colors and effects depend on the active theme, so choose a value by me
 Use the `disabled` prop to make an action unavailable.
 
 ```:color View
+Unknown example: color
 ```
 ```tsx Code
 import { rundom, Button, Flex } from 'rundom'
@@ -127,6 +131,7 @@ The `size` prop sets the dimensions, font size, and padding of the button:
 - `'l'`: large, prominent button.
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Button, Flex } from 'rundom'
@@ -147,6 +152,7 @@ The `loading` prop renders a spinner inside the button.
 To control it manually, pass any reactive `Slot` or getter function:
 
 ```:loading View
+Unknown example: loading
 ```
 ```tsx Code
 import { rundom, Button, Flex } from 'rundom'
@@ -176,6 +182,7 @@ Use `square` and `circle` to change the shape of the button:
 - `circle`: fully rounded edges. Combined with `square` it makes a circle, on its own it makes a pill.
 
 ```:squareCircle View
+Unknown example: squareCircle
 ```
 ```tsx Code
 import { rundom, Button, Flex, SearchIcon } from 'rundom'
@@ -206,6 +213,7 @@ Use the `as` prop to change the rendered HTML tag.
 With `as={Link}`, `<Button>` works like the [\<Link>](/ui/link) component: the link props, such as `href`, come from the rendered component, and internal links use client-side navigation.
 
 ```:asProperty View
+Unknown example: asProperty
 ```
 ```tsx Code
 import { rundom, Button, Flex, Link } from 'rundom'
@@ -229,6 +237,7 @@ The `disabled` prop blocks user interactions and applies the disabled style.
 It is reactive, so you can switch it at any time:
 
 ```:disabled View
+Unknown example: disabled
 ```
 ```tsx Code
 import { rundom, Button, Flex } from 'rundom'
@@ -258,6 +267,7 @@ This means you can use `color`, `view`, `level`, `size`, `square`, `circle` and 
 The example uses [\<Flex>](/ui/flex) to arrange an icon and a text inside the button:
 
 ```:flexProps View
+Unknown example: flexProps
 ```
 ```tsx Code
 import { rundom, Button, SearchIcon, Flex, Text } from 'rundom'

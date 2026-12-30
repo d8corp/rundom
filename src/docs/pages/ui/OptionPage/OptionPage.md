@@ -19,6 +19,7 @@ In addition to the props listed above, `<Option>` accepts all [\<Box>](/ui/box) 
 `selected` and `disabled` only change the presentation and interaction. The row content and selection are controlled by the parent — either [\<Options>](/ui/options) or your own handler:
 
 ```:states View
+Unknown example: states
 ```
 ```tsx Code
 import { rundom, Flex, Option } from 'rundom'
@@ -39,6 +40,7 @@ rundom(
 When you render `<Option>` directly, pass `selected` and handle `onclick` yourself. This example keeps the selected option in a `Slot`:
 
 ```:manual View
+Unknown example: manual
 ```
 ```tsx Code
 import { rundom, Flex, Option, Text } from 'rundom'
@@ -74,6 +76,7 @@ rundom(
 `<Options>` passes `selected`, `onclick`, and the row content to every default row. Use its `children` renderer to add custom content while keeping that behavior:
 
 ```:insideOptions View
+Unknown example: insideOptions
 ```
 ```tsx Code
 import { rundom, Option, Options } from 'rundom'
@@ -109,6 +112,7 @@ The renderer receives the row props and the raw value. Spread the props into `<O
 Every [\<Box>](/ui/box) prop is available. For example, `color` changes the filled view of a selected row:
 
 ```:colors View
+Unknown example: colors
 ```
 ```tsx Code
 import { rundom, Flex, Option } from 'rundom'

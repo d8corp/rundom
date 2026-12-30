@@ -24,6 +24,7 @@ It accepts any JSX, so the header can be composed from other components.
 When `summary` is omitted, only the disclosure [\<Arrow>](/ui/arrow) is rendered in `<summary>`, and the block still toggles:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Details } from 'rundom'
@@ -41,6 +42,7 @@ rundom(
 Pass JSX to `summary` to render a composed header, for example an [\<Eyebrow>](/ui/eyebrow) label:
 
 ```:customSummary View
+Unknown example: customSummary
 ```
 ```tsx Code
 import { rundom, Details, Eyebrow } from 'rundom'
@@ -64,6 +66,7 @@ rundom(
 The example keeps the open state in a `Slot` and mirrors it with a button:
 
 ```:controlled View
+Unknown example: controlled
 ```
 ```tsx Code
 import { rundom, Button, Details, Flex } from 'rundom'
@@ -88,6 +91,7 @@ rundom(
 Pass a static boolean to open the block initially:
 
 ```:readonly View
+Unknown example: readonly
 ```
 ```tsx Code
 import { rundom, Details } from 'rundom'
@@ -109,6 +113,7 @@ Changing a controlled `Slot` directly updates the block without emitting `onTogg
 The example shows a message when the block opens:
 
 ```:onToggle View
+Unknown example: onToggle
 ```
 ```tsx Code
 import { rundom, Details, message } from 'rundom'

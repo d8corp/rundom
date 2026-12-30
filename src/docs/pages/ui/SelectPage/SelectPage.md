@@ -35,6 +35,7 @@ In addition to the props listed above, `<Select>` accepts the other [\<Box>](/ui
 ---
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Select } from 'rundom'
@@ -51,6 +52,7 @@ rundom(
 ---
 
 ```:clearable View
+Unknown example: clearable
 ```
 ```tsx Code
 import { rundom, Select } from 'rundom'
@@ -70,6 +72,7 @@ rundom(
 The `placeholder` is shown while nothing is selected. The default placeholder is `Select`:
 
 ```:placeholder View
+Unknown example: placeholder
 ```
 ```tsx Code
 import { rundom, Flex, Select } from 'rundom'
@@ -93,6 +96,7 @@ It provides the search input and reports the query through `onSearch`, while the
 A local filter is the simplest implementation:
 
 ```:search View
+Unknown example: search
 ```
 ```tsx Code
 import { rundom, Select } from 'rundom'
@@ -124,6 +128,7 @@ By default the field renders the selected values as text and every row as a stri
 Pass `key` when values are objects, `renderOption` to customize the rows and `children` to customize the content shown in the field:
 
 ```:keyRenderValue View
+Unknown example: keyRenderValue
 ```
 ```tsx Code
 import { rundom, Box, CloseIcon, Flex, For, Option, Select, Text } from 'rundom'
@@ -194,6 +199,7 @@ rundom(
 Set `multiple` to allow selecting several values at once. `selected` then holds an array, and clicking a row adds its value to the array or removes it:
 
 ```:multiple View
+Unknown example: multiple
 ```
 ```tsx Code
 import { rundom, Flex, Select, Text } from 'rundom'

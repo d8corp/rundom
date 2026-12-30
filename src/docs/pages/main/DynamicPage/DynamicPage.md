@@ -15,6 +15,7 @@ All other props are passed to the rendered tag or component.
 An old price is crossed out and a new one is bold. The content is written once, only the tag differs:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Dynamic } from 'rundom'
@@ -44,6 +45,7 @@ When the `Slot` in `as` changes, the outer element is replaced, but the children
 Type something into the field, then toggle the frame:
 
 ```:children View
+Unknown example: children
 ```
 ```tsx Code
 import { rundom, Dynamic } from 'rundom'
@@ -75,6 +77,7 @@ rundom(
 Props of the chosen tag go right next to `as`:
 
 ```:as View
+Unknown example: as
 ```
 ```tsx Code
 import { rundom, Dynamic } from 'rundom'
@@ -90,6 +93,7 @@ rundom(
 To change the element on the fly, pass a `Slot`. A shopping list can switch between bullets and numbers without describing its items twice:
 
 ```:slot View
+Unknown example: slot
 ```
 ```tsx Code
 import { rundom, Dynamic } from 'rundom'
@@ -121,6 +125,7 @@ A component can change the whole structure of elements, not just one tag. The ma
 Type an address, then toggle the layout:
 
 ```:component View
+Unknown example: component
 ```
 ```tsx Code
 import { rundom, Dynamic } from 'rundom'

@@ -14,6 +14,7 @@ It is useful when a component chain has to be built from index-based siblings, f
 The render function receives the next `<Pipe>` element and the current depth. Return `children` to continue the chain or omit it to stop:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Pipe } from 'rundom'

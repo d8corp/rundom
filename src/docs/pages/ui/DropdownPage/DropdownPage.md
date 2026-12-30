@@ -28,6 +28,7 @@ In addition to the props listed above, `<Dropdown>` accepts all [\<Popover>](/ui
 Place `<Dropdown>` inside the element that should open it. The default `popoverClickAdapter` opens the list on click and closes it on an outside click:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Button, Dropdown } from 'rundom'
@@ -52,6 +53,7 @@ In single-selection mode the dropdown closes as soon as a row is picked, so the 
 The list is virtualized and measures its scroll container, so it needs a bounded height. Set it with the theme or with a `class`, so a long list scrolls while a short list shrinks to its content.
 
 ```:values View
+Unknown example: values
 ```
 ```tsx Code
 import { rundom, Button, Dropdown } from 'rundom'
@@ -79,6 +81,7 @@ rundom(
 `selected` controls the selection. It holds one value in single-selection mode and an array when `multiple` is `true`. The list also tracks the selection internally when the prop is omitted:
 
 ```:selected View
+Unknown example: selected
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex, Text } from 'rundom'
@@ -115,6 +118,7 @@ Clicking a row writes the value into the slot. If `selected` is a fixed value or
 Set `multiple` to allow selecting several values at once. `selected` then holds an array, and clicking a row adds its value to the array or removes it:
 
 ```:multiple View
+Unknown example: multiple
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex, Text } from 'rundom'
@@ -142,6 +146,7 @@ Without `selected`, the list starts with an empty array and keeps it up to date 
 `onSelect` receives the next selection after a row click: one value, or an array when `multiple` is `true`. In single-selection mode the dropdown closes after the pick; with `multiple` it stays open, so several rows can be toggled without reopening it:
 
 ```:onSelect View
+Unknown example: onSelect
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex, Text } from 'rundom'
@@ -171,6 +176,7 @@ rundom(
 Pass a renderer as `children` to replace the default `<Option>` row. It receives the same props as the [\<Options>](/ui/options#children) renderer — `value`, `selected`, `size` and `onclick` — and `value` is a reactive slot, so read it inside a reactive child:
 
 ```:children View
+Unknown example: children
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Option } from 'rundom'
@@ -204,6 +210,7 @@ rundom(
 `before` and `after` render extra content inside the popover, above and below the options list. They accept JSX, so a search field, a label, a separator, or a summary can live next to the list:
 
 ```:beforeAfter View
+Unknown example: beforeAfter
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Text } from 'rundom'
@@ -236,6 +243,7 @@ Since the card lays its content out vertically, `before` and `after` sit on top 
 `size` changes the row metrics and typography of the list. It accepts `'s'`, `'m'` (default), and `'l'`:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex } from 'rundom'
@@ -271,6 +279,7 @@ The row metrics come from the same theme variables as [\<Options>](/ui/options#s
 `key` tells the list how to identify a row. Pass a field name such as `'id'` or a function that receives the item. With objects, this keeps rows stable when the array is replaced by new instances that carry the same key, and the selection then holds the key value:
 
 ```:key View
+Unknown example: key
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex, Option, Text } from 'rundom'
@@ -316,6 +325,7 @@ rundom(
 `optionsProps` forwards extra props to the inner [\<Options>](/ui/options) list, for the cases the dedicated props do not cover. It accepts any options prop, such as `scrollbarProps`, `class` and `style`:
 
 ```:optionsProps View
+Unknown example: optionsProps
 ```
 ```tsx Code
 import { rundom, Button, Dropdown } from 'rundom'
@@ -347,6 +357,7 @@ Here `overflow: 'scroll'` keeps the scrollbar visible even when the list fits, s
 `placement` is inherited from [\<Popover>](/ui/popover#placement) and accepts a `side-alignment` pair. A drop-down usually fits the default `'auto-auto'`, which picks the side with the most free space, while a fixed side keeps the card above or below the trigger:
 
 ```:placement View
+Unknown example: placement
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex } from 'rundom'
@@ -376,6 +387,7 @@ rundom(
 `opened` holds the open state and is inherited from the popover. When it is omitted, `<Dropdown>` keeps its own state. Pass a `Slot` to open the list from elsewhere or to read its state:
 
 ```:controlled View
+Unknown example: controlled
 ```
 ```tsx Code
 import { rundom, Button, Dropdown, Flex, Text } from 'rundom'

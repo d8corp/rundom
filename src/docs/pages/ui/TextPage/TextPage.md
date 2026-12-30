@@ -36,6 +36,7 @@ For a custom size, pass it through `style`:
 The named sizes side by side:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -59,6 +60,7 @@ rundom(
 The `weight` prop sets the font weight:
 
 ```:weight View
+Unknown example: weight
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -88,6 +90,7 @@ rundom(
 The `color` prop sets the text color using one of the theme color variants:
 
 ```:color View
+Unknown example: color
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -120,6 +123,7 @@ For a custom color, pass it through `style`:
 The `italic` prop applies `font-style: italic` when set to `true`:
 
 ```:italic View
+Unknown example: italic
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -138,6 +142,7 @@ rundom(
 The `align` prop sets the text alignment using [`text-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align#values):
 
 ```:align View
+Unknown example: align
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -160,6 +165,7 @@ rundom(
 The `decoration` prop sets the text decoration using [`text-decoration-line`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-line#values):
 
 ```:decoration View
+Unknown example: decoration
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -183,6 +189,7 @@ The `nowrap` prop clamps the text to a single line or a specified number of line
 - When a number, clamps to that many lines.
 
 ```:nowrap View
+Unknown example: nowrap
 ```
 ```tsx Code
 import { rundom, Text, Flex, HTMLStyleProp } from 'rundom'
@@ -214,6 +221,7 @@ rundom(
 The `wrap` prop controls the text wrapping behavior using [`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap#values):
 
 ```:wrap View
+Unknown example: wrap
 ```
 ```tsx Code
 import { rundom, Text, Flex, HTMLStyleProp } from 'rundom'
@@ -245,6 +253,7 @@ rundom(
 The `break` prop controls how long words break across lines using [`word-break`](https://developer.mozilla.org/en-US/docs/Web/CSS/word-break#values):
 
 ```:break View
+Unknown example: break
 ```
 ```tsx Code
 import { rundom, Text, Flex, HTMLStyleProp } from 'rundom'
@@ -284,6 +293,7 @@ rundom(
 The `cursor` prop sets the CSS cursor style for the text:
 
 ```:cursor View
+Unknown example: cursor
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'
@@ -304,6 +314,7 @@ rundom(
 The `box` prop controls text box trimming and edge using [`text-box`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box):
 
 ```:box View
+Unknown example: box
 ```
 ```tsx Code
 import { rundom, Text, Flex } from 'rundom'

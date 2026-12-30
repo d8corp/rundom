@@ -12,6 +12,7 @@ You can also render `<TableRow>` directly inside a native `<table>` when you bui
 This is the low-level way to build a table without [\<Table>](/ui/table):
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import {
@@ -45,6 +46,7 @@ rundom(
 [\<Table>](/ui/table) renders `<TableRow>` for every row by default. Pass `renderRow` to customize a row while keeping the default cells: spread `props` into `<TableRow>` and add the attributes you need:
 
 ```:renderRow View
+Unknown example: renderRow
 ```
 ```tsx Code
 import { rundom, Table, TableRow } from 'rundom'
@@ -79,6 +81,7 @@ rundom(
 Every native `<tr>` attribute is available on `<TableRow>`, including `class`, `style`, `data-*`, `aria-*`, and event handlers. Forward them through `renderRow`:
 
 ```:attributes View
+Unknown example: attributes
 ```
 ```tsx Code
 import {

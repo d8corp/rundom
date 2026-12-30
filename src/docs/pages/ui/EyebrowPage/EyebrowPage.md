@@ -18,6 +18,7 @@ In addition to the props listed above, `<Eyebrow>` accepts all standard `<span>`
 Use `<Eyebrow>` as a short label above a heading:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Eyebrow, Flex, Text } from 'rundom'
@@ -36,6 +37,7 @@ rundom(
 The `color` prop changes the label color. The default is `primary`:
 
 ```:color View
+Unknown example: color
 ```
 ```tsx Code
 import { rundom, Eyebrow, Flex } from 'rundom'
@@ -61,6 +63,7 @@ rundom(
 The `size` prop controls the font size using the same seven named values as `<Text>`:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Eyebrow, Flex } from 'rundom'

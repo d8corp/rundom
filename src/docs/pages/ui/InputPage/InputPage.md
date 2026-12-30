@@ -33,6 +33,7 @@ Wrap the input in a [\<Field>](/ui/field) with a [\<Label>](/ui/label) when the 
 `<Input>` renders a native text input inside a [\<Box>](/ui/box) with the `surface` view, so it reuses the box structure and its props:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Input } from 'rundom'
@@ -46,6 +47,7 @@ rundom(<Input placeholder='Enter text' />)
 `placeholder` is forwarded to the native input and accepts a reactive value:
 
 ```:placeholder View
+Unknown example: placeholder
 ```
 ```tsx Code
 import { rundom, Flex, Input } from 'rundom'
@@ -66,6 +68,7 @@ rundom(
 Each value changes the font size, the padding and the corner radius of the box around the input:
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Flex, Input } from 'rundom'
@@ -86,6 +89,7 @@ rundom(
 With a reactive value the native input is kept in sync without re-creating the component, so several inputs can share one source:
 
 ```:value View
+Unknown example: value
 ```
 ```tsx Code
 import { rundom, Flex, Input } from 'rundom'
@@ -108,6 +112,7 @@ rundom(
 Clicking it clears the value through the same `value`/`onChange` channel as typing:
 
 ```:clearable View
+Unknown example: clearable
 ```
 ```tsx Code
 import { rundom, Input } from 'rundom'
@@ -122,6 +127,7 @@ rundom(<Input clearable placeholder='Enter text' />)
 They are typically used for icons or action buttons:
 
 ```:beforeAfter View
+Unknown example: beforeAfter
 ```
 ```tsx Code
 import { 
@@ -149,6 +155,7 @@ The input cannot be focused or edited, and its value is not submitted with the f
 The prop is reactive, so the state can be toggled at runtime:
 
 ```:disabled View
+Unknown example: disabled
 ```
 ```tsx Code
 import { rundom, Flex, Input, Toggle } from 'rundom'
@@ -174,6 +181,7 @@ rundom(
 The input stays focusable, its value can be selected, and the value is submitted with the form, but the user cannot change it:
 
 ```:readonly View
+Unknown example: readonly
 ```
 ```tsx Code
 import { rundom, Flex, Input, Toggle } from 'rundom'
@@ -201,6 +209,7 @@ Unlike [disabled](#disabled), a read-only input keeps its normal focus and form 
 Pass `true` for immediate focus, a number for a delay in milliseconds, or an `InputFocusOptions` object with `timeout` plus native `FocusOptions` such as `preventScroll` and `focusVisible`:
 
 ```:autofocus View
+Unknown example: autofocus
 ```
 ```tsx Code
 import { rundom, Button, Flex, Input, Show } from 'rundom'
@@ -235,6 +244,7 @@ The example mounts the input on demand, so the focus effect can be triggered mor
 The native input still updates immediately; only the reactive value is delayed:
 
 ```:debounce View
+Unknown example: debounce
 ```
 ```tsx Code
 import { rundom, Flex, Input } from 'rundom'
@@ -256,6 +266,7 @@ rundom(
 `name` is forwarded to the native input, so the value is submitted with the form like any other text field:
 
 ```:name View
+Unknown example: name
 ```
 ```tsx Code
 import { rundom, Button, Flex, Input, message } from 'rundom'
@@ -282,6 +293,7 @@ the browser blocks submission while the input is empty and shows its validation 
 Like the other props, it accepts a reactive value.
 
 ```:required View
+Unknown example: required
 ```
 ```tsx Code
 import { rundom, Button, Flex, Input, message } from 'rundom'
@@ -307,6 +319,7 @@ rundom(
 It works together with `value`, so the input can be controlled by any reactive source:
 
 ```:onChange View
+Unknown example: onChange
 ```
 ```tsx Code
 import { rundom, Flex, Input, Text } from 'rundom'
@@ -341,6 +354,7 @@ rundom(
 `inputRef` is an `HTMLRef<'input'>` that points to the native input after mount:
 
 ```:inputRef View
+Unknown example: inputRef
 ```
 ```tsx Code
 import { rundom, Button, Flex, Input, Ref } from 'rundom'
@@ -366,6 +380,7 @@ The browser stops accepting user input once the limit is reached, so extra typed
 A counter driven by `value` therefore never exceeds the limit.
 
 ```:maxLength View
+Unknown example: maxLength
 ```
 ```tsx Code
 import { rundom, Input, Text } from 'rundom'
@@ -395,6 +410,7 @@ It changes the browser keyboard, native validation and UI: `'email'` and `'url'`
 `value` and `onChange` still work with strings for every type.
 
 ```:type View
+Unknown example: type
 ```
 ```tsx Code
 import { rundom, Flex, Input } from 'rundom'
@@ -415,6 +431,7 @@ Like the other props, it accepts a reactive value.
 Put the input into a [\<Field>](/ui/field) with a [\<Label>](/ui/label) and a [\<Description>](/ui/description) when the input needs a caption and a hint:
 
 ```:field View
+Unknown example: field
 ```
 ```tsx Code
 import { rundom, Description, Field, Input, Label } from 'rundom'
@@ -435,6 +452,7 @@ rundom(
 The default `surface` view can be switched to `soft` when the input should carry a semantic color:
 
 ```:inherited View
+Unknown example: inherited
 ```
 ```tsx Code
 import { rundom, Flex, Input } from 'rundom'

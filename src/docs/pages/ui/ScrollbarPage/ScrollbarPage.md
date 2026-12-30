@@ -16,6 +16,7 @@ In addition to the props listed above, `<Scrollbar>` accepts all standard `<div>
 By default, `<Scrollbar>` renders as a `<div>` with `'auto'` overflow:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Scrollbar } from 'rundom'
@@ -38,6 +39,7 @@ By default, when the scrollbar appears or disappears, the content layout may shi
 Set `stable` to `true` to reserve space for the scrollbar gutter, preventing layout shifts:
 
 ```:stable View
+Unknown example: stable
 ```
 ```tsx Code
 import { rundom, Scrollbar, Flex, Button } from 'rundom'
@@ -89,6 +91,7 @@ rundom(
 Use the `overflow` prop to control the CSS [overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow) behavior:
 
 ```:overflow View
+Unknown example: overflow
 ```
 ```tsx Code
 import { rundom, Scrollbar, Flex } from 'rundom'

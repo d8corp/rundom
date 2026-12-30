@@ -22,6 +22,7 @@ In addition to the props listed above, `<Box>` accepts all standard element attr
 By default, `<Box>` renders with the `soft` view, the `neutral` color, the `'content'` level, and the `'m'` size:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -44,6 +45,7 @@ The box keeps its classes, so the surface style stays the same.
 Pass a component, for example [\<Link>](/ui/link), to get its behavior and props:
 
 ```:as View
+Unknown example: as
 ```
 ```tsx Code
 import { rundom, Box, Flex, Link } from 'rundom'
@@ -71,6 +73,7 @@ Use the `view` prop to change the visual style of the box:
 - `'ghost'`: a transparent background with no visible border.
 
 ```:view View
+Unknown example: view
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -106,6 +109,7 @@ The color affects the text, border, and background depending on the `view`.
 The `surface` view keeps a neutral background and uses the color only for hover and active borders.
 
 ```:color View
+Unknown example: color
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -162,6 +166,7 @@ Together with `size`, `level` selects one scale step from the theme, which sets 
 Every level supports all three sizes: use `level` to express the role and `size` to adjust it within that role.
 
 ```:level View
+Unknown example: level
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -194,6 +199,7 @@ Use the `size` prop to pick a step within the current `level`:
 Changing the size updates the box's dimensions, typography, spacing, and corner radius together.
 
 ```:size View
+Unknown example: size
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -219,6 +225,7 @@ The `interact` prop controls hover, click, and disabled feedback:
 - `'none'`: disables the built-in interaction styles without blocking the element itself.
 
 ```:interact View
+Unknown example: interact
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -264,6 +271,7 @@ rundom(
 With the default `'auto'` mode, pass `onclick` to make the box clickable automatically:
 
 ```:interactAuto View
+Unknown example: interactAuto
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -288,6 +296,7 @@ Use `square` to remove the extra horizontal padding and keep the box compact, wh
 - `'right'`: removes the extra padding on the right side only.
 
 ```:square View
+Unknown example: square
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -312,6 +321,7 @@ Use `circle` to give the box fully rounded corners:
 - `circle` with `square` makes a circle.
 
 ```:circle View
+Unknown example: circle
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -334,6 +344,7 @@ Combine `circle` with `view='soft'` to create a radiobutton-like element.
 Nest a smaller circle with `level='inline'` inside to show a selected state:
 
 ```:radiobox View
+Unknown example: radiobox
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'
@@ -355,6 +366,7 @@ Use a soft box to create a checkbox-like element.
 Add an icon or a small inner box with `level='inline'` to represent checked states:
 
 ```:checkbox View
+Unknown example: checkbox
 ```
 ```tsx Code
 import { rundom, Box, Flex, CheckIcon } from 'rundom'
@@ -382,6 +394,7 @@ Use a rounded box with two nested circles to build a toggle switch.
 Alternate a filled inner circle with a ghost one to represent the off and on states:
 
 ```:toggle View
+Unknown example: toggle
 ```
 ```tsx Code
 import { rundom, Box, Flex } from 'rundom'

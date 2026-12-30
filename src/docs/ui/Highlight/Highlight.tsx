@@ -90,7 +90,7 @@ export function Highlight<T extends DynamicType = 'div'> ({
           const found = Boolean(examples?.[key])
 
           example.set(found ? key : '')
-          ref.value.textContent = found ? '' : `Unknown example: ${key}`
+          ref.value.textContent = found ? '' : text || `Unknown example: ${key}`
 
           return
         }

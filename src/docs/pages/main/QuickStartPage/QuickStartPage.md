@@ -96,7 +96,7 @@ The following steps break down the generated files, explain how they work togeth
 
 Open `src/index.ts` in a project created by the Rundom CLI, or `src/index.tsx` in the Vite and InnetJS templates. This is where your application comes to life:
 
-```tsx
+```tsx src/index.ts
 import { rundom } from 'rundom'
 
 rundom('Hello World!')

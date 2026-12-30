@@ -11,6 +11,7 @@ The `<Code>` component renders inline code text using the `<code>` element.
 Use `<Code>` to render inline code fragments:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, Code, Flex } from 'rundom'
@@ -29,6 +30,7 @@ rundom(
 Any text or JSX can be passed as children:
 
 ```:content View
+Unknown example: content
 ```
 ```tsx Code
 import { rundom, Code, Flex } from 'rundom'

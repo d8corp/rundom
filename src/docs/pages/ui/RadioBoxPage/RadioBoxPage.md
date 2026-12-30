@@ -30,6 +30,7 @@ By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='prima
 The simplest use case is a standalone radio box, unchecked or checked:
 
 ```:basic View
+Unknown example: basic
 ```
 ```tsx Code
 import { rundom, RadioBox, Flex } from 'rundom'
@@ -48,6 +49,7 @@ rundom(
 `<RadioBox>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
 ```:label View
+Unknown example: label
 ```
 ```tsx Code
 import { rundom, RadioBox, Flex, Text } from 'rundom'
@@ -80,6 +82,7 @@ Give the radios the same `name` to make them a group, and a different `value` to
 the selected option is included in the submitted data, and `reset` restores the default choice:
 
 ```:form View
+Unknown example: form
 ```
 ```tsx Code
 import { rundom, Button, RadioBox, Flex, Text, message } from 'rundom'
@@ -124,6 +127,7 @@ the UI updates automatically whenever the value changes.
 Pass a `Slot` to drive the state from code:
 
 ```:checked View
+Unknown example: checked
 ```
 ```tsx Code
 import { rundom, Button, RadioBox, Flex, Text } from 'rundom'
@@ -158,6 +162,7 @@ The `disabled` prop blocks user interactions and applies the disabled style.
 It works with both states — checked and unchecked:
 
 ```:disabled View
+Unknown example: disabled
 ```
 ```tsx Code
 import { rundom, RadioBox, Flex } from 'rundom'
@@ -186,6 +191,7 @@ while `onChange` updates the source. Here the selected option is stored in one r
 state from it:
 
 ```:onChange View
+Unknown example: onChange
 ```
 ```tsx Code
 import { rundom, RadioBox, Flex, Text } from 'rundom'
@@ -229,6 +235,7 @@ rundom(
 `<RadioBox>` extends [\<Box>](/ui/box), so all Box props are available: the `color` theme, the box `size` and `view`, and its interaction state:
 
 ```:inherited View
+Unknown example: inherited
 ```
 ```tsx Code
 import { rundom, RadioBox, Flex } from 'rundom'
