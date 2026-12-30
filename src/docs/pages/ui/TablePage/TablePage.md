@@ -38,10 +38,6 @@ rundom(
 </table>
 ```
 
-```html Hello World!
-<div>Hello World!</div>
-```
-
 A column key such as `'name'` is used twice: as the header text and as the row field to display.
 
 `<Table>` is intentionally a rendering primitive. It does not impose a data model or implement sorting, filtering, pagination, selection, loading. Those behaviors belong to the application, while `<Table>` focuses on rendering the result accessibly and efficiently.
