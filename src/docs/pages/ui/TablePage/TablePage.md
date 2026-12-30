@@ -26,7 +26,12 @@ Keep row and column items as plain data and put functions and renderers in the c
 ## Columns
 ---
 
-`columns` is any iterable of column items, static or reactive. Columns have no required structure: a column can be a property name, an object, or any other value. By default a header cell renders the column key as text, and a body cell displays the matching field of the row when the column key names one:
+`columns` is any iterable of column items, static or reactive. Columns have no required structure: a column can be a property name, an object, or any other value. By default:
+
+- a header cell renders the column key as text;
+- a body cell renders the row field named by the column key.
+
+The default body cell supports string keys only. The cell is empty when the key is not a string, the row has no such field, or the value is `null` or `undefined`. Use [Render cell](#render-cell) for such data:
 
 ```tsx
 //! Code
@@ -45,7 +50,7 @@ rundom(
 //> columns
 ```
 
-Use [Render header cell](#render-header-cell), [Render cell](#render-cell), and [Render row](#render-row) when columns are objects or cells and rows need custom content.
+Use [Columns key](#columns-key) when columns are objects, and [Render header cell](#render-header-cell), [Render cell](#render-cell), or [Render row](#render-row) for custom content.
 `columns` is an `ObservableProp`, so a plain iterable, a getter, or a `Slot` works; updates are reconciled by the internal [\<For>](/for).
 
 ## Rows
@@ -111,36 +116,47 @@ rundom(
 )
 ```
 
-Without `rowsKey`, rows are compared by reference, so pass `rowsKey` when rows come from external updates.
+Without `rowsKey`, rows are compared by reference, so pass `rowsKey` when rows come from external updates. Keys must be unique.
 
 ## Columns key
 ---
 
-`columnsKey` tells the internal [\<For>](/for) how to identify each column. Pass a field name such as `'id'` or a function that receives the column item. With object columns, this keeps columns stable when the iterable is replaced by new instances that carry the same key:
+`columnsKey` tells the internal [\<For>](/for) how to identify each column. Pass a field name such as `'id'` or a function that receives the column item. The resulting key is also what the default cells use: the header renders it, and the body reads the row field with that name. Keys must be unique.
+
+Object columns keep their DOM when the iterable is replaced by new instances that carry the same key. Here `reverseColumns` replaces the columns, and the cells move with them:
 
 ```tsx
 //! View
 //> columnsKey
 //! Code
-import {
-  rundom,
-  Table,
-  TableCell,
-  TableHeaderCell,
-} from 'rundom'
+import { rundom, Button, Flex, Table } from 'rundom'
+import { Slot } from 'rune-hub'
+
+type Column = { id: 'name' | 'role' }
+
+const columns = new Slot((): Column[] => [
+  { id: 'name' },
+  { id: 'role' },
+])
+
+const reverseColumns = () => columns.set(
+  columns.raw.map(({ id }) => ({ id })).reverse(),
+)
 
 rundom(
-  <Table
-    rows={[
-      { name: 'Alice', role: 'Admin' },
-      { name: 'Bob', role: 'Editor' },
-    ]}
-    columns={[
-      { id: 'name', title: 'Name' },
-      { id: 'role', title: 'Role' },
-    ] as const}
-    columnsKey='id'
-  />
+  <Flex vertical gap={8} align='start'>
+    <Table
+      columns={columns}
+      columnsKey='id'
+      rows={[
+        { name: 'Alice', role: 'Admin' },
+        { name: 'Bob', role: 'Editor' },
+      ]}
+    />
+    <Button size='s' onclick={reverseColumns}>
+      Reverse columns
+    </Button>
+  </Flex>
 )
 ```
 
@@ -180,7 +196,7 @@ rundom(
 ```
 
 Like the cell renderer, this callback is reactive: update the columns iterable and the header cells update in place.
-`column` is a plain value for static columns and a reactive slot for reactive ones. See [Typing](#typing) for when TypeScript requires `renderHeaderCell`.
+`column` is a reactive slot when `columns` is reactive and `columnsKey` is set, and a plain value otherwise, so read it with `use` to support both. See [Typing](#typing) for when TypeScript requires `renderHeaderCell`.
 
 ## Render cell
 ---
@@ -211,7 +227,7 @@ rundom(
 
 The renderer params are `{ props, row, rowIndex, rowKey, column, columnIndex, columnKey }`.
 `props` contains the default content and is ready for [\<TableCell>](/ui/table-cell).
-`row` and `column` are plain values for static collections and reactive slots for reactive ones, so read them with `use` or inside a reactive expression to track updates.
+`row` is a reactive slot when `rows` is reactive and `rowsKey` is set, and a plain value otherwise; `column` follows the same rule with `columns` and `columnsKey`. Read them with `use` to support both.
 The renderer is reactive: updating `rows` or `columns` updates the cells in place. See [Typing](#typing) for when TypeScript requires `renderCell`.
 
 ## Render row
@@ -247,7 +263,7 @@ rundom(
 )
 ```
 
-Spread `props` into [\<TableRow>](/ui/table-row) to keep the default cells and add attributes or handlers for the row. Just like the other renderers, `row` and `rowIndex` are plain values for static collections and reactive slots for reactive ones.
+Spread `props` into [\<TableRow>](/ui/table-row) to keep the default cells and add attributes or handlers for the row. `row` follows the same rule as in [Render cell](#render-cell), and `rowIndex` is a reactive slot when `rows` is reactive.
 
 ## Size
 ---
@@ -323,7 +339,7 @@ rundom(
     ]}
     bodyProps={{
       class: 'users-body',
-      style: { 'background-color': '#fafafa' },
+      style: { 'font-weight': '800' },
     }}
   />
 )
@@ -360,7 +376,7 @@ rundom(
 
 `<Table>` infers row and column types from `columns`, `rows`, `columnsKey`, and `rowsKey` to catch mismatches at compile time.
 
-- `renderCell` is optional while every column key is a row field. If a column key is not a key of the row item, TypeScript requires `renderCell`. For example, when rows change from `name` to `userName` but `columns` still contains `'name'`, the default cell renderer cannot read the value, so `renderCell` becomes required and you map `'name'` to `row.userName` explicitly.
+- `renderCell` is optional while every column key is a string that names a required field of every row. Otherwise TypeScript requires `renderCell`: the field is missing or optional, the key is a number (for example, with array rows), or the row is not an object. For example, when rows change from `name` to `userName` but `columns` still contains `'name'`, map `'name'` to `row.userName` explicitly.
 - `renderHeaderCell` is optional while column keys can be displayed as text (`string | number`). With object columns or another non-text key type, TypeScript requires `renderHeaderCell`.
 - `columnsKey` and `rowsKey` determine the key types too: a field name yields the field value type, and a function yields its return type.
 

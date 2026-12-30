@@ -12,6 +12,8 @@ import {
 import { MarkdownTemplate } from '../../../templates'
 import description from './TablePage.md'
 
+type Column = { id: 'name' | 'role' }
+
 export default function TablePage () {
   const rows = new Slot(() => [
     { id: '1', name: 'Alice', role: 'Admin' },
@@ -26,6 +28,15 @@ export default function TablePage () {
       role: 'Viewer',
     },
   ])
+
+  const columns = new Slot((): Column[] => [
+    { id: 'name' },
+    { id: 'role' },
+  ])
+
+  const reverseColumns = () => columns.set(
+    columns.raw.map(({ id }) => ({ id })).reverse(),
+  )
 
   const examples: HighlightExamples = {
     columns: (
@@ -60,17 +71,19 @@ export default function TablePage () {
       />
     ),
     columnsKey: (
-      <Table
-        rows={[
-          { name: 'Alice', role: 'Admin' },
-          { name: 'Bob', role: 'Editor' },
-        ]}
-        columns={[
-          { id: 'name', title: 'Name' },
-          { id: 'role', title: 'Role' },
-        ] as const}
-        columnsKey='id'
-      />
+      <Flex vertical gap={8} align='start'>
+        <Table
+          columns={columns}
+          columnsKey='id'
+          rows={[
+            { name: 'Alice', role: 'Admin' },
+            { name: 'Bob', role: 'Editor' },
+          ]}
+        />
+        <Button size='s' onclick={reverseColumns}>
+          Reverse columns
+        </Button>
+      </Flex>
     ),
     renderHeaderCell: (
       <Table
@@ -158,6 +171,7 @@ export default function TablePage () {
           { name: 'Bob', role: 'Editor' },
         ]}
         bodyProps={{
+          class: 'users-body',
           style: { 'font-weight': '800' },
         }}
       />

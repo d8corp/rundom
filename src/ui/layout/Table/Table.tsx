@@ -133,7 +133,7 @@ export type TableProps<
   C extends TableColumn<R> = TableColumn<R>,
   RK extends ForKey<R> = ForKey<R>,
   CK extends ForKey<C> = ForKey<C>,
-> = TablePropsBase<R, C, RK, CK> & (GetForKey<ForType<C>, CK> extends keyof ForType<R> ? {
+> = TablePropsBase<R, C, RK, CK> & (GetForKey<ForType<C>, CK> extends keyof ForType<R> & string ? {
   /** Replaces the default cell renderer. */
   renderCell?: RenderTableCell<R, C, RK, CK>
 } : {
@@ -214,9 +214,9 @@ export function TableComponent<
                         ? inject(row, row => typeof row === 'object' &&
                       row !== null &&
                       columnKey in row
-                          ? String(row[columnKey as keyof typeof row])
-                          : String(rowKey))
-                        : String(rowKey),
+                          ? String(row[columnKey as keyof typeof row] ?? '')
+                          : undefined)
+                        : undefined,
                     },
                     row,
                     rowIndex,
