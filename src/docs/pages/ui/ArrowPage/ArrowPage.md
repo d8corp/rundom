@@ -14,10 +14,9 @@ It inherits the current text color, so a parent control can color it automatical
 ## Basic usage
 ---
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Flex, Arrow } from 'rundom'
 
 rundom(
@@ -35,10 +34,9 @@ rundom(
 
 `direction` controls which way the arrow points: `'down'` (default), `'top'`, `'right'`, or `'left'`.
 
-```tsx
-//! View
-//> direction
-//! Code
+```:direction View
+```
+```tsx Code
 import { rundom, Flex, Arrow, RadioBox, type ArrowDirection } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -68,10 +66,9 @@ rundom(
 
 `size` sets the arrow dimensions in pixels. The default is `1em`.
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Flex, Arrow } from 'rundom'
 
 rundom(
@@ -89,10 +86,9 @@ rundom(
 
 `color` accepts any CSS color value. The default is `currentColor`, so the arrow follows the text color of its parent.
 
-```tsx
-//! View
-//> color
-//! Code
+```:color View
+```
+```tsx Code
 import { rundom, Flex, Arrow } from 'rundom'
 
 rundom(

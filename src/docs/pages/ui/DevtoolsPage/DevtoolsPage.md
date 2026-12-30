@@ -13,8 +13,7 @@ It runs its own hub, so it can be mounted next to the application root without s
 
 Mount `<Devtools>` next to the application, usually only in development:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Devtools } from 'rundom'
 
 if (import.meta.env?.DEV === 'true') {
@@ -56,10 +55,10 @@ The default styles of `<Devtools>` come from the theme and are configured with e
 
 Set `RD_UI_DEVTOOLS` to a module alias, and `<Devtools>` will be taken from the `Devtools` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_DEVTOOLS='@theme/devtools'
-//! theme/devtools.tsx
+```
+```tsx theme/devtools.tsx
 import { DevtoolsComponent, DevtoolsProps } from 'rundom'
 
 export function Devtools (props: DevtoolsProps) {

@@ -18,8 +18,7 @@ For static data that never changes, the standard JavaScript `map` method is suff
 
 For static data that won't change, you can use the standard `map` method:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom } from 'rundom'
 const names = ['Mike', 'Alex', 'Dan']
 
@@ -34,8 +33,7 @@ rundom(
 
 However, when working with a reactive state, the `<For>` component provides optimized rendering and automatic updates:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, For } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -63,8 +61,7 @@ The child function receives two reactive parameters:
 
 The `key` tells `<For>` how to identify each item uniquely, enabling efficient updates when the list changes.
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, For } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -89,8 +86,7 @@ rundom(
 
 You can also use a function for more complex key generation:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, For } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -126,8 +122,7 @@ This is crucial for performance and for preserving UI state (like input focus)
 Pass `fallback` to render content while the collection is empty.
 It appears instead of the items and swaps back automatically when the list fills up, for both static and reactive collections:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, For } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -149,8 +144,7 @@ rundom(
 
 Nest `For` components to render hierarchical data structures like categories with items, nested comments, or tree views:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, For } from 'rundom'
 import { Slot } from 'rune-hub'
 

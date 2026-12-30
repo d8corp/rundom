@@ -32,10 +32,9 @@ Wrap the input in a [\<Field>](/ui/field) with a [\<Label>](/ui/label) when the 
 
 `<Input>` renders a native text input inside a [\<Box>](/ui/box) with the `surface` view, so it reuses the box structure and its props:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Input } from 'rundom'
 
 rundom(<Input placeholder='Enter text' />)
@@ -46,10 +45,9 @@ rundom(<Input placeholder='Enter text' />)
 
 `placeholder` is forwarded to the native input and accepts a reactive value:
 
-```tsx
-//! View
-//> placeholder
-//! Code
+```:placeholder View
+```
+```tsx Code
 import { rundom, Flex, Input } from 'rundom'
 
 rundom(
@@ -67,10 +65,9 @@ rundom(
 `size` comes from [\<Box>](/ui/box) and accepts `'s'`, `'m'` and `'l'` (default `'m'`).
 Each value changes the font size, the padding and the corner radius of the box around the input:
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Flex, Input } from 'rundom'
 
 rundom(
@@ -88,10 +85,9 @@ rundom(
 `value` accepts a plain string, a getter or a `Slot`.
 With a reactive value the native input is kept in sync without re-creating the component, so several inputs can share one source:
 
-```tsx
-//! View
-//> value
-//! Code
+```:value View
+```
+```tsx Code
 import { rundom, Flex, Input } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -111,10 +107,9 @@ rundom(
 `clearable` adds a close icon after the input while the value is not empty.
 Clicking it clears the value through the same `value`/`onChange` channel as typing:
 
-```tsx
-//! View
-//> clearable
-//! Code
+```:clearable View
+```
+```tsx Code
 import { rundom, Input } from 'rundom'
 
 rundom(<Input clearable placeholder='Enter text' />)
@@ -126,10 +121,9 @@ rundom(<Input clearable placeholder='Enter text' />)
 `before` and `after` accept any JSX and are placed on the sides of the input.
 They are typically used for icons or action buttons:
 
-```tsx
-//! View
-//> beforeAfter
-//! Code
+```:beforeAfter View
+```
+```tsx Code
 import { 
   rundom,
   Input,
@@ -154,10 +148,9 @@ rundom(
 The input cannot be focused or edited, and its value is not submitted with the form.
 The prop is reactive, so the state can be toggled at runtime:
 
-```tsx
-//! View
-//> disabled
-//! Code
+```:disabled View
+```
+```tsx Code
 import { rundom, Flex, Input, Toggle } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -180,10 +173,9 @@ rundom(
 `readonly` makes the native input read-only.
 The input stays focusable, its value can be selected, and the value is submitted with the form, but the user cannot change it:
 
-```tsx
-//! View
-//> readonly
-//! Code
+```:readonly View
+```
+```tsx Code
 import { rundom, Flex, Input, Toggle } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -208,10 +200,9 @@ Unlike [disabled](#disabled), a read-only input keeps its normal focus and form 
 `autofocus` focuses the input after mount.
 Pass `true` for immediate focus, a number for a delay in milliseconds, or an `InputFocusOptions` object with `timeout` plus native `FocusOptions` such as `preventScroll` and `focusVisible`:
 
-```tsx
-//! View
-//> autofocus
-//! Code
+```:autofocus View
+```
+```tsx Code
 import { rundom, Button, Flex, Input, Show } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -243,10 +234,9 @@ The example mounts the input on demand, so the focus effect can be triggered mor
 `true` uses the default 300 ms, a number sets the delay in milliseconds.
 The native input still updates immediately; only the reactive value is delayed:
 
-```tsx
-//! View
-//> debounce
-//! Code
+```:debounce View
+```
+```tsx Code
 import { rundom, Flex, Input } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -265,10 +255,9 @@ rundom(
 
 `name` is forwarded to the native input, so the value is submitted with the form like any other text field:
 
-```tsx
-//! View
-//> name
-//! Code
+```:name View
+```
+```tsx Code
 import { rundom, Button, Flex, Input, message } from 'rundom'
 
 const submitForm = (e: SubmitEvent) => {
@@ -292,10 +281,9 @@ rundom(
 the browser blocks submission while the input is empty and shows its validation message.
 Like the other props, it accepts a reactive value.
 
-```tsx
-//! View
-//> required
-//! Code
+```:required View
+```
+```tsx Code
 import { rundom, Button, Flex, Input, message } from 'rundom'
 
 const submitForm = (e: SubmitEvent) => {
@@ -318,10 +306,9 @@ rundom(
 `onChange` receives the new string value after input or debounce.
 It works together with `value`, so the input can be controlled by any reactive source:
 
-```tsx
-//! View
-//> onChange
-//! Code
+```:onChange View
+```
+```tsx Code
 import { rundom, Flex, Input, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -353,10 +340,9 @@ rundom(
 
 `inputRef` is an `HTMLRef<'input'>` that points to the native input after mount:
 
-```tsx
-//! View
-//> inputRef
-//! Code
+```:inputRef View
+```
+```tsx Code
 import { rundom, Button, Flex, Input, Ref } from 'rundom'
 
 const inputRef = new Ref<HTMLInputElement>()
@@ -379,10 +365,9 @@ The reference is populated after the element is created, so access `inputRef.val
 The browser stops accepting user input once the limit is reached, so extra typed or pasted characters are dropped.
 A counter driven by `value` therefore never exceeds the limit.
 
-```tsx
-//! View
-//> maxLength
-//! Code
+```:maxLength View
+```
+```tsx Code
 import { rundom, Input, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -409,10 +394,9 @@ Like the other props, it accepts a reactive value.
 It changes the browser keyboard, native validation and UI: `'email'` and `'url'` are validated on submit, while `'password'` masks the characters.
 `value` and `onChange` still work with strings for every type.
 
-```tsx
-//! View
-//> type
-//! Code
+```:type View
+```
+```tsx Code
 import { rundom, Flex, Input } from 'rundom'
 
 rundom(
@@ -430,10 +414,9 @@ Like the other props, it accepts a reactive value.
 
 Put the input into a [\<Field>](/ui/field) with a [\<Label>](/ui/label) and a [\<Description>](/ui/description) when the input needs a caption and a hint:
 
-```tsx
-//! View
-//> field
-//! Code
+```:field View
+```
+```tsx Code
 import { rundom, Description, Field, Input, Label } from 'rundom'
 
 rundom(
@@ -451,10 +434,9 @@ rundom(
 `<Input>` extends [\<Box>](/ui/box), so the `color`, `view`, `interact`, `padding`, `gap` and other layout props are available.
 The default `surface` view can be switched to `soft` when the input should carry a semantic color:
 
-```tsx
-//! View
-//> inherited
-//! Code
+```:inherited View
+```
+```tsx Code
 import { rundom, Flex, Input } from 'rundom'
 
 rundom(
@@ -486,10 +468,10 @@ The `disabled` state is passed to the box as its interaction, so the box theme s
 
 `<Input>` can be wrapped through the `RD_THEME__TRANSFORM__INPUT` theme module, which receives the base component and must return a component:
 
-```tsx
-//! .env
+```tsx .env
 RD_THEME__TRANSFORM__INPUT='@theme/input'
-//! theme/input.tsx
+```
+```tsx theme/input.tsx
 import { InputComponent, InputProps } from 'rundom'
 
 export default function transform (Input: typeof InputComponent) {

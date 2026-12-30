@@ -11,10 +11,9 @@ You can also render `<TableRow>` directly inside a native `<table>` when you bui
 `<TableRow>` wraps a group of cells. Use [\<TableCell>](/ui/table-cell) for body cells and [\<TableHeaderCell>](/ui/table-header-cell) for header cells, or native `<td>` and `<th>` elements.
 This is the low-level way to build a table without [\<Table>](/ui/table):
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import {
   rundom,
   TableCell,
@@ -45,10 +44,9 @@ rundom(
 
 [\<Table>](/ui/table) renders `<TableRow>` for every row by default. Pass `renderRow` to customize a row while keeping the default cells: spread `props` into `<TableRow>` and add the attributes you need:
 
-```tsx
-//! View
-//> renderRow
-//! Code
+```:renderRow View
+```
+```tsx Code
 import { rundom, Table, TableRow } from 'rundom'
 
 const rows = [
@@ -80,10 +78,9 @@ rundom(
 
 Every native `<tr>` attribute is available on `<TableRow>`, including `class`, `style`, `data-*`, `aria-*`, and event handlers. Forward them through `renderRow`:
 
-```tsx
-//! View
-//> attributes
-//! Code
+```:attributes View
+```
+```tsx Code
 import {
   rundom,
   Table,
@@ -129,10 +126,10 @@ The default styles of `<TableRow>` come from the theme and are configured with e
 
 Set `RD_UI_TABLE_ROW` to a module alias, and `<TableRow>` will be taken from the `TableRow` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TABLE_ROW='@theme/table-row'
-//! theme/table-row.tsx
+```
+```tsx theme/table-row.tsx
 import { TableRowComponent, TableRowProps } from 'rundom'
 
 export function TableRow (props: TableRowProps) {

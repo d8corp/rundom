@@ -3,7 +3,7 @@ import { Title } from '@docs/ui'
 import { slugify } from '@docs/utils'
 import type { TxtCodeBlockNode, TxtHeaderNode, TxtNode } from '@textlint/ast-node-types'
 
-import type { HighlightExamples } from '../Highlight/Highlight'
+import type { HighlightBlock, HighlightExamples } from '../Highlight/Highlight'
 import { Highlight } from '../Highlight/Highlight'
 
 import { JSXNode } from '../../../types'
@@ -13,6 +13,30 @@ import { Code, Divider, Markdown } from '../../../ui'
 export interface DocMarkdownProps extends MarkdownProps {
   examples?: HighlightExamples
 }
+
+const toBlock = ({ value, lang, meta }: TxtCodeBlockNode): HighlightBlock => ({
+  code: value,
+  lang: lang || 'text',
+  title: meta?.trim() || undefined,
+})
+
+const groupCodeBlocks = (nodes: TxtNode[]) => nodes.reduce<(TxtNode | TxtCodeBlockNode[])[]>((result, node) => {
+  if (node.type !== 'CodeBlock') {
+    result.push(node)
+
+    return result
+  }
+
+  const last = result[result.length - 1]
+
+  if (Array.isArray(last)) {
+    last.push(node as TxtCodeBlockNode)
+  } else {
+    result.push([node as TxtCodeBlockNode])
+  }
+
+  return result
+}, [])
 
 export function DocMarkdown ({ text, map, ...props }: DocMarkdownProps) {
   if (!text) return
@@ -29,6 +53,12 @@ export function DocMarkdown ({ text, map, ...props }: DocMarkdownProps) {
           let currentSectionChildren: TxtNode[] = []
           let currentSectionId: string | undefined
 
+          const renderNodes = (nodes: TxtNode[]) => groupCodeBlocks(nodes).map(node => (
+            Array.isArray(node)
+              ? new JSXNode(Highlight, { blocks: node.map(toBlock), examples: props.examples })
+              : render(node as any, render)
+          ))
+
           const pushCurrentSection = () => {
             if (currentSectionChildren.length > 0) {
               if (currentSectionId) {
@@ -37,11 +67,11 @@ export function DocMarkdown ({ text, map, ...props }: DocMarkdownProps) {
                 sections.push(
                   new JSXNode('section', {
                     style: { 'view-timeline': `${timelineName} block` },
-                    children: currentSectionChildren.map(child => render(child, render)),
+                    children: renderNodes(currentSectionChildren),
                   }),
                 )
               } else {
-                sections.push(...currentSectionChildren.map(child => render(child, render)))
+                sections.push(...renderNodes(currentSectionChildren))
               }
             }
           }
@@ -75,9 +105,8 @@ export function DocMarkdown ({ text, map, ...props }: DocMarkdownProps) {
         Code: ({ value }) => new JSXNode(Code, {
           children: value,
         }),
-        CodeBlock: ({ value, lang }: TxtCodeBlockNode) => new JSXNode(Highlight, {
-          code: value,
-          lang: String(lang),
+        CodeBlock: (node) => new JSXNode(Highlight, {
+          blocks: [toBlock(node)],
           examples: props.examples,
         }),
         ...map,

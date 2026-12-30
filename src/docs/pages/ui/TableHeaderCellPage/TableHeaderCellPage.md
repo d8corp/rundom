@@ -10,10 +10,9 @@ You can also render `<TableHeaderCell>` directly inside a native `<table>` when 
 
 [\<Table>](/ui/table) renders `<TableHeaderCell>` for every header cell by default. Each header cell displays the column key:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Table } from 'rundom'
 
 rundom(
@@ -32,10 +31,9 @@ rundom(
 
 Pass `renderHeaderCell` to customize the header cell content while keeping the default props: spread `props` into `<TableHeaderCell>` and render the column title or any content:
 
-```tsx
-//! View
-//> renderHeaderCell
-//! Code
+```:renderHeaderCell View
+```
+```tsx Code
 import {
   rundom,
   Table,
@@ -72,10 +70,9 @@ rundom(
 Use the native `headers` attribute on a cell to reference the header cells that describe it.
 When you build a table manually inside a native `<table>`, render the header, rows, and cells directly:
 
-```tsx
-//! View
-//> headers
-//! Code
+```:headers View
+```
+```tsx Code
 import {
   rundom,
   TableCell,
@@ -123,10 +120,10 @@ The default styles of `<TableHeaderCell>` come from the theme and are configured
 
 Set `RD_UI_TABLE_HEADER_CELL` to a module alias, and `<TableHeaderCell>` will be taken from the `TableHeaderCell` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TABLE_HEADER_CELL='@theme/table-header-cell'
-//! theme/table-header-cell.tsx
+```
+```tsx theme/table-header-cell.tsx
 import {
   TableHeaderCellComponent,
   TableHeaderCellProps,

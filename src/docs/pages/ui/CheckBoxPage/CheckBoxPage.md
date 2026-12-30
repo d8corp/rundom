@@ -30,10 +30,9 @@ By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='prima
 
 The simplest use case is a standalone checkbox, unchecked or checked:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, CheckBox, Flex } from 'rundom'
 
 rundom(
@@ -49,10 +48,9 @@ rundom(
 
 `<CheckBox>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
-```tsx
-//! View
-//> label
-//! Code
+```:label View
+```
+```tsx Code
 import { rundom, CheckBox, Flex, Text } from 'rundom'
 
 rundom(
@@ -82,10 +80,9 @@ This creates an uncontrolled checkbox — the browser DOM manages its state, so 
 And because a real `<input type="checkbox">` is rendered, `name` and `value` are submitted with the form like any other checkbox.
 The example combines both: subscription is checked by default and restores its state on `reset`, while both values are included in the submitted data:
 
-```tsx
-//! View
-//> form
-//! Code
+```:form View
+```
+```tsx Code
 import { rundom, Button, CheckBox, Flex, Text, message } from 'rundom'
 
 rundom(
@@ -126,10 +123,9 @@ The `checked` prop controls the state of the checkbox and accepts three values:
 
 Pass a `Slot` (or a getter) to drive the state from code:
 
-```tsx
-//! View
-//> checked
-//! Code
+```:checked View
+```
+```tsx Code
 import { rundom, Button, CheckBox, Flex, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -163,10 +159,9 @@ rundom(
 The `disabled` prop blocks user interactions and applies the disabled style.
 It works with all three states: `true`, `false`, and `null`:
 
-```tsx
-//! View
-//> disabled
-//! Code
+```:disabled View
+```
+```tsx Code
 import { rundom, CheckBox, Flex } from 'rundom'
 
 rundom(
@@ -195,10 +190,9 @@ Use the `onChange` callback to react to state changes. It receives the next bool
 When `checked` is computed from another value, pair it with `onChange`: the checkbox only reads the derived state,
 while `onChange` updates the source. Here the mute checkbox is checked while the volume is zero:
 
-```tsx
-//! View
-//> onChange
-//! Code
+```:onChange View
+```
+```tsx Code
 import { rundom, CheckBox, Flex, Text } from 'rundom'
 import { get, set, slot } from 'rune-hub'
 
@@ -222,10 +216,9 @@ rundom(
 
 A common use case for the indeterminate state is a "Select All" checkbox that reflects the state of its children:
 
-```tsx
-//! View
-//> selectAll
-//! Code
+```:selectAll View
+```
+```tsx Code
 import { rundom, CheckBox, Flex, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -278,8 +271,7 @@ rundom(
 
 Customize the styling with a regular CSS class name:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, CheckBox } from 'rundom'
 
 rundom(
@@ -292,10 +284,9 @@ rundom(
 
 `<CheckBox>` extends [\<Box>](/ui/box), so all Box props are available: the `color` theme, the box `size` and `view`, and its interaction state:
 
-```tsx
-//! View
-//> inherited
-//! Code
+```:inherited View
+```
+```tsx Code
 import { rundom, CheckBox, Flex } from 'rundom'
 
 rundom(
@@ -343,10 +334,10 @@ The checkbox itself is a `<Box>` with `view='soft'` and `size='s'`, so its base 
 Set `RD_UI_CHECK_BOX` to a module alias, and `<CheckBox>` will be taken from the `CheckBox` export of that module.
 It is handy for testing, for example, to add `data-testid` to every checkbox:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_CHECK_BOX='@theme/check-box'
-//! theme/check-box.tsx
+```
+```tsx theme/check-box.tsx
 import { CheckBoxComponent, CheckBoxProps } from 'rundom'
 
 export function CheckBox (props: CheckBoxProps) {

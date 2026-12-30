@@ -15,10 +15,9 @@ In addition to the props listed above, `<Typography>` accepts all standard `<art
 
 Wrap HTML content inside `<Typography>` to apply typography styles:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Typography } from 'rundom'
 
 rundom(
@@ -35,10 +34,9 @@ rundom(
 
 `<Typography>` is often combined with `<Markdown>` to format rendered markdown content:
 
-```tsx
-//! View
-//> markdown
-//! Code
+```:markdown View
+```
+```tsx Code
 import { rundom, Typography, Markdown } from 'rundom'
 
 const content = `This is a paragraph with some text.
@@ -160,10 +158,9 @@ rundom(
 
 Use `flex` to control flex layout behavior when `<Typography>` is placed inside a flex container:
 
-```tsx
-//! View
-//> flex
-//! Code
+```:flex View
+```
+```tsx Code
 import { rundom, Typography, Flex } from 'rundom'
 
 rundom(
@@ -185,8 +182,7 @@ rundom(
 
 Customize the styling with a regular CSS class name:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Typography } from 'rundom'
 
 rundom(
@@ -210,10 +206,10 @@ The default styles of `<Typography>` come from the theme and are configured with
 
 Set `RD_UI_TYPOGRAPHY` to a module alias, and `<Typography>` will be taken from the `Typography` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TYPOGRAPHY='@theme/typography'
-//! theme/typography.tsx
+```
+```tsx theme/typography.tsx
 import { TypographyComponent, TypographyProps } from 'rundom'
 
 export function Typography (props: TypographyProps) {

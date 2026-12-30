@@ -2,8 +2,7 @@
 
 Use built-in components like [\<For>](/for) and [\<Show>](/show) to manage conditional rendering, loops, and dynamic layouts natively in JSX.
 
-```tsx
-//! index.tsx
+```tsx index.tsx
 import { rundom, Show, For } from 'rundom'
 import { search, found, values } from './store.ts'
 
@@ -23,8 +22,8 @@ rundom(
     </Show>
   </>
 )
-
-//! store.ts
+```
+```tsx store.ts
 import { Slot } from 'rune-hub'
 
 const list = [

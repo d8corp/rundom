@@ -16,8 +16,7 @@ It defers loading a component's code until it is actually needed, reducing the i
 
 Use the `lazy()` utility together with dynamic `import()` to define a lazily loaded component:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Lazy, lazy } from 'rundom'
 
 rundom(
@@ -30,8 +29,7 @@ rundom(
 
 The component loaded with `import()` can use `export default`:
 
-```tsx
-//! src/UserProfile.tsx
+```tsx src/UserProfile.tsx
 export default function UserProfile () {
   return (
     <div>
@@ -48,8 +46,7 @@ export default function UserProfile () {
 By default, `<Lazy>` instantiates the loaded component without any props (`<Component />`).
 If the component requires props, provide a custom `render` function:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Lazy, lazy } from 'rundom'
 
 rundom(
@@ -67,8 +64,7 @@ rundom(
 The `component` prop accepts a reactive `Slot`.
 When the slot's value changes, `<Lazy>` loads and renders the new component automatically:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Lazy, lazy } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -107,8 +103,7 @@ Already loaded components are cached, so switching back to a previously loaded t
 
 Use the `show` prop to delay loading until a condition is met (e.g. when opening a dialog or drawer):
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Lazy, lazy } from 'rundom'
 import { Slot } from 'rune-hub'
 

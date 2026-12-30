@@ -29,10 +29,9 @@ In addition to the props listed above, `<Card>` accepts the native attributes of
 `<Card>` renders its children directly.
 Use it for simple content, or compose the card from `<Preview>` and `<Body>` when you need the preview area and a padded body:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Card } from 'rundom'
 
 rundom(
@@ -48,10 +47,9 @@ rundom(
 `<Body>` wraps the card body and applies the themed padding and gap.
 It renders a plain element; pass `as={Flex}` when you need Flex layout props such as `vertical`:
 
-```tsx
-//! View
-//> body
-//! Code
+```:body View
+```
+```tsx Code
 import { rundom, Body, Card } from 'rundom'
 
 rundom(
@@ -69,10 +67,9 @@ rundom(
 Add `<Preview>` above the body to render the dotted preview area.
 It accepts any content and native element attributes; pass `as={Flex}` for layout props:
 
-```tsx
-//! View
-//> preview
-//! Code
+```:preview View
+```
+```tsx Code
 import {
   rundom,
   Body,
@@ -103,10 +100,9 @@ rundom(
 Add `<Header>` above the body to render a semantic `<header>` with the themed header styles.
 It renders a plain element; pass `as={Flex}` for layout props:
 
-```tsx
-//! View
-//> header
-//! Code
+```:header View
+```
+```tsx Code
 import { rundom, Body, Card, Description, Flex, Header } from 'rundom'
 
 rundom(
@@ -126,10 +122,9 @@ rundom(
 
 The `size` prop changes the corner radius and the spacing inside the card parts:
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import {
   rundom,
   Body,
@@ -178,10 +173,9 @@ rundom(
 `width` and `height` accept numbers or CSS strings.
 Numbers are converted to pixels, while strings are used as-is:
 
-```tsx
-//! View
-//> width
-//! Code
+```:width View
+```
+```tsx Code
 import { rundom, Body, Card } from 'rundom'
 
 rundom(
@@ -200,10 +194,9 @@ Use the `as` prop to render a navigable or clickable card.
 With `href` and a link component, the card works like [\<Link>](/ui/link) and internal paths use client-side navigation.
 Add `clickable` to get the clickable style:
 
-```tsx
-//! View
-//> link
-//! Code
+```:link View
+```
+```tsx Code
 import {
   rundom,
   Body,
@@ -235,10 +228,9 @@ rundom(
 A clickable card gets the clickable style: the pointer cursor, the hover lift and the focus ring.
 `clickable` defaults to `Boolean(onclick)`, so an `onclick` handler is enough. Pass `clickable={false}` to turn the style off:
 
-```tsx
-//! View
-//> clickable
-//! Code
+```:clickable View
+```
+```tsx Code
 import { rundom, Card, Body, CardTitle, Description, Flex, message } from 'rundom'
 
 rundom(
@@ -277,10 +269,10 @@ The default styles of `<Card>` and its parts come from the theme and are configu
 
 Set `RD_UI_CARD` to a module alias, and `<Card>` will be taken from the `Card` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_CARD='@theme/card'
-//! theme/card.tsx
+```
+```tsx theme/card.tsx
 import { CardComponent, CardProps } from 'rundom'
 
 export function Card (props: CardProps) {

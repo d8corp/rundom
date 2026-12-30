@@ -12,8 +12,7 @@ For a comprehensive introduction to JSX syntax and transformation, see the [JSX 
 In `rundom`, a `JSXElement` represents any value that can be rendered into the DOM.
 The framework handles different types intelligently, converting them into DOM nodes, text content, or reactive bindings as needed.
 
-```tsx
-//! Valid JSX Elements
+```tsx Valid JSX Elements
 import {
   rundom,
   type JSXElement,
@@ -56,8 +55,7 @@ type JSXElement = BaseJSXElement | Promise<BaseJSXElement>
 The most common `JSXElement` type is a standard JSX expression representing an HTML element.
 These are transformed at compile time into calls that create real DOM nodes.
 
-```tsx
-//! JSX DOM Elements
+```tsx JSX DOM Elements
 import { rundom } from 'rundom'
 
 rundom(<h1>Title</h1>)
@@ -65,8 +63,7 @@ rundom(<h1>Title</h1>)
 
 JSX DOM elements support all standard HTML attributes and event handlers:
 
-```tsx
-//! With Attributes
+```tsx With Attributes
 import { rundom } from 'rundom'
 
 const handleClick = () => {
@@ -92,8 +89,7 @@ For a detailed guide on JSX DOM Elements, their attributes, events, and styling,
 Components are functions that return `JSXElement` (or `JSX.Element`) values.
 When you use a component in JSX syntax, it creates a JSX component element.
 
-```tsx
-//! Component Usage
+```tsx Component Usage
 import { rundom } from 'rundom'
 
 interface GreetingProps {
@@ -109,8 +105,7 @@ rundom(<Greeting name="World" />)
 
 Components can also be **asynchronous** (`async` functions returning a promise):
 
-```tsx
-//! Async Component
+```tsx Async Component
 async function AsyncGreeting () {
   const user = await fetch('/api/user').then(res => res.json())
   return <h1>Hello, {user.name}!</h1>
@@ -127,8 +122,7 @@ For a comprehensive guide on component patterns, props, children, async componen
 Raw DOM elements created via `document.createElement()` or obtained from the DOM API are valid `JSXElement` values.
 `rundom` inserts them directly into the DOM without any transformation.
 
-```tsx
-//! Raw DOM Elements
+```tsx Raw DOM Elements
 import { rundom } from 'rundom'
 
 const h1 = document.createElement('h1')
@@ -145,8 +139,7 @@ This is useful when integrating with third-party libraries.
 String values are rendered as text nodes in the DOM.
 HTML special characters are automatically escaped, preventing XSS attacks.
 
-```tsx
-//! String Elements
+```tsx String Elements
 const Text = () => 'Hello World'
 
 const SafeText = () => {
@@ -157,8 +150,7 @@ const SafeText = () => {
 
 Strings can be embedded within JSX:
 
-```tsx
-//! Embedded Strings
+```tsx Embedded Strings
 import { rundom } from 'rundom'
 
 rundom(<p>{'This is a string'}</p>)
@@ -171,16 +163,14 @@ rundom(<p>This is a string</p>)
 
 Number values are converted to strings and rendered as text nodes.
 
-```tsx
-//! Number Elements
+```tsx Number Elements
 const Counter = () => 42
 const Zero = () => 0
 ```
 
 Number can be embedded within JSX:
 
-```tsx
-//! Embedded Numbers
+```tsx Embedded Numbers
 interface ExampleProps {
   a: number
   b: number
@@ -201,8 +191,7 @@ function Example ({ a, b }: ExampleProps) {
 `null` and `undefined` values render nothing.
 They are useful for conditional rendering when you want to omit content entirely.
 
-```tsx
-//! Null & Undefined
+```tsx Null & Undefined
 const Empty1 = () => null
 const Empty2 = () => undefined
 const Empty3 = () => {} // implicit undefined
@@ -210,8 +199,7 @@ const Empty3 = () => {} // implicit undefined
 
 Use them in conditional expressions:
 
-```tsx
-//! Conditional Rendering
+```tsx Conditional Rendering
 interface ConditionalProps {
   value: boolean
 }
@@ -228,16 +216,14 @@ function Conditional ({ value }: ConditionalProps) {
 
 Boolean values (`true`, `false`) render nothing, similar to `null` and `undefined`.
 
-```tsx
-//! Boolean Elements
+```tsx Boolean Elements
 const BoolTrue = () => true
 const BoolFalse = () => false
 ```
 
 Booleans are useful in logical expressions:
 
-```tsx
-//! Logical Expressions
+```tsx Logical Expressions
 import { Slot } from 'rune-hub'
 
 const Conditional = () => {
@@ -256,8 +242,7 @@ const Conditional = () => {
 
 Symbol values render nothing, similar to `null`, `undefined`, and booleans.
 
-```tsx
-//! Symbol Elements
+```tsx Symbol Elements
 const SymbolComp = () => Symbol()
 const NamedSymbol = () => Symbol('ignored')
 ```
@@ -270,8 +255,7 @@ Symbols are rarely used as return values but are handled gracefully by `rundom`.
 Arrays of `JSXElement` values are flattened and rendered sequentially.
 Each element in the array is processed according to its type.
 
-```tsx
-//! Array Elements
+```tsx Array Elements
 const List = () => [
   <li>Item 1</li>,
   <li>Item 2</li>,
@@ -281,8 +265,7 @@ const List = () => [
 
 Arrays can contain mixed types:
 
-```tsx
-//! Mixed Array
+```tsx Mixed Array
 const Mixed = () => [
   'Text',
   42,
@@ -299,8 +282,7 @@ For efficient list rendering with automatic reconciliation, use the built-in **[
 Fragments let you group multiple elements without adding an extra DOM node.
 Use the short syntax `<>...</>` or the explicit `<Fragment>...</Fragment>`.
 
-```tsx
-//! Fragment Syntax
+```tsx Fragment Syntax
 const Header = () => (
   <>
     <h1>Title</h1>
@@ -319,8 +301,7 @@ Functions and `Slot` objects create **reactive bindings** — the core mechanism
 When you return a function or pass a function as a child, `rundom` establishes a reactive dependency.
 The function is automatically re-executed whenever the state it accesses changes.
 
-```tsx
-//! Reactive Functions
+```tsx Reactive Functions
 import { Slot } from 'rune-hub'
 
 const ReactiveText = () => {
@@ -332,8 +313,7 @@ const ReactiveText = () => {
 
 You can use reactive functions within JSX:
 
-```tsx
-//! Inline Reactive Functions
+```tsx Inline Reactive Functions
 import { Slot } from 'rune-hub'
 
 const Counter = () => {
@@ -354,8 +334,7 @@ const Counter = () => {
 A `Slot` is a reactive container from the `rune-hub` library.
 When you pass a `Slot` directly as a `JSXElement` or attribute value, `rundom` automatically subscribes to it and updates the DOM when the slot's value changes.
 
-```tsx
-//! Slot Elements
+```tsx Slot Elements
 import { Slot } from 'rune-hub'
 
 const SlotComponent = () => {
@@ -367,8 +346,7 @@ const SlotComponent = () => {
 
 You can pass slots directly as children or attributes:
 
-```tsx
-//! Slot as Children & Attributes
+```tsx Slot as Children & Attributes
 import { Slot } from 'rune-hub'
 
 const StyledText = () => {
@@ -392,8 +370,7 @@ const StyledText = () => {
 `rundom` **never re-executes the component function**.
 When state changes, only the specific DOM properties bound to that state are updated.
 
-```tsx
-//! Surgical Updates
+```tsx Surgical Updates
 import { Slot } from 'rune-hub'
 
 const SurgicalUpdate = () => {
@@ -427,8 +404,7 @@ When you click the button, the paragraph's color changes instantly, but the comp
 Promises that resolve to a valid `BaseJSXElement` are supported directly.
 `rundom` awaits the promise and automatically inserts the resolved content into the DOM once it is available.
 
-```tsx
-//! Direct Promise
+```tsx Direct Promise
 import { rundom } from 'rundom'
 
 const message = fetch('/api/message')
@@ -440,8 +416,7 @@ rundom(message)
 
 Promises can also be embedded directly within JSX expressions:
 
-```tsx
-//! Embedded Promise
+```tsx Embedded Promise
 import { rundom } from 'rundom'
 
 const stats = fetch('/api/stats')
@@ -460,8 +435,7 @@ rundom(
 
 To display a loading indicator or fallback UI while promises or async components are pending, wrap them in [\<Suspense>](/suspense):
 
-```tsx
-//! With Suspense
+```tsx With Suspense
 import { rundom, Suspense } from 'rundom'
 
 function UserProfile () {
@@ -483,8 +457,7 @@ rundom(
 
 Components can also be `async` functions that return `Promise<BaseJSXElement>`. An async component can `await` data before producing JSX, and `<Suspense>` keeps showing the fallback until the component resolves:
 
-```tsx
-//! Async Component with Suspense
+```tsx Async Component with Suspense
 import { rundom, Suspense } from 'rundom'
 
 interface User {

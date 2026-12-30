@@ -27,10 +27,9 @@ By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='prima
 
 The simplest use case is a standalone toggle, off or on:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Flex, Toggle } from 'rundom'
 
 rundom(
@@ -46,10 +45,9 @@ rundom(
 
 `<Toggle>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
-```tsx
-//! View
-//> label
-//! Code
+```:label View
+```
+```tsx Code
 import { rundom, Flex, Text, Toggle } from 'rundom'
 
 rundom(
@@ -76,10 +74,9 @@ The `checked` prop controls the state of the toggle:
 
 Pass a `Slot` (or a getter) to drive the state from code:
 
-```tsx
-//! View
-//> checked
-//! Code
+```:checked View
+```
+```tsx Code
 import { rundom, Button, Flex, Text, Toggle } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -108,10 +105,9 @@ rundom(
 
 The `disabled` prop blocks user interactions and applies the disabled style:
 
-```tsx
-//! View
-//> disabled
-//! Code
+```:disabled View
+```
+```tsx Code
 import { rundom, Flex, Toggle } from 'rundom'
 
 rundom(
@@ -136,10 +132,9 @@ Use the `onChange` callback to react to state changes. It receives the next bool
 When `checked` is computed from another value, pair it with `onChange`: the toggle only reads the derived state,
 while `onChange` updates the source. Here the mute toggle is on while the volume is zero:
 
-```tsx
-//! View
-//> onChange
-//! Code
+```:onChange View
+```
+```tsx Code
 import { rundom, Flex, Text, Toggle } from 'rundom'
 import { get, set, slot } from 'rune-hub'
 
@@ -163,10 +158,9 @@ rundom(
 
 `<Toggle>` extends [\<Box>](/ui/box), so all Box props are available: the `color` theme and the box `size`:
 
-```tsx
-//! View
-//> inherited
-//! Code
+```:inherited View
+```
+```tsx Code
 import { rundom, Flex, Toggle } from 'rundom'
 
 rundom(
@@ -206,10 +200,10 @@ The toggle is a `<Box>` with `view='soft'` and `size='s'`, so its colors and siz
 Set `RD_UI_TOGGLE` to a module alias, and `<Toggle>` will be taken from the `Toggle` export of that module.
 It is handy for testing, for example, to add `data-testid` to every toggle:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TOGGLE='@theme/toggle'
-//! theme/toggle.tsx
+```
+```tsx theme/toggle.tsx
 import { ToggleComponent, ToggleProps } from 'rundom'
 
 export function Toggle (props: ToggleProps) {

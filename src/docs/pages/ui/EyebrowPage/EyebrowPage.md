@@ -17,10 +17,9 @@ In addition to the props listed above, `<Eyebrow>` accepts all standard `<span>`
 
 Use `<Eyebrow>` as a short label above a heading:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Eyebrow, Flex, Text } from 'rundom'
 
 rundom(
@@ -36,10 +35,9 @@ rundom(
 
 The `color` prop changes the label color. The default is `primary`:
 
-```tsx
-//! View
-//> color
-//! Code
+```:color View
+```
+```tsx Code
 import { rundom, Eyebrow, Flex } from 'rundom'
 
 rundom(
@@ -62,10 +60,9 @@ rundom(
 
 The `size` prop controls the font size using the same seven named values as `<Text>`:
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Eyebrow, Flex } from 'rundom'
 
 rundom(
@@ -97,10 +94,10 @@ Color and size classes are inherited from `<Text>` and configured with `RD_THEME
 
 Set `RD_UI_EYEBROW` to a module alias, and `<Eyebrow>` will be taken from the `Eyebrow` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_EYEBROW='@theme/eyebrow'
-//! theme/eyebrow.tsx
+```
+```tsx theme/eyebrow.tsx
 import { EyebrowComponent, EyebrowProps } from 'rundom'
 
 export function Eyebrow (props: EyebrowProps) {

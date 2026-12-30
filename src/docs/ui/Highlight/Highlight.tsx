@@ -9,28 +9,35 @@ import { useEffect } from '../../../hooks'
 import type { JSXElement, ObservableProp } from '../../../types'
 import type { FlexProps, IconProps } from '../../../ui'
 import { Button, CheckIcon, CopyIcon, Flex, HtmlIcon, JsonIcon, Markdown, TerminalIcon, TypeScriptIcon, Typography } from '../../../ui'
-import { inject, injectAll, Ref, use, viewTransition } from '../../../utils'
+import { injectAll, Ref, use, viewTransition } from '../../../utils'
 import $styles from './Highlight.module.scss'
 
 export type HighlightExamples = Record<string, JSXElement>
 
-const icons = {
-  ts: <TypeScriptIcon />,
-  tsx: <TypeScriptIcon />,
-  shell: <TerminalIcon />,
-  html: <HtmlIcon />,
-  json: <JsonIcon />,
-} satisfies Record<string, JSXElement>
+const icons: Record<string, (props: IconProps) => JSXElement> = {
+  ts: TypeScriptIcon,
+  tsx: TypeScriptIcon,
+  shell: TerminalIcon,
+  bash: TerminalIcon,
+  html: HtmlIcon,
+  json: JsonIcon,
+}
 
-export type HighlightProps<T extends DynamicType = 'div'> = FlexProps<T> & {
+export interface HighlightBlock {
   code: string
   lang: string
+  title?: string
+}
+
+const getExampleKey = (lang: string) => lang.startsWith(':') ? lang.slice(1) : ''
+
+export type HighlightProps<T extends DynamicType = 'div'> = FlexProps<T> & {
+  blocks: HighlightBlock[]
   examples?: HighlightExamples
 }
 
 export function Highlight<T extends DynamicType = 'div'> ({
-  code,
-  lang,
+  blocks,
   examples,
   class: className,
   ...props
@@ -38,25 +45,12 @@ export function Highlight<T extends DynamicType = 'div'> ({
   const ref = new Ref<HTMLPreElement>()
   const copied = new Slot(function copied () { return false })
   const example = new Slot(function example () { return '' })
+  const tab = new Slot(function highlightTab () { return 0 })
+  const code = new Slot(function highlightCode () { return blocks[tab.value].code.trim() })
   let copyTimer: any
 
   const root = injectAll([$styles.root, className], classes)
-
-  const hasLand = lang in Prism.languages
-
-  const rawData = code.trim().split('//!').map((line, index) => {
-    if (!index) return ['', line]
-
-    const titleRaw = line.split('\n', 1)[0]
-    const code = line.slice(titleRaw.length)
-    const title = titleRaw.trim()
-
-    return [title, code]
-  })
-
-  const [[, sharedCode], ...tabs] = rawData.length > 1 ? rawData : [['', ''], ...rawData]
-
-  const hasTabs = Boolean(sharedCode) || Boolean(tabs.length > 1)
+  const hasTabs = blocks.length > 1
 
   const copy = (codeText: ObservableProp<string>) => () => {
     navigator.clipboard.writeText(use(codeText))
@@ -77,88 +71,67 @@ export function Highlight<T extends DynamicType = 'div'> ({
     return copied.value ? <CheckIcon {...props} /> : <CopyIcon {...props} />
   }
 
+  const Icon = ({ lang }: { lang: string }) => {
+    const LangIcon = getExampleKey(lang) ? undefined : icons[lang]
+
+    return LangIcon && <LangIcon />
+  }
+
   const Content = () => {
-    if (!hasTabs) {
-      const codeText = tabs[0][1].trim()
-
-      if (hasLand) {
-        useEffect(() => {
-          if (ref.value) {
-            ref.value.innerHTML = Prism.highlight(codeText, Prism.languages[lang], lang)
-          }
-        })
-      }
-
-      return (
-        <>
-          <Flex vertical class={$styles.header}>
-            <Flex padding={[12, 16]} class={$styles.title} gap={8} align='center'>
-              {inject(lang, lang => icons[lang as keyof typeof icons])}
-              <Typography class={$styles.titleText} flex>
-                <Markdown text={tabs.length === 1 ? tabs[0][0] : tabs[1][0]} />
-              </Typography>
-              <Button size='s' square view='ghost' onclick={copy(codeText)}>
-                <IconCopy size={12} />
-              </Button>
-            </Flex>
-          </Flex>
-          <div class={$styles.code}>
-            <pre
-              class={inject(lang, lang => `language-${lang}`)}
-              ref={ref}
-            >
-              {!hasLand && codeText}
-            </pre>
-          </div>
-        </>
-      )
-    }
-
-    const tab = new Slot(function highlightTab () { return 0 })
-
-    const code = new Slot(function highlightFullCode () {
-      const [, currentCode] = tabs[tab.value]
-
-      return sharedCode ? `${sharedCode}${currentCode.trim()}` : currentCode.trim()
-    })
-
     useEffect(() => {
       return new Slot(function renderPrisma () {
         if (!ref.value) return
 
-        const fullCode = code.value
+        const text = code.value
+        const { lang } = blocks[tab.value]
+        const key = getExampleKey(lang)
 
-        if (fullCode.startsWith('//>')) {
-          const key = fullCode.slice(3).trim()
+        if (key) {
+          const found = Boolean(examples?.[key])
 
-          if (examples?.[key]) {
-            example.set(key)
-            ref.value.innerHTML = ''
+          example.set(found ? key : '')
+          ref.value.textContent = found ? '' : `Unknown example: ${key}`
 
-            return
-          }
+          return
         }
 
         example.set('')
-        ref.value.innerHTML = hasLand ? Prism.highlight(fullCode, Prism.languages[lang], lang) : fullCode
+
+        if (lang in Prism.languages) {
+          ref.value.innerHTML = Prism.highlight(text, Prism.languages[lang], lang)
+        } else {
+          ref.value.textContent = text
+        }
       }).on()
     })
 
     return (
       <>
         <Flex vertical class={$styles.header}>
-          <Flex padding={[12, 16]} class={$styles.title} gap={12} align='center'>
-            <Flex flex class={$styles.tabs}>
-              {tabs.map(([title], index) => (
-                <span
-                  class={() => classes([$styles.tab, index === tab.value && $styles.selected])}
-                  onclick={() => tab.set(index)}
-                >
-                  {title}
-                </span>
-              ))}
-            </Flex>
-            <Show when={() => code.value && !code.value.startsWith('//>')}>
+          <Flex padding={[12, 16]} class={$styles.title} gap={hasTabs ? 12 : 8} align='center'>
+            {hasTabs
+              ? (
+                <Flex flex class={$styles.tabs}>
+                  {blocks.map(({ title, lang }, index) => (
+                    <span
+                      class={() => classes([$styles.tab, index === tab.value && $styles.selected])}
+                      onclick={() => tab.set(index)}
+                    >
+                      <Icon lang={lang} />
+                      <span class={$styles.tabText}>{title || (getExampleKey(lang) ? 'View' : lang)}</span>
+                    </span>
+                  ))}
+                </Flex>
+                )
+              : (
+                <>
+                  <Icon lang={blocks[0].lang} />
+                  <Typography class={$styles.titleText} flex>
+                    <Markdown text={blocks[0].title} />
+                  </Typography>
+                </>
+                )}
+            <Show when={() => !getExampleKey(blocks[tab.value].lang)}>
               <Button square view='ghost' size='s' onclick={copy(code)}>
                 <IconCopy size={12} />
               </Button>
@@ -167,7 +140,7 @@ export function Highlight<T extends DynamicType = 'div'> ({
         </Flex>
         <div class={$styles.code}>
           {() => examples?.[example.value]}
-          <pre class={inject(lang, lang => `language-${lang}`)} ref={ref} />
+          <pre class={() => `language-${blocks[tab.value].lang}`} ref={ref} />
         </div>
       </>
     )

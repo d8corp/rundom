@@ -1,6 +1,6 @@
 ---
 description: docs page content conventions (per-prop sections, table anchors, examples). Read before adding or editing pages in src/docs/pages.
-updated: 2026-12-25
+updated: 2026-12-30
 ---
 
 # Docs Page Conventions
@@ -12,7 +12,8 @@ updated: 2026-12-25
 - Keep anchors in sync with the heading: lowercase, spaces to hyphens, punctuation dropped (`## Flex property` → `#flex-property`).
 - Inherited props may stay unlinked; describe inherited props that are not listed in the table in prose.
 - In prose, mention other components as links to their pages: `<Popover>` is a [\<Card>](/ui/card) that appears next to a target element. The component the page documents stays in code without a link. Escape the angle brackets in link text.
-- Interactive examples use the markers `//! View`, `//> <key>`, `//! Code`; `<key>` must exist in the page component's `examples` object. Keep each snippet self-contained: imports, data, and `rundom(...)`.
+- Put the title of a code block after the language: ```` ```tsx src/index.tsx ````. Code blocks that follow each other with no text between them are merged into one block with tabs, each with its own language and title. Separate them with prose to keep them apart. A block with a title needs a language; use `text` for plain text.
+- Interactive examples are adjacent `tsx Code` and `:<key> View` blocks. The `:<key> View` block is empty: the key replaces the language and must exist in the page component's `examples` object. Keep each snippet self-contained: imports, data, and `rundom(...)`.
 - Write snippets for narrow screens: split long imports across lines and keep the rest of the code short enough to read on a phone without horizontal scrolling.
 - Keep examples declarative: state updates and other business logic live in named functions above `rundom()` (`const addValue = () => ...`), and handlers are passed by reference (`onclick={addValue}`). Use an inline arrow only to bind an argument in a list (`onclick={() => select(item)}`) or for a trivial callback with no logic.
 - Give every section at least one example, and more when a section covers several behaviors. `## What's Next?` is the only section that does not need one.

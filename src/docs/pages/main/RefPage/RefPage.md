@@ -3,8 +3,7 @@
 `Ref` provides a way to access DOM elements directly in your components.
 Create a `Ref` instance and attach it to an element using the `ref` attribute:
 
-```tsx
-//! Basic ref example
+```tsx Basic ref example
 import { Ref, useEffect } from 'rundom'
 
 function Content () {
@@ -31,8 +30,7 @@ The `Ref` is populated after the component mounts, so you should access `ref.val
 
 You can manage multiple refs in a single component for complex interactions:
 
-```tsx
-//! Different element types
+```tsx Different element types
 import { Ref, useEffect } from 'rundom'
 
 function MediaForm () {
@@ -62,8 +60,7 @@ function MediaForm () {
 
 When using refs with conditional rendering components like `Show` or `Hide`, ensure the ref exists before accessing it:
 
-```tsx
-//! Conditional refs with Show
+```tsx Conditional refs with Show
 import { Ref, Show } from 'rundom'
 import { Slot } from 'rune-hub'
 

@@ -15,10 +15,9 @@ In addition to the props listed above, `<Scrollbar>` accepts all standard `<div>
 
 By default, `<Scrollbar>` renders as a `<div>` with `'auto'` overflow:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Scrollbar } from 'rundom'
 import type { HTMLStyleProp } from 'rundom'
 
@@ -38,10 +37,9 @@ rundom(
 By default, when the scrollbar appears or disappears, the content layout may shift.
 Set `stable` to `true` to reserve space for the scrollbar gutter, preventing layout shifts:
 
-```tsx
-//! View
-//> stable
-//! Code
+```:stable View
+```
+```tsx Code
 import { rundom, Scrollbar, Flex, Button } from 'rundom'
 import type { HTMLStyleProp } from 'rundom'
 import { Slot } from 'rune-hub'
@@ -90,10 +88,9 @@ rundom(
 
 Use the `overflow` prop to control the CSS [overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow) behavior:
 
-```tsx
-//! View
-//> overflow
-//! Code
+```:overflow View
+```
+```tsx Code
 import { rundom, Scrollbar, Flex } from 'rundom'
 import type { HTMLStyleProp } from 'rundom'
 
@@ -136,10 +133,10 @@ The default styles of `<Scrollbar>` come from the theme and are configured with 
 
 Set `RD_UI_SCROLLBAR` to a module alias, and `<Scrollbar>` will be taken from the `Scrollbar` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_SCROLLBAR='@theme/scrollbar'
-//! theme/scrollbar.tsx
+```
+```tsx theme/scrollbar.tsx
 import { ScrollbarComponent, ScrollbarProps } from 'rundom'
 
 export function Scrollbar (props: ScrollbarProps) {

@@ -15,10 +15,9 @@ In addition to the props listed above, `<Field>` accepts the native attributes o
 By default `<Field>` renders a `<div>` with the field layout.
 Its content is passed as children:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Field } from 'rundom'
 
 rundom(<Field>Field content</Field>)
@@ -30,10 +29,9 @@ rundom(<Field>Field content</Field>)
 The field layout places side content and the main content on one line.
 Pass an icon before the content and an action after it, and let the main content grow with `flex`:
 
-```tsx
-//! View
-//> beforeAfter
-//! Code
+```:beforeAfter View
+```
+```tsx Code
 import { rundom, CopyIcon, Field, Flex, SearchIcon } from 'rundom'
 
 rundom(
@@ -56,10 +54,9 @@ rundom(
 
 `<Field>` renders a plain element. Use `as={Flex}` to set the spacing inside the field, or change the rendered element with `as`:
 
-```tsx
-//! View
-//> flexProps
-//! Code
+```:flexProps View
+```
+```tsx Code
 import { rundom, CopyIcon, Field, Flex, SearchIcon } from 'rundom'
 
 rundom(
@@ -91,10 +88,10 @@ The default styles of `<Field>` come from the theme and are configured with envi
 Set `RD_UI_FIELD` to a module alias, and `<Field>` will be taken from the `Field` export of that module.
 It is handy for testing, for example, to add `data-testid` to every field:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_FIELD='@theme/field'
-//! theme/field.tsx
+```
+```tsx theme/field.tsx
 import { FieldComponent, FieldProps } from 'rundom'
 
 export function Field (props: FieldProps) {

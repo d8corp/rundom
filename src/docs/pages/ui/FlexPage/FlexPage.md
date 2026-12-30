@@ -27,10 +27,9 @@ In addition to the props listed above, `<Flex>` accepts all standard `<div>` ele
 The `align` prop controls cross-axis alignment via [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items).
 The example below applies a few values to the same set of children:
 
-```tsx
-//! View
-//> align
-//! Code
+```:align View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const child = { border: '1px dashed #7C3AED', padding: '4px 8px' }
@@ -52,10 +51,9 @@ rundom(
 The `justify` prop controls main-axis alignment via [justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content).
 The example below distributes a few values across the main axis:
 
-```tsx
-//! View
-//> justify
-//! Code
+```:justify View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const child = { border: '1px dashed #7C3AED', padding: '4px 8px' }
@@ -80,10 +78,9 @@ The `gap` prop sets the space between children:
 - A number applies the same gap horizontally and vertically
 - An array `[row, column]` applies separate row and column gaps
 
-```tsx
-//! View
-//> gap
-//! Code
+```:gap View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const child = { border: '1px dashed #7C3AED', padding: '4px 8px' }
@@ -103,10 +100,9 @@ rundom(
 Set `inline` to render the container as `display: inline-flex` instead of `display: flex`.
 This keeps the container in the text flow, so it sits on the same line as the surrounding content:
 
-```tsx
-//! View
-//> inline
-//! Code
+```:inline View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const child = { border: '1px dashed #7C3AED', padding: '4px 8px' }
@@ -129,10 +125,9 @@ The `padding` prop sets the container padding in pixels.
 It accepts a single number or an array with 1–4 values (like CSS shorthand).
 The example below shows a single value and arrays of 2, 3 and 4 values:
 
-```tsx
-//! View
-//> padding
-//! Code
+```:padding View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const parent = { border: '1px dashed #999' }
@@ -162,10 +157,9 @@ rundom(
 The `reverse` prop reverses the flex direction.
 The children are declared as 1, 2, 3 but are rendered in reverse order:
 
-```tsx
-//! View
-//> reverse
-//! Code
+```:reverse View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const parent = { border: '1px dashed #999' }
@@ -186,10 +180,9 @@ rundom(
 By default, `<Flex>` lays out children in a row.
 Set `vertical` to arrange them in a column:
 
-```tsx
-//! View
-//> vertical
-//! Code
+```:vertical View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const parent = { border: '1px dashed #999' }
@@ -210,10 +203,9 @@ rundom(
 The `wrap` prop enables multi-line flex layout using `flex-wrap: wrap`.
 Children that don't fit in a single line move to the next one:
 
-```tsx
-//! View
-//> wrap
-//! Code
+```:wrap View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const parent = { border: '1px dashed #999' }
@@ -236,10 +228,9 @@ rundom(
 
 Set `flex` or `flex={n}` on a child `<Flex>` to make it expand and fill the available space, while the other child keeps its size:
 
-```tsx
-//! View
-//> flex
-//! Code
+```:flex View
+```
+```tsx Code
 import { rundom, Flex } from 'rundom'
 
 const parent = { border: '1px dashed #999' }
@@ -263,10 +254,9 @@ rundom(
 
 By default `<Flex>` renders a `<div>`. The `as` prop lets you pick any tag from `HTMLElementTagNameMap` or any component, which is handy when the layout should also carry a semantic meaning such as `<nav>`, `<header>`, `<ul>` or `<li>`:
 
-```tsx
-//! View
-//> as
-//! Code
+```:as View
+```
+```tsx Code
 import { rundom, Flex, Link } from 'rundom'
 
 rundom(
@@ -294,10 +284,10 @@ The default styles of `<Flex>` come from the theme and are configured with envir
 
 Set `RD_UI_FLEX` to a module alias, and `<Flex>` will be taken from the `Flex` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_FLEX='@theme/flex'
-//! theme/flex.tsx
+```
+```tsx theme/flex.tsx
 import { FlexComponent, FlexProps } from 'rundom'
 
 export function Flex (props: FlexProps) {

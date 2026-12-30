@@ -23,10 +23,9 @@ The native `open` state and `toggle` event are handled through `opened` and `onT
 It accepts any JSX, so the header can be composed from other components.
 When `summary` is omitted, only the disclosure [\<Arrow>](/ui/arrow) is rendered in `<summary>`, and the block still toggles:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Details } from 'rundom'
 
 rundom(
@@ -41,10 +40,9 @@ rundom(
 
 Pass JSX to `summary` to render a composed header, for example an [\<Eyebrow>](/ui/eyebrow) label:
 
-```tsx
-//! View
-//> customSummary
-//! Code
+```:customSummary View
+```
+```tsx Code
 import { rundom, Details, Eyebrow } from 'rundom'
 
 rundom(
@@ -65,10 +63,9 @@ rundom(
 
 The example keeps the open state in a `Slot` and mirrors it with a button:
 
-```tsx
-//! View
-//> controlled
-//! Code
+```:controlled View
+```
+```tsx Code
 import { rundom, Button, Details, Flex } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -90,10 +87,9 @@ rundom(
 
 Pass a static boolean to open the block initially:
 
-```tsx
-//! View
-//> readonly
-//! Code
+```:readonly View
+```
+```tsx Code
 import { rundom, Details } from 'rundom'
 
 rundom(
@@ -112,10 +108,9 @@ Changing a controlled `Slot` directly updates the block without emitting `onTogg
 
 The example shows a message when the block opens:
 
-```tsx
-//! View
-//> onToggle
-//! Code
+```:onToggle View
+```
+```tsx Code
 import { rundom, Details, message } from 'rundom'
 
 const handleToggle = (value: boolean) => {
@@ -150,10 +145,10 @@ A custom theme can replace both.
 
 Set `RD_UI_DETAILS` to a module alias, and `<Details>` will be taken from the `Details` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_DETAILS='@theme/details'
-//! theme/details.tsx
+```
+```tsx theme/details.tsx
 import { DetailsComponent, DetailsProps } from 'rundom'
 
 export function Details (props: DetailsProps) {

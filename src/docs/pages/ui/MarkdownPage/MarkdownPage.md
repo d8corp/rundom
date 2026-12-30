@@ -14,10 +14,9 @@ Use the `Markdown` component to render static Markdown strings or dynamic, react
 
 Pass a Markdown string to `text` to render it:
 
-```tsx
-//! View
-//> text
-//! Code
+```:text View
+```
+```tsx Code
 import { rundom, Markdown } from 'rundom'
 
 const text = '### Hello World\n\nThis is **markdown** content.'
@@ -31,10 +30,9 @@ rundom(
 
 Wrap `<Markdown>` in `<Typography>` to apply typographic styles to the rendered content:
 
-```tsx
-//! View
-//> typography
-//! Code
+```:typography View
+```
+```tsx Code
 import { rundom, Markdown, Typography } from 'rundom'
 
 rundom(
@@ -50,10 +48,9 @@ rundom(
 
 You can pass a Slot or any other observable. The content is re-rendered whenever the value changes:
 
-```tsx
-//! View
-//> reactiveText
-//! Code
+```:reactiveText View
+```
+```tsx Code
 import { rundom, Markdown, Flex, Button, Typography } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -78,10 +75,9 @@ rundom(
 
 Use `map` to override or extend how Markdown AST nodes are rendered. Keys are node type names from `@textlint/markdown-to-ast` (for example `Header`, `Paragraph`, `Emphasis`, `Link`). Nodes without an entry in `map` are rendered by default. Each renderer receives the node and the `render` function, so always render `children` through `render(child, render)`, otherwise nested content will be lost:
 
-```tsx
-//! View
-//> customMap
-//! Code
+```:customMap View
+```
+```tsx Code
 import { rundom, Markdown, Text } from 'rundom'
 import type { MarkdownMap } from 'rundom'
 

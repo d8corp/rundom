@@ -71,8 +71,7 @@ const close = () => visible.set(false)
 
 You can react to elements being removed.
 
-```tsx
-//! src/Content.tsx
+```tsx src/Content.tsx
 import { useHidden } from 'rundom'
 
 export function Content () {
@@ -82,8 +81,7 @@ export function Content () {
 }
 ```
 
-```tsx
-//! src/app.tsx
+```tsx src/app.tsx
 import { Delay } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -108,8 +106,7 @@ export default () => show.value && (
 
 You can use `ref` to access the hidden state.
 
-```tsx
-//! src/Content.tsx
+```tsx src/Content.tsx
 import { Delay } from 'rundom'
 
 export function Content () {
@@ -123,8 +120,7 @@ export function Content () {
 }
 ```
 
-```tsx
-//! src/app.tsx
+```tsx src/app.tsx
 import { Slot } from 'rune-hub'
 
 const show = new Slot(() => true)

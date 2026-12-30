@@ -10,10 +10,9 @@ The `<Code>` component renders inline code text using the `<code>` element.
 
 Use `<Code>` to render inline code fragments:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Code, Flex } from 'rundom'
 
 rundom(
@@ -29,10 +28,9 @@ rundom(
 
 Any text or JSX can be passed as children:
 
-```tsx
-//! View
-//> content
-//! Code
+```:content View
+```
+```tsx Code
 import { rundom, Code, Flex } from 'rundom'
 
 rundom(
@@ -57,10 +55,10 @@ The default styles of `<Code>` come from the theme and are configured with envir
 
 Set `RD_UI_CODE` to a module alias, and `<Code>` will be taken from the `Code` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_CODE='@theme/code'
-//! theme/code.tsx
+```
+```tsx theme/code.tsx
 import { CodeComponent, CodeProps } from 'rundom'
 
 export function Code (props: CodeProps) {

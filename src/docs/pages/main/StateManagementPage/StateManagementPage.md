@@ -11,8 +11,7 @@ State management is powered by [RuneHub](https://github.com/d8corp/rune-hub)
 It's API similar to [TC39 Signals Proposal](https://github.com/tc39/proposal-signals).
 When you place a `Slot` directly in your JSX, [Rundom](/) automatically subscribes to changes and updates the DOM.
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -34,8 +33,7 @@ rundom(
 You can also use a function to access the state value. 
 This is useful when you need to transform or format the value:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -60,8 +58,7 @@ rundom(
 To bind reactive state to an HTML element attribute, use `Slot` or a function as a value of the attribute.
 This creates fine-grained reactivity where only the specific property updates without re-rendering the entire component.
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -85,28 +82,26 @@ rundom(
 ---
 
 **Use functions for dynamic content**: Wrap computed content in functions
-```tsx
-//! 👍 Good
+```tsx 👍 Good
 <div>
   Price: ${() => price.value.toFixed(2)}
 </div>
-
-//! 👎 Avoid
+```
+```tsx 👎 Avoid
 <div>
   Price: ${price.value.toFixed(2)}
 </div>
 ```
 
 **Avoid creating runes in render functions**: Create runes at module level or in setup phase
-```tsx
-//! 👍 Good
+```tsx 👍 Good
 const count = () => 0
 
 const MyComponent = () => (
   <div>{slot(count)}</div>
 )
-
-//! 👎 Forbidden
+```
+```tsx 👎 Forbidden
 const MyComponent = () => {
   const count = () => 0
   // Creates new slot in a hub each render
@@ -115,12 +110,11 @@ const MyComponent = () => {
 ```
 
 **Keep slots focused**: Create separate slots for independent concerns rather than large nested objects
-```tsx
-//! 👍 Good
+```tsx 👍 Good
 const firstName = new Slot(() => 'John')
 const lastName = new Slot(() => 'Doe')
-
-//! 👎 Avoid
+```
+```tsx 👎 Avoid
 const user = new Slot(() => ({
    firstName: 'John',
    lastName: 'Doe',
@@ -128,13 +122,12 @@ const user = new Slot(() => ({
 ```
 
 **Use computed slots for derived values**: Let `rundom` handle dependency tracking automatically
-```tsx
-//! 👍 Good
+```tsx 👍 Good
 const total = new Slot(() => (
   price.value * quantity.value
 ))
-
-//! 👎 Avoid
+```
+```tsx 👎 Avoid
 let total = 0
 const updateTotal = () => {
   total = price.value * quantity.value
@@ -142,13 +135,12 @@ const updateTotal = () => {
 ```
 
 **Minimize watchers**: Use `.on()` only for side effects, not for derived values
-```tsx
-//! 👍 Good
+```tsx 👍 Good
 const fullName = new Slot(() => (
   `${first.value} ${last.value}`
 ))
-
-//! 👎 Avoid
+```
+```tsx 👎 Avoid
 const fullName = new Slot(() => '')
 
 first.on('change', () => {
@@ -159,8 +151,7 @@ first.on('change', () => {
 ### Common Patterns
 
 **Loading states:**
-```tsx
-//! src/LoadingPattern.tsx
+```tsx src/LoadingPattern.tsx
 import { Slot } from 'rune-hub'
 
 const isLoading = new Slot(() => false)
@@ -178,8 +169,7 @@ const fetchData = async () => {
 ```
 
 **Toggle patterns:**
-```tsx
-//! src/TogglePattern.tsx
+```tsx src/TogglePattern.tsx
 import { Slot } from 'rune-hub'
 
 const isOpen = new Slot(() => false)
@@ -189,8 +179,7 @@ const close = () => isOpen.value = false
 ```
 
 **List management:**
-```tsx
-//! src/ListPattern.tsx
+```tsx src/ListPattern.tsx
 import { Slot } from 'rune-hub'
 
 const items = new Slot(() => ['Item 1', 'Item 2'])

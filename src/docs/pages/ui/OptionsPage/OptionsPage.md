@@ -23,10 +23,9 @@ In addition to the props listed above, `<Options>` accepts native `<div>` attrib
 
 `values` is the data source of the list: every entry becomes a row, and the rows keep the order of the array. The default [\<Option>](/ui/option) renders string values as text.
 
-```tsx
-//! View
-//> baseValues
-//! Code
+```:baseValues View
+```
+```tsx Code
 import { rundom, Options } from 'rundom'
 
 rundom(
@@ -38,10 +37,9 @@ rundom(
 
 The prop is reactive like any other `ObservableProp`, so a plain array, a getter, or a `Slot` works. When the array changes, the list keeps the rows of the values that are still present and applies only the additions and removals:
 
-```tsx
-//! View
-//> values
-//! Code
+```:values View
+```
+```tsx Code
 import { rundom, Button, Flex, Options } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -72,10 +70,9 @@ An empty array renders an empty list. Values can also be objects — render the 
 
 `selected` controls the selection. It holds one value in single-selection mode and an array when `multiple` is `true`. The prop is reactive, so a `Slot` can both drive the selection and receive clicks:
 
-```tsx
-//! View
-//> selected
-//! Code
+```:selected View
+```
+```tsx Code
 import { rundom, Flex, Options, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -101,10 +98,9 @@ Clicking a row updates the slot. If `selected` is omitted, the list keeps the se
 
 Set `multiple` to allow selecting several values at once. `selected` then holds an array, and clicking a row adds its value to the array or removes it:
 
-```tsx
-//! View
-//> multiple
-//! Code
+```:multiple View
+```
+```tsx Code
 import { rundom, Flex, Options, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -131,10 +127,9 @@ Without `selected`, the list starts with an empty array and keeps it up to date 
 
 `onSelect` receives the next selection after a row click: one value, or an array when `multiple` is `true`. Use it to mirror the selection into other state or to apply changes when `selected` is controlled:
 
-```tsx
-//! View
-//> onSelect
-//! Code
+```:onSelect View
+```
+```tsx Code
 import { rundom, Flex, Options, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -162,10 +157,9 @@ The list still tracks the selection internally when `selected` is omitted. When 
 
 Pass a renderer as `children` to replace the default `<Option>`. It receives the row props: `value`, `selected`, `size`, and `onclick`. `value` is a reactive slot, so read it inside a reactive child. Spread the props into `<Option>` to keep selection working:
 
-```tsx
-//! View
-//> children
-//! Code
+```:children View
+```
+```tsx Code
 import { rundom, Option, Options } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -193,10 +187,9 @@ The renderer may also be passed as a JSX child; both forms receive the same prop
 
 `size` changes the row metrics and typography. It accepts `'s'`, `'m'` (default), and `'l'`:
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Flex, Options } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -219,10 +212,9 @@ Virtualization uses these metrics, so the row height and gap in the theme must m
 
 `key` tells the internal [\<For>](/for) how to identify a row. Pass a field name such as `'id'` or a function that receives the item. With objects, this keeps rows stable when the array is replaced by new instances that carry the same key:
 
-```tsx
-//! View
-//> key
-//! Code
+```:key View
+```
+```tsx Code
 import { rundom, Flex, Option, Options, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -265,10 +257,9 @@ The key also defines the selection type: with `key='id'`, `selected` and `onSele
 
 Only the visible part of `values` is rendered. Rows outside the viewport are removed from the DOM, so scrolling a large list stays cheap:
 
-```tsx
-//! View
-//> virtualization
-//! Code
+```:virtualization View
+```
+```tsx Code
 import { rundom, Options } from 'rundom'
 
 const values = [...new Array(100_000)].map((_, index) => `Item ${index + 1}`)
@@ -303,10 +294,10 @@ The row height comes from `RD_UI_OPTIONS__S`, `RD_UI_OPTIONS__M`, and `RD_UI_OPT
 
 Set `RD_UI_OPTIONS` to a module alias to replace the list implementation. The value is taken from the `Options` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_OPTIONS='@theme/options'
-//! theme/options.tsx
+```
+```tsx theme/options.tsx
 import { OptionsComponent, OptionsProps } from 'rundom'
 
 export function Options (props: OptionsProps) {

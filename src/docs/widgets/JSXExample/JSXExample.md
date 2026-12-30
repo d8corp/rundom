@@ -3,8 +3,7 @@
 Write your UI with familiar JSX syntax.
 No compiler setup or extra configuration required.
 
-```tsx
-//! index.tsx
+```tsx index.tsx
 import { rundom } from 'rundom'
 
 rundom(<p>Hello World!</p>)

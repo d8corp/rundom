@@ -6,8 +6,7 @@ Extract individual route parameters from the current URL. Use `useParam` to acce
 ---
 Define a parameter with `:` prefix in the path, then extract it by name.
 
-```tsx
-//! src/Content.tsx
+```tsx src/Content.tsx
 import { Router, createRouting, useParam } from 'rundom'
 
 const UserPage = () => {
@@ -41,8 +40,7 @@ export const Content = () => (
 You can use square brackets and `|` to specify allowed values for a param.
 You can use `?` to set optional param.
 
-```tsx
-//! src/Content.tsx
+```tsx src/Content.tsx
 import { Router, createRouting, useParam } from 'rundom'
 
 const Home = () => {

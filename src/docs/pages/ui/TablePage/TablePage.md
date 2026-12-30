@@ -2,8 +2,7 @@
 
 `<Table>` renders tabular data with native HTML table elements. You provide a collection of columns and rows; the component creates the table structure and keeps it in sync with static or reactive data.
 
-```tsx
-//! Code
+```tsx Code
 import { rundom, Table } from 'rundom'
 
 rundom(
@@ -15,9 +14,8 @@ rundom(
     ]}
   />
 )
-//! View
-//> basic
-//! HTML
+```
+```html HTML
 <table class="rd_table rd_table_m">
   <thead>
     <tr class="rd_table-row">
@@ -36,6 +34,9 @@ rundom(
     </tr>
   </tbody>
 </table>
+```
+```:basic View
+Example of basic not Found
 ```
 
 A column key such as `'name'` is used twice: as the header text and as the row field to display.
@@ -63,10 +64,9 @@ A column key such as `'name'` is used twice: as the header text and as the row f
 
 A column can be a string or any other value. Use objects when a column carries its own settings, such as a title, and tell the table which field identifies it with [`columnsKey`](#columns-key):
 
-```tsx
-//! View
-//> columns
-//! Code
+```:columns View
+```
+```tsx Code
 import { rundom, Table } from 'rundom'
 
 const columns = [
@@ -95,10 +95,9 @@ The header shows the column key, so it reads `name` and `role` here. To show the
 
 `renderHeaderCell` receives `{ props, column, columnIndex, columnKey }`. Spread `props` into [\<TableHeaderCell>](/ui/table-header-cell) and put your content inside:
 
-```tsx
-//! View
-//> renderHeaderCell
-//! Code
+```:renderHeaderCell View
+```
+```tsx Code
 import {
   rundom,
   Table,
@@ -136,10 +135,9 @@ By default a cell shows the row field named by the column key. It is empty if th
 
 `renderCell` lets you format values or render any content. It receives `{ props, row, rowIndex, rowKey, column, columnIndex, columnKey }`, and `props.children` holds the default content:
 
-```tsx
-//! View
-//> renderCell
-//! Code
+```:renderCell View
+```
+```tsx Code
 import { rundom, Table, TableCell } from 'rundom'
 
 const rows = [
@@ -167,10 +165,9 @@ rundom(
 
 `rows` can be an array or any other iterable, a getter, or a `Slot`. When reactive rows change, the table adds, moves, and removes only the affected rows:
 
-```tsx
-//! View
-//> rows
-//! Code
+```:rows View
+```
+```tsx Code
 import { rundom, Button, Flex, Table } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -220,10 +217,9 @@ rundom(
 
 With reactive `rows` and `rowsKey`, the `row` passed to renderers is a `Slot`: the row keeps its DOM while its data changes. Read it with `inject` or `use` so your content follows the updates:
 
-```tsx
-//! View
-//> rowsKey
-//! Code
+```:rowsKey View
+```
+```tsx Code
 import {
   rundom,
   Button,
@@ -282,10 +278,9 @@ The same rules apply to `column` and `columnIndex` with `columns` and `columnsKe
 
 Here the columns are replaced with new objects in reverse order, and the existing cells move with them:
 
-```tsx
-//! View
-//> columnsKey
-//! Code
+```:columnsKey View
+```
+```tsx Code
 import { rundom, Button, Flex, Table } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -324,10 +319,9 @@ rundom(
 
 `renderRow` receives `{ props, row, rowIndex, rowKey }`. `props.children` already contains the cells, so spread `props` into [\<TableRow>](/ui/table-row) and add attributes or handlers. This example selects a row on click:
 
-```tsx
-//! View
-//> renderRow
-//! Code
+```:renderRow View
+```
+```tsx Code
 import {
   rundom,
   inject,
@@ -372,10 +366,9 @@ rundom(
 
 `size` accepts `'s'`, `'m'` (default), and `'l'`:
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Flex, Table } from 'rundom'
 
 const rows = [
@@ -400,10 +393,9 @@ rundom(
 
 With no rows, the table renders only its header. Show your own message next to it:
 
-```tsx
-//! View
-//> empty
-//! Code
+```:empty View
+```
+```tsx Code
 import {
   rundom,
   Button,
@@ -437,10 +429,9 @@ rundom(
 
 Sort the data and pass the result to `rows`. A getter keeps the table up to date, and `rowsKey` lets existing rows move instead of being created again:
 
-```tsx
-//! View
-//> sorting
-//! Code
+```:sorting View
+```
+```tsx Code
 import {
   rundom,
   Button,
@@ -499,10 +490,9 @@ The same approach works for filtering and pagination.
 
 `headerProps` passes attributes and handlers to the internal `<thead>`:
 
-```tsx
-//! View
-//> headerProps
-//! Code
+```:headerProps View
+```
+```tsx Code
 import { rundom, Table } from 'rundom'
 
 rundom(
@@ -521,10 +511,9 @@ rundom(
 
 `headerRowProps` passes props to the [\<TableRow>](/ui/table-row) inside the header:
 
-```tsx
-//! View
-//> headerRowProps
-//! Code
+```:headerRowProps View
+```
+```tsx Code
 import { rundom, Table } from 'rundom'
 
 rundom(
@@ -543,10 +532,9 @@ rundom(
 
 `bodyProps` passes attributes and handlers to the internal `<tbody>`. One handler here serves every cell:
 
-```tsx
-//! View
-//> bodyProps
-//! Code
+```:bodyProps View
+```
+```tsx Code
 import { rundom, message, Table } from 'rundom'
 
 const handleClick = (e: MouseEvent) => {
@@ -573,10 +561,9 @@ Row and column types are inferred from the props, so renderers know the shape of
 - `renderCell` is required when a column key is not a string field of the row type. Below, rows have `userName`, but the column is called `name`.
 - `renderHeaderCell` is required when a column key is not a `string` or `number`, for example object columns without `columnsKey`.
 
-```tsx
-//! View
-//> typing
-//! Code
+```:typing View
+```
+```tsx Code
 import { rundom, Table, TableCell } from 'rundom'
 
 const rows = [
@@ -606,10 +593,9 @@ The check looks at field names only. An optional field passes it, and its cell i
 
 For a layout that `columns` and `rows` cannot describe, such as a footer or merged cells, compose a native `<table>` from [\<TableRow>](/ui/table-row), [\<TableCell>](/ui/table-cell), and [\<TableHeaderCell>](/ui/table-header-cell). They accept the native attributes of `<tr>`, `<td>`, and `<th>`. The classes of `<Table>` itself are not added to a native `<table>`:
 
-```tsx
-//! View
-//> parts
-//! Code
+```:parts View
+```
+```tsx Code
 import {
   rundom,
   TableCell,
@@ -663,10 +649,10 @@ The default styles of `<Table>` and its parts come from the theme and are config
 
 Each part can be replaced through its own environment variable: `RD_UI_TABLE`, `RD_UI_TABLE_ROW`, `RD_UI_TABLE_CELL`, and `RD_UI_TABLE_HEADER_CELL`. The replacement module exports the component with the same name:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TABLE='@theme/table'
-//! theme/table.tsx
+```
+```tsx theme/table.tsx
 import { TableComponent } from 'rundom'
 import type { TableProps } from 'rundom'
 

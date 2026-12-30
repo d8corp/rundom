@@ -34,12 +34,13 @@ const saving = new Slot(() => false)
 
 Add `rundom` to your project with the package manager of your choice:
 
-```shell
-//! npm
+```shell npm
 npm i rundom
-//! yarn
+```
+```shell yarn
 yarn add rundom
-//! pnpm
+```
+```shell pnpm
 pnpm add rundom
 ```
 
@@ -54,10 +55,9 @@ import { Button, Flex, Input, Typography } from 'rundom'
 
 This small example combines a layout container, a text field, an icon, and a pair of buttons:
 
-```tsx
-//! View
-//> firstComponent
-//! Code
+```:firstComponent View
+```
+```tsx Code
 import { rundom, Button, Flex, Input, SearchIcon } from 'rundom'
 
 rundom(

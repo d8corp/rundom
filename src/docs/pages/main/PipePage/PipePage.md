@@ -13,10 +13,9 @@ It is useful when a component chain has to be built from index-based siblings, f
 
 The render function receives the next `<Pipe>` element and the current depth. Return `children` to continue the chain or omit it to stop:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Pipe } from 'rundom'
 
 const render = (children: JSX.Element, deep: number) => (

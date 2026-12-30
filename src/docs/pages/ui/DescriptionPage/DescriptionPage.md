@@ -15,10 +15,9 @@ It is a preset of [\<Text>](/ui/text): `color='muted'` and `size='xs'` by defaul
 
 Use `<Description>` under a title to add a short explanation:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Description, Flex, Title } from 'rundom'
 
 rundom(
@@ -68,10 +67,10 @@ The default styles of `<Description>` come from the theme and are configured wit
 
 Set `RD_UI_DESCRIPTION` to a module alias, and `<Description>` will be taken from the `Description` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_DESCRIPTION='@theme/description'
-//! theme/description.tsx
+```
+```tsx theme/description.tsx
 import { DescriptionComponent, DescriptionProps } from 'rundom'
 
 export function Description (props: DescriptionProps) {

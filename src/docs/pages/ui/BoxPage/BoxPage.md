@@ -21,10 +21,9 @@ In addition to the props listed above, `<Box>` accepts all standard element attr
 
 By default, `<Box>` renders with the `soft` view, the `neutral` color, the `'content'` level, and the `'m'` size:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -44,10 +43,9 @@ Use the `as` prop to change the rendered tag or component.
 The box keeps its classes, so the surface style stays the same.
 Pass a component, for example [\<Link>](/ui/link), to get its behavior and props:
 
-```tsx
-//! View
-//> as
-//! Code
+```:as View
+```
+```tsx Code
 import { rundom, Box, Flex, Link } from 'rundom'
 
 rundom(
@@ -72,10 +70,9 @@ Use the `view` prop to change the visual style of the box:
 - `'dashed'`: a transparent background with a dashed border.
 - `'ghost'`: a transparent background with no visible border.
 
-```tsx
-//! View
-//> view
-//! Code
+```:view View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -108,10 +105,9 @@ Use the `color` prop to give the box a semantic meaning:
 The color affects the text, border, and background depending on the `view`.
 The `surface` view keeps a neutral background and uses the color only for hover and active borders.
 
-```tsx
-//! View
-//> color
-//! Code
+```:color View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 const colors = ['neutral', 'primary', 'accent', 'info', 'success', 'warning', 'danger'] as const
@@ -165,10 +161,9 @@ Use the `level` prop to choose the scale role of the box:
 Together with `size`, `level` selects one scale step from the theme, which sets the dimensions, font size, line height, padding, gap, and corner radius.
 Every level supports all three sizes: use `level` to express the role and `size` to adjust it within that role.
 
-```tsx
-//! View
-//> level
-//! Code
+```:level View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -198,10 +193,9 @@ Use the `size` prop to pick a step within the current `level`:
 
 Changing the size updates the box's dimensions, typography, spacing, and corner radius together.
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -224,10 +218,9 @@ The `interact` prop controls hover, click, and disabled feedback:
 - `'disabled'`: blocks pointer interaction and fades the box while keeping its shape and view.
 - `'none'`: disables the built-in interaction styles without blocking the element itself.
 
-```tsx
-//! View
-//> interact
-//! Code
+```:interact View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -270,10 +263,9 @@ rundom(
 
 With the default `'auto'` mode, pass `onclick` to make the box clickable automatically:
 
-```tsx
-//! View
-//> interactAuto
-//! Code
+```:interactAuto View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 const handleClick = () => alert('Box clicked')
@@ -295,10 +287,9 @@ Use `square` to remove the extra horizontal padding and keep the box compact, wh
 - `'left'`: removes the extra padding on the left side only.
 - `'right'`: removes the extra padding on the right side only.
 
-```tsx
-//! View
-//> square
-//! Code
+```:square View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -320,10 +311,9 @@ Use `circle` to give the box fully rounded corners:
 - `circle` alone makes a pill-shaped box.
 - `circle` with `square` makes a circle.
 
-```tsx
-//! View
-//> circle
-//! Code
+```:circle View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -343,10 +333,9 @@ rundom(
 Combine `circle` with `view='soft'` to create a radiobutton-like element.
 Nest a smaller circle with `level='inline'` inside to show a selected state:
 
-```tsx
-//! View
-//> radiobox
-//! Code
+```:radiobox View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -365,10 +354,9 @@ rundom(
 Use a soft box to create a checkbox-like element.
 Add an icon or a small inner box with `level='inline'` to represent checked states:
 
-```tsx
-//! View
-//> checkbox
-//! Code
+```:checkbox View
+```
+```tsx Code
 import { rundom, Box, Flex, CheckIcon } from 'rundom'
 
 rundom(
@@ -393,10 +381,9 @@ rundom(
 Use a rounded box with two nested circles to build a toggle switch.
 Alternate a filled inner circle with a ghost one to represent the off and on states:
 
-```tsx
-//! View
-//> toggle
-//! Code
+```:toggle View
+```
+```tsx Code
 import { rundom, Box, Flex } from 'rundom'
 
 rundom(
@@ -469,10 +456,10 @@ The default styles of `<Box>` come from the theme and are configured with enviro
 
 Set `RD_UI_BOX` to a module alias, and `<Box>` will be taken from the `Box` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_BOX='@theme/box'
-//! theme/box.tsx
+```
+```tsx theme/box.tsx
 import { BoxComponent, BoxProps } from 'rundom'
 
 export function Box (props: BoxProps) {

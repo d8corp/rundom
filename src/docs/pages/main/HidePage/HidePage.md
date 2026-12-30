@@ -13,10 +13,9 @@ Use it when the condition describes why something should disappear: a banner is 
 
 A notice stays on the page until the user closes it:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Hide } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -40,10 +39,9 @@ rundom(
 
 For example, a document can be switched to read-only mode, where editing is not available. The condition `isReadOnly` already says when to remove the buttons:
 
-```tsx
-//! View
-//> readonly
-//! Code
+```:readonly View
+```
+```tsx Code
 import { rundom, Hide } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -76,10 +74,9 @@ With `<Show>` you would need one more `Slot` just to invert `isReadOnly`.
 
 Here the button disappears when the cart is full:
 
-```tsx
-//! View
-//> when
-//! Code
+```:when View
+```
+```tsx Code
 import { rundom, Hide } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -109,10 +106,9 @@ A function such as `() => count.value >= 3` would create the button again on eve
 
 When a product runs out, the `Buy` button gives way to a `Sold out` label:
 
-```tsx
-//! View
-//> fallback
-//! Code
+```:fallback View
+```
+```tsx Code
 import { rundom, Hide } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -142,10 +138,9 @@ Hidden children are removed from the page, not just made invisible. When they re
 
 Type something into both fields, then click `Collapse` twice:
 
-```tsx
-//! View
-//> children
-//! Code
+```:children View
+```
+```tsx Code
 import { rundom, Hide } from 'rundom'
 import { Slot } from 'rune-hub'
 

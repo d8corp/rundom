@@ -18,10 +18,9 @@ In addition to the props listed above, `<Option>` accepts all [\<Box>](/ui/box) 
 
 `selected` and `disabled` only change the presentation and interaction. The row content and selection are controlled by the parent — either [\<Options>](/ui/options) or your own handler:
 
-```tsx
-//! View
-//> states
-//! Code
+```:states View
+```
+```tsx Code
 import { rundom, Flex, Option } from 'rundom'
 
 rundom(
@@ -39,10 +38,9 @@ rundom(
 
 When you render `<Option>` directly, pass `selected` and handle `onclick` yourself. This example keeps the selected option in a `Slot`:
 
-```tsx
-//! View
-//> manual
-//! Code
+```:manual View
+```
+```tsx Code
 import { rundom, Flex, Option, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -75,10 +73,9 @@ rundom(
 
 `<Options>` passes `selected`, `onclick`, and the row content to every default row. Use its `children` renderer to add custom content while keeping that behavior:
 
-```tsx
-//! View
-//> insideOptions
-//! Code
+```:insideOptions View
+```
+```tsx Code
 import { rundom, Option, Options } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -111,10 +108,9 @@ The renderer receives the row props and the raw value. Spread the props into `<O
 
 Every [\<Box>](/ui/box) prop is available. For example, `color` changes the filled view of a selected row:
 
-```tsx
-//! View
-//> colors
-//! Code
+```:colors View
+```
+```tsx Code
 import { rundom, Flex, Option } from 'rundom'
 
 rundom(
@@ -142,10 +138,10 @@ The default styles of `<Option>` come from the theme and are configured with env
 
 Set `RD_UI_OPTION` to a module alias, and `<Option>` will be taken from the `Option` export of that module. It is handy for testing, for example, to add `data-testid` to every row:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_OPTION='@theme/option'
-//! theme/option.tsx
+```
+```tsx theme/option.tsx
 import { OptionComponent, OptionProps } from 'rundom'
 
 export function Option (props: OptionProps) {

@@ -12,8 +12,7 @@ This guide will take you from an empty directory to a running application, help 
 ---
 The fastest way to create an application is the Rundom CLI:
 
-```shell
-//! Rundom CLI
+```shell Rundom CLI
 npx rundom init my-app
 cd my-app
 npm start
@@ -23,8 +22,7 @@ npm start
 
 The CLI creates a minimal project with an entry point, TypeScript configuration, and npm scripts for development and production builds.
 
-```
-//! Rundom CLI structure
+```text Rundom CLI structure
 my-app/
 ├── index.html         // HTML shell
 ├── src/
@@ -35,10 +33,10 @@ my-app/
 
 Feel free to use any preferred tooling. The same app can be scaffolded with [Vite](/) or [InnetJS](https://www.npmjs.com/package/innetjs):
 
-```shell
-//! Vite
+```shell Vite
 npm create vite@latest my-app -- --template rundom
-//! InnetJS
+```
+```shell InnetJS
 npx innetjs init my-app --template rundom
 ```
 
@@ -46,8 +44,7 @@ npx innetjs init my-app --template rundom
 
 The Vite and InnetJS templates include component examples, configured routing, a development server with TypeScript + JSX setup, and an optimized build pipeline.
 
-```
-//! Vite structure
+```text Vite structure
 my-app/
 ├── public/
 ├── index.html         // HTML shell
@@ -55,7 +52,8 @@ my-app/
 │   └── index.tsx      // Application entry point
 ├── tsconfig.json      // TypeScript and JSX configuration
 └── package.json
-//! Innet structure
+```
+```text Innet structure
 my-app/
 ├── public/
 │   └── index.html     // HTML shell
@@ -78,8 +76,7 @@ The `rundom` package ships with a CLI that wraps Vite. Run it with `npx rundom` 
 
 For convenience, the generated `package.json` contains these scripts:
 
-```json
-//! package.json
+```json package.json
 {
   "scripts": {
     "start": "rundom start",
@@ -113,8 +110,7 @@ The `rundom()` function takes a renderable value, such as a JSX component or a s
 Next, look at `index.html`.
 This is the shell that hosts your app:
 
-```html
-//! Rundom CLI
+```html Rundom CLI
 <!doctype html>
 <html lang="en">
   <head>
@@ -127,7 +123,8 @@ This is the shell that hosts your app:
     <!-- rundom automatically injects your app here -->
   </body>
 </html>
-//! Vite
+```
+```html Vite
 <!doctype html>
 <html lang="en">
   <head>
@@ -140,7 +137,8 @@ This is the shell that hosts your app:
     <!-- rundom automatically injects your app here -->
   </body>
 </html>
-//! InnetJS
+```
+```html InnetJS
 <!doctype html>
 <html lang="en">
   <head>
@@ -163,8 +161,7 @@ If you prefer to mount your app inside a specific wrapper (like `<div id="root">
 
 To ensure TypeScript understands JSX syntax of `rundom`, the CLI configures the project root `tsconfig.json` like this, just like the Vite and InnetJS templates:
 
-```json
-//! tsconfig.json
+```json tsconfig.json
 {
   "compilerOptions": {
     "rootDir": "src",
@@ -188,8 +185,7 @@ To ensure TypeScript understands JSX syntax of `rundom`, the CLI configures the 
 
 If you haven't already, fire up the development server:
 
-```shell
-//! Terminal
+```shell Terminal
 npm start
 ```
 
@@ -200,8 +196,7 @@ The `npm start` script runs `rundom start`. The Rundom CLI (like the Vite or Inn
 
 Once you are happy with your app and ready to deploy, you need to create an optimized production bundle:
 
-```shell
-//! Terminal
+```shell Terminal
 npm run build
 ```
 
@@ -211,8 +206,7 @@ Because `rundom` ships a fully static bundle, there is no server-side runtime re
 
 You can check the production build locally with:
 
-```shell
-//! Terminal
+```shell Terminal
 npm run preview
 ```
 

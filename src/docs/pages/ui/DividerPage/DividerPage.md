@@ -16,10 +16,9 @@ In addition to the props listed above, `<Divider>` accepts all standard `<hr>` e
 
 By default, `<Divider>` renders as a horizontal `<hr>` element:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
 
 rundom(
@@ -40,10 +39,9 @@ Use the `size` prop to control the thickness of the divider:
 - `'m'` — medium (default)
 - `'l'` — large
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
 
 rundom(
@@ -63,10 +61,9 @@ rundom(
 
 Set `vertical` to `true` to render a vertical divider:
 
-```tsx
-//! View
-//> vertical
-//! Code
+```:vertical View
+```
+```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
 
 rundom(
@@ -84,10 +81,9 @@ rundom(
 By default, the divider has margins.
 Set `flush` to `true` to remove them, so the divider reaches the edges of its container:
 
-```tsx
-//! View
-//> flush
-//! Code
+```:flush View
+```
+```tsx Code
 import { rundom, Divider, Flex } from 'rundom'
 
 rundom(
@@ -126,10 +122,10 @@ The default styles of `<Divider>` come from the theme and are configured with en
 
 Set `RD_UI_DIVIDER` to a module alias, and `<Divider>` will be taken from the `Divider` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_DIVIDER='@theme/divider'
-//! theme/divider.tsx
+```
+```tsx theme/divider.tsx
 import { DividerComponent, DividerProps } from 'rundom'
 
 export function Divider (props: DividerProps) {

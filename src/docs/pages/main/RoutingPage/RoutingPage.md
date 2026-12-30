@@ -3,8 +3,7 @@
 
 Powerful, declarative routing with nested layouts, code splitting, and permission-based access control.
 
-```tsx
-//! routing.tsx
+```tsx routing.tsx
 import { Router, createRouting, lazy } from 'rundom'
 
 const routing = createRouting([

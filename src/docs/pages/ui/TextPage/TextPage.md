@@ -33,10 +33,11 @@ For a custom size, pass it through `style`:
 <Text style={{ 'font-size': '1.5em' }}>Custom size</Text>
 ```
 
-```tsx
-//! View
-//> size
-//! Code
+The named sizes side by side:
+
+```:size View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -57,10 +58,9 @@ rundom(
 
 The `weight` prop sets the font weight:
 
-```tsx
-//! View
-//> weight
-//! Code
+```:weight View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -87,10 +87,9 @@ rundom(
 
 The `color` prop sets the text color using one of the theme color variants:
 
-```tsx
-//! View
-//> color
-//! Code
+```:color View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -120,10 +119,9 @@ For a custom color, pass it through `style`:
 
 The `italic` prop applies `font-style: italic` when set to `true`:
 
-```tsx
-//! View
-//> italic
-//! Code
+```:italic View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -139,10 +137,9 @@ rundom(
 
 The `align` prop sets the text alignment using [`text-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align#values):
 
-```tsx
-//! View
-//> align
-//! Code
+```:align View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -162,10 +159,9 @@ rundom(
 
 The `decoration` prop sets the text decoration using [`text-decoration-line`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-line#values):
 
-```tsx
-//! View
-//> decoration
-//! Code
+```:decoration View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -186,10 +182,9 @@ The `nowrap` prop clamps the text to a single line or a specified number of line
 - When `true`, clamps to 1 line.
 - When a number, clamps to that many lines.
 
-```tsx
-//! View
-//> nowrap
-//! Code
+```:nowrap View
+```
+```tsx Code
 import { rundom, Text, Flex, HTMLStyleProp } from 'rundom'
 
 const nowrapStyle: HTMLStyleProp = {
@@ -218,10 +213,9 @@ rundom(
 
 The `wrap` prop controls the text wrapping behavior using [`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap#values):
 
-```tsx
-//! View
-//> wrap
-//! Code
+```:wrap View
+```
+```tsx Code
 import { rundom, Text, Flex, HTMLStyleProp } from 'rundom'
 
 const nowrapStyle: HTMLStyleProp = {
@@ -250,10 +244,9 @@ rundom(
 
 The `break` prop controls how long words break across lines using [`word-break`](https://developer.mozilla.org/en-US/docs/Web/CSS/word-break#values):
 
-```tsx
-//! View
-//> break
-//! Code
+```:break View
+```
+```tsx Code
 import { rundom, Text, Flex, HTMLStyleProp } from 'rundom'
 
 const style: HTMLStyleProp = {
@@ -290,10 +283,9 @@ rundom(
 
 The `cursor` prop sets the CSS cursor style for the text:
 
-```tsx
-//! View
-//> cursor
-//! Code
+```:cursor View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -311,10 +303,9 @@ rundom(
 
 The `box` prop controls text box trimming and edge using [`text-box`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box):
 
-```tsx
-//! View
-//> box
-//! Code
+```:box View
+```
+```tsx Code
 import { rundom, Text, Flex } from 'rundom'
 
 rundom(
@@ -401,10 +392,10 @@ The default styles of `<Text>` come from the theme and are configured with envir
 
 Set `RD_UI_TEXT` to a module alias, and `<Text>` will be taken from the `Text` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TEXT='@theme/text'
-//! theme/text.tsx
+```
+```tsx theme/text.tsx
 import { TextComponent, TextProps } from 'rundom'
 
 export function Text (props: TextProps) {

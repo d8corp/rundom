@@ -3,8 +3,7 @@
 JSX DOM elements are intrinsic HTML and SVG tags such as `<div>`, `<button>`, or `<svg>`.
 Unlike components, they are not functions: `rundom` creates the real DOM element immediately and applies props directly to it.
 
-```tsx
-//! Basic Element
+```tsx Basic Element
 import { rundom } from 'rundom'
 
 rundom(
@@ -21,8 +20,7 @@ When a prop is bound to a reactive value, only that attribute, style property, o
 ---
 JSX DOM elements use standard HTML syntax. Tags are lowercase, and void elements such as `img`, `input`, and `br` are self-closing:
 
-```tsx
-//! HTML Elements
+```tsx HTML Elements
 import { rundom } from 'rundom'
 
 rundom(
@@ -41,8 +39,7 @@ A tag that starts with a lowercase letter (like `<button>` or `<clipPath>`) crea
 The content between opening and closing tags becomes the element's children.
 Children can be text, expressions, nested JSX elements, arrays, or reactive values:
 
-```tsx
-//! Children
+```tsx Children
 import { rundom } from 'rundom'
 
 const items = ['One', 'Two', 'Three']
@@ -57,8 +54,7 @@ rundom(
 
 String children are inserted as text nodes, so HTML is escaped automatically:
 
-```tsx
-//! Escaped Text
+```tsx Escaped Text
 rundom(<p>{'<strong>Not HTML</strong>'}</p>)
 // Renders the text "<strong>Not HTML</strong>"
 ```
@@ -69,8 +65,7 @@ For reactive lists, use the built-in [\<For>](/for) component instead of mapping
 ---
 Regular props are applied to the element as HTML attributes:
 
-```tsx
-//! Attributes
+```tsx Attributes
 import { rundom } from 'rundom'
 
 rundom(
@@ -95,8 +90,7 @@ Use the native HTML attribute names, not React aliases:
 
 Attributes such as `data-*` and `aria-*` are written exactly as in HTML:
 
-```tsx
-//! Data and ARIA Attributes
+```tsx Data and ARIA Attributes
 rundom(
   <div
     class='status'
@@ -114,8 +108,7 @@ rundom(
 A boolean attribute is added when its value is `true`.
 `false`, `undefined`, and an empty string remove the attribute:
 
-```tsx
-//! Boolean Attributes
+```tsx Boolean Attributes
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -135,8 +128,7 @@ isDisabled.value = false // removes the `disabled` attribute
 A `Slot` or a getter function can be used as an attribute value.
 `rundom` subscribes to it and updates only that attribute:
 
-```tsx
-//! Reactive Attributes
+```tsx Reactive Attributes
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -166,8 +158,7 @@ When a reactive value becomes `false`, `undefined`, or an empty string, the attr
 ---
 Event props use the native DOM event names in lowercase and receive the original browser event:
 
-```tsx
-//! Click Event
+```tsx Click Event
 import { rundom } from 'rundom'
 
 function handleClick (event: MouseEvent) {
@@ -184,8 +175,7 @@ rundom(
 Because handlers are assigned to the element's native event properties, use names like `onclick`, `oninput`, `onchange`, `onkeydown`, and `onsubmit`.
 Inside the handler, `event.currentTarget` points to the element that owns the handler:
 
-```tsx
-//! Input Event
+```tsx Input Event
 import { rundom } from 'rundom'
 
 function handleInput (event: Event) {
@@ -205,8 +195,7 @@ rundom(
 
 Event handlers can read and update state directly:
 
-```tsx
-//! Event Updates State
+```tsx Event Updates State
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -225,8 +214,7 @@ rundom(
 Pass an object to the `style` prop to apply inline styles.
 Use CSS property names in kebab-case and quote them when necessary:
 
-```tsx
-//! Inline Styles
+```tsx Inline Styles
 import { rundom } from 'rundom'
 
 rundom(
@@ -246,8 +234,7 @@ rundom(
 
 CSS custom properties are also supported:
 
-```tsx
-//! Custom Properties
+```tsx Custom Properties
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -268,8 +255,7 @@ rundom(
 Style values can be reactive.
 Each property is bound independently, so changing one value does not affect the others:
 
-```tsx
-//! Reactive Styles
+```tsx Reactive Styles
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -299,8 +285,7 @@ Use `class` for reusable stylesheets and `style` for values that need to change 
 ---
 Use a `ref` prop to access the created DOM element directly:
 
-```tsx
-//! Ref
+```tsx Ref
 import { Ref, rundom } from 'rundom'
 
 const inputRef = new Ref<HTMLInputElement>()
@@ -322,8 +307,7 @@ The `ref` is populated after the element is created, so access `ref.value` insid
 ---
 SVG elements use the same JSX syntax. When the root element is `<svg>`, `rundom` creates descendants in the SVG namespace automatically:
 
-```tsx
-//! SVG
+```tsx SVG
 import { rundom } from 'rundom'
 
 rundom(
@@ -348,8 +332,7 @@ Keep the native SVG spelling of attributes, including case-sensitive names such 
 ---
 The following example binds an event, an attribute, multiple styles, and text content to the same state:
 
-```tsx
-//! Reactive Button
+```tsx Reactive Button
 import { rundom } from 'rundom'
 import { Slot } from 'rune-hub'
 

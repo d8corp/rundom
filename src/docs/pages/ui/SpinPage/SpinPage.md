@@ -12,10 +12,9 @@ It inherits the current text color, so a parent control can color it automatical
 ## Basic usage
 ---
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Spin } from 'rundom'
 
 rundom(<Spin />)
@@ -26,10 +25,9 @@ rundom(<Spin />)
 
 `size` sets the icon dimensions. Because the default is `'1em'`, a `<Spin>` inside a button matches the button text size.
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Flex, Spin } from 'rundom'
 
 rundom(

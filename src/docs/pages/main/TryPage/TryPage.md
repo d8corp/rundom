@@ -19,10 +19,9 @@ The `ErrorProps` object contains:
 
 Wrap the part of the tree that may fail and provide a `catch` renderer:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Try } from 'rundom'
 
 function Dangerous () {

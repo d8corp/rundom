@@ -12,8 +12,7 @@ This is essential for building UI elements that need to break out of their paren
 
 If you want to render content into an element other than `body`, use the `<Portal>` component.
 
-```html
-//! public/index.html
+```html public/index.html
 <!doctype html>
 <html lang="en">
 <head>
@@ -31,8 +30,7 @@ If you want to render content into an element other than `body`, use the `<Porta
 
 Use a `<Portal>` to render content into the `app` element:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, Portal } from 'rundom'
 
 function App() {

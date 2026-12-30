@@ -3,8 +3,7 @@
 Build interfaces faster with the built-in [UI-kit](/ui).
 Rundom ships with a ready-to-use set of components to accelerate your development workflow without sacrificing its lightweight nature.
 
-```tsx
-//! index.tsx
+```tsx index.tsx
 import { rundom, Button, Flex } from 'rundom'
 
 rundom(

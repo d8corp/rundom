@@ -88,8 +88,7 @@ function Label () {
 
 Create a context with a default value, then use `<Context.Provider>` to override it for specific component trees.
 
-```tsx
-//! src/App.tsx
+```tsx src/App.tsx
 import { Context } from 'rundom'
 
 const color = new Context('blue')
@@ -124,8 +123,7 @@ The first `<Title />` displays in blue (the default), while the second displays 
 
 You can provide multiple contexts at once by passing arrays to the `for` and `set` props.
 
-```tsx
-//! src/App.tsx
+```tsx src/App.tsx
 import { Context } from 'rundom'
 
 const textColor = new Context('black')
@@ -163,8 +161,7 @@ export function App () {
 By default, context values are not reactive.
 Combine `Context` with `Slot` from [rune-hub](https://www.npmjs.com/package/rune-hub) to create reactive contexts that update all consumers when values change.
 
-```tsx
-//! src/App.tsx
+```tsx src/App.tsx
 import { Context } from 'rundom'
 import { Slot } from 'rune-hub'
 

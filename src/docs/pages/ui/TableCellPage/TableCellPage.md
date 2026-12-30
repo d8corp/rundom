@@ -10,10 +10,9 @@ You can also render `<TableCell>` directly inside a native `<table>` when you bu
 
 [\<Table>](/ui/table) renders `<TableCell>` for every body cell by default. Each cell displays the matching field of the row:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Table } from 'rundom'
 
 rundom(
@@ -32,10 +31,9 @@ rundom(
 
 Pass `renderCell` to customize the cell content while keeping the default cell props: spread `props` into `<TableCell>` and render text or any JSX:
 
-```tsx
-//! View
-//> content
-//! Code
+```:content View
+```
+```tsx Code
 import {
   rundom,
   Table,
@@ -69,10 +67,9 @@ rundom(
 Native `colspan` and `rowspan` merge cells across columns and rows.
 Use the components directly inside a native `<table>` when you need this markup:
 
-```tsx
-//! View
-//> spans
-//! Code
+```:spans View
+```
+```tsx Code
 import {
   rundom,
   TableCell,
@@ -114,10 +111,10 @@ The default styles of `<TableCell>` come from the theme and are configured with 
 
 Set `RD_UI_TABLE_CELL` to a module alias, and `<TableCell>` will be taken from the `TableCell` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TABLE_CELL='@theme/table-cell'
-//! theme/table-cell.tsx
+```
+```tsx theme/table-cell.tsx
 import { TableCellComponent, TableCellProps } from 'rundom'
 
 export function TableCell (props: TableCellProps) {

@@ -34,10 +34,9 @@ In addition to the props listed above, `<Select>` accepts the other [\<Box>](/ui
 ## Basic usage
 ---
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Select } from 'rundom'
 
 rundom(
@@ -51,10 +50,9 @@ rundom(
 ## Clearable
 ---
 
-```tsx
-//! View
-//> clearable
-//! Code
+```:clearable View
+```
+```tsx Code
 import { rundom, Select } from 'rundom'
 
 rundom(
@@ -71,10 +69,9 @@ rundom(
 
 The `placeholder` is shown while nothing is selected. The default placeholder is `Select`:
 
-```tsx
-//! View
-//> placeholder
-//! Code
+```:placeholder View
+```
+```tsx Code
 import { rundom, Flex, Select } from 'rundom'
 
 const fruits = ['Apple', 'Banana', 'Cherry', 'Dragon fruit', 'Elderberry', 'Fig', 'Grape', 'Kiwi', 'Lemon', 'Mango']
@@ -95,10 +92,9 @@ rundom(
 It provides the search input and reports the query through `onSearch`, while the list renders whatever `values` it receives.
 A local filter is the simplest implementation:
 
-```tsx
-//! View
-//> search
-//! Code
+```:search View
+```
+```tsx Code
 import { rundom, Select } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -127,10 +123,9 @@ Use `searchDebounce` or `debounce` to delay query updates.
 By default the field renders the selected values as text and every row as a stringified value.
 Pass `key` when values are objects, `renderOption` to customize the rows and `children` to customize the content shown in the field:
 
-```tsx
-//! View
-//> keyRenderValue
-//! Code
+```:keyRenderValue View
+```
+```tsx Code
 import { rundom, Box, CloseIcon, Flex, For, Option, Select, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -198,10 +193,9 @@ rundom(
 
 Set `multiple` to allow selecting several values at once. `selected` then holds an array, and clicking a row adds its value to the array or removes it:
 
-```tsx
-//! View
-//> multiple
-//! Code
+```:multiple View
+```
+```tsx Code
 import { rundom, Flex, Select, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -226,10 +220,10 @@ The field shows the selected values separated by commas; use `children` to chang
 
 Set `RD_UI_SELECT` to a module alias to replace the component implementation. The value is taken from the `Select` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_SELECT='@theme/select'
-//! theme/select.tsx
+```
+```tsx theme/select.tsx
 import { SelectComponent, SelectProps } from 'rundom'
 
 export function Select (props: SelectProps) {

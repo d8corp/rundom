@@ -29,10 +29,9 @@ By default it renders `as='label'`, `view='soft'`, `size='s'`, and `color='prima
 
 The simplest use case is a standalone radio box, unchecked or checked:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, RadioBox, Flex } from 'rundom'
 
 rundom(
@@ -48,10 +47,9 @@ rundom(
 
 `<RadioBox>` itself has no label content, so pair it with a `<Flex as='label'>` and put the label next to it:
 
-```tsx
-//! View
-//> label
-//! Code
+```:label View
+```
+```tsx Code
 import { rundom, RadioBox, Flex, Text } from 'rundom'
 
 rundom(
@@ -81,10 +79,9 @@ This creates an uncontrolled radio — the browser DOM manages its state, so nat
 Give the radios the same `name` to make them a group, and a different `value` to submit the selected one:
 the selected option is included in the submitted data, and `reset` restores the default choice:
 
-```tsx
-//! View
-//> form
-//! Code
+```:form View
+```
+```tsx Code
 import { rundom, Button, RadioBox, Flex, Text, message } from 'rundom'
 
 rundom(
@@ -126,10 +123,9 @@ the UI updates automatically whenever the value changes.
 
 Pass a `Slot` to drive the state from code:
 
-```tsx
-//! View
-//> checked
-//! Code
+```:checked View
+```
+```tsx Code
 import { rundom, Button, RadioBox, Flex, Text } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -161,10 +157,9 @@ rundom(
 The `disabled` prop blocks user interactions and applies the disabled style.
 It works with both states — checked and unchecked:
 
-```tsx
-//! View
-//> disabled
-//! Code
+```:disabled View
+```
+```tsx Code
 import { rundom, RadioBox, Flex } from 'rundom'
 
 rundom(
@@ -190,10 +185,9 @@ When `checked` is computed from another value, pair it with `onChange`: the radi
 while `onChange` updates the source. Here the selected option is stored in one rune, and every radio derives its
 state from it:
 
-```tsx
-//! View
-//> onChange
-//! Code
+```:onChange View
+```
+```tsx Code
 import { rundom, RadioBox, Flex, Text } from 'rundom'
 import { get, set, slot } from 'rune-hub'
 
@@ -221,8 +215,7 @@ rundom(
 
 Customize the styling with a regular CSS class name:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { rundom, RadioBox } from 'rundom'
 
 rundom(
@@ -235,10 +228,9 @@ rundom(
 
 `<RadioBox>` extends [\<Box>](/ui/box), so all Box props are available: the `color` theme, the box `size` and `view`, and its interaction state:
 
-```tsx
-//! View
-//> inherited
-//! Code
+```:inherited View
+```
+```tsx Code
 import { rundom, RadioBox, Flex } from 'rundom'
 
 rundom(
@@ -310,10 +302,10 @@ The radio box itself is a `<Box>` with `view='soft'` and `size='s'`, so its base
 Set `RD_UI_RADIO_BOX` to a module alias, and `<RadioBox>` will be taken from the `RadioBox` export of that module.
 It is handy for testing, for example, to add `data-testid` to every radio box:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_RADIO_BOX='@theme/radio-box'
-//! theme/radio-box.tsx
+```
+```tsx theme/radio-box.tsx
 import { RadioBoxComponent, RadioBoxProps } from 'rundom'
 
 export function RadioBox (props: RadioBoxProps) {

@@ -12,10 +12,9 @@
 
 Create headings with the `depth` prop:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Flex, Title } from 'rundom'
 
 rundom(
@@ -72,10 +71,10 @@ The default styles of `<Title>` come from the theme and are configured with envi
 
 Set `RD_UI_TITLE` to a module alias, and `<Title>` will be taken from the `Title` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_TITLE='@theme/title'
-//! theme/title.tsx
+```
+```tsx theme/title.tsx
 import { TitleComponent, TitleProps } from 'rundom'
 
 export function Title (props: TitleProps) {

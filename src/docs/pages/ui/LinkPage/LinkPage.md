@@ -216,10 +216,10 @@ The default styles of `<Link>` come from the theme and are configured with envir
 
 Set `RD_UI_LINK` to a module alias, and `<Link>` will be taken from the `Link` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_LINK='@theme/link'
-//! theme/link.tsx
+```
+```tsx theme/link.tsx
 import { LinkComponent, LinkProps } from 'rundom'
 
 export function Link (props: LinkProps) {

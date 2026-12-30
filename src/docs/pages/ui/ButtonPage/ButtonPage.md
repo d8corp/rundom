@@ -23,10 +23,9 @@ It offers color themes, sizes, shapes, fine-grained reactivity, and built-in man
 
 Pass a function to `onclick` to handle clicks:
 
-```tsx
-//! View
-//> onclick
-//! Code
+```:onclick View
+```
+```tsx Code
 import { rundom, Button, message } from 'rundom'
 
 rundom(
@@ -40,10 +39,9 @@ rundom(
 
 The handler can return a `Promise`, so you can use `async` functions directly:
 
-```tsx
-//! View
-//> onclickAsync
-//! Code
+```:onclickAsync View
+```
+```tsx Code
 import { rundom, Button } from 'rundom'
 
 const handleSave = async () => {
@@ -62,10 +60,9 @@ rundom(
 
 If `loading` is a `Slot` and `onclick` returns a `Promise`, `<Button>` turns `loading` on while the promise is pending and resets it when the promise settles:
 
-```tsx
-//! View
-//> onclickLoading
-//! Code
+```:onclickLoading View
+```
+```tsx Code
 import { rundom, Button } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -102,10 +99,9 @@ The exact colors and effects depend on the active theme, so choose a value by me
 
 Use the `disabled` prop to make an action unavailable.
 
-```tsx
-//! View
-//> color
-//! Code
+```:color View
+```
+```tsx Code
 import { rundom, Button, Flex } from 'rundom'
 
 rundom(
@@ -130,10 +126,9 @@ The `size` prop sets the dimensions, font size, and padding of the button:
 - `'m'` (default): standard button.
 - `'l'`: large, prominent button.
 
-```tsx
-//! View
-//> size
-//! Code
+```:size View
+```
+```tsx Code
 import { rundom, Button, Flex } from 'rundom'
 
 rundom(
@@ -151,10 +146,9 @@ rundom(
 The `loading` prop renders a spinner inside the button.
 To control it manually, pass any reactive `Slot` or getter function:
 
-```tsx
-//! View
-//> loading
-//! Code
+```:loading View
+```
+```tsx Code
 import { rundom, Button, Flex } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -181,10 +175,9 @@ Use `square` and `circle` to change the shape of the button:
 - `square`: removes the extra horizontal padding. Use it when another box or container is inside, so the top and side paddings are equal.
 - `circle`: fully rounded edges. Combined with `square` it makes a circle, on its own it makes a pill.
 
-```tsx
-//! View
-//> squareCircle
-//! Code
+```:squareCircle View
+```
+```tsx Code
 import { rundom, Button, Flex, SearchIcon } from 'rundom'
 
 rundom(
@@ -212,10 +205,9 @@ rundom(
 Use the `as` prop to change the rendered HTML tag.
 With `as={Link}`, `<Button>` works like the [\<Link>](/ui/link) component: the link props, such as `href`, come from the rendered component, and internal links use client-side navigation.
 
-```tsx
-//! View
-//> asProperty
-//! Code
+```:asProperty View
+```
+```tsx Code
 import { rundom, Button, Flex, Link } from 'rundom'
 
 rundom(
@@ -236,10 +228,9 @@ rundom(
 The `disabled` prop blocks user interactions and applies the disabled style.
 It is reactive, so you can switch it at any time:
 
-```tsx
-//! View
-//> disabled
-//! Code
+```:disabled View
+```
+```tsx Code
 import { rundom, Button, Flex } from 'rundom'
 import { Slot } from 'rune-hub'
 
@@ -266,10 +257,9 @@ rundom(
 This means you can use `color`, `view`, `level`, `size`, `square`, `circle` and `interact` directly on the button.
 The example uses [\<Flex>](/ui/flex) to arrange an icon and a text inside the button:
 
-```tsx
-//! View
-//> flexProps
-//! Code
+```:flexProps View
+```
+```tsx Code
 import { rundom, Button, SearchIcon, Flex, Text } from 'rundom'
 
 rundom(
@@ -311,8 +301,7 @@ The button theme adds only its own behavior:
 
 Each variable is optional. Set only the ones you need, for example, a base class for all buttons and a class for the loading state:
 
-```bash
-//! .env
+```bash .env
 RD_THEME_BUTTON='.my-button{cursor:pointer}.my-button-loading{opacity:.6}'
 RD_THEME_BUTTON__ROOT=my-button
 RD_THEME_BUTTON__LOADING=my-button-loading
@@ -323,10 +312,10 @@ RD_THEME_BUTTON__LOADING=my-button-loading
 Set `RD_UI_BUTTON` to a module alias, and `<Button>` will be taken from the `Button` export of that module.
 It is handy for testing, for example, to add `data-testid` to every button:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_BUTTON='@theme/button'
-//! theme/button.tsx
+```
+```tsx theme/button.tsx
 import { ButtonComponent, ButtonProps } from 'rundom'
 
 export function Button (props: ButtonProps) {

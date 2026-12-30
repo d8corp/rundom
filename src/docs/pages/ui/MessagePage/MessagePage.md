@@ -13,8 +13,7 @@ It renders a small pill with a semantic color and an optional auto-hide indicato
 
 `message(text, props?)` creates the fixed container on first use and removes it when the last message disappears. Hovering a message pauses its timer:
 
-```tsx
-//! src/index.tsx
+```tsx src/index.tsx
 import { message } from 'rundom'
 
 message('Copied to clipboard')
@@ -25,10 +24,9 @@ message('Copied to clipboard')
 
 Use the `message()` helper to show notifications. It creates the fixed container, stacks the messages and removes them when their timer ends:
 
-```tsx
-//! View
-//> basic
-//! Code
+```:basic View
+```
+```tsx Code
 import { rundom, Button, message } from 'rundom'
 
 const showMessage = () => message('Saved')
@@ -43,10 +41,9 @@ rundom(
 
 `type` selects the color scheme. `'info'` is used by default, matching the default of `message()`.
 
-```tsx
-//! View
-//> type
-//! Code
+```:type View
+```
+```tsx Code
 import { rundom, Button, Flex, message } from 'rundom'
 
 const showSuccess = () => message('Saved', { type: 'success' })
@@ -69,10 +66,9 @@ rundom(
 
 `timeout` adds the progress indicator and is passed by `message()` when the notification will hide automatically.
 
-```tsx
-//! View
-//> timeout
-//! Code
+```:timeout View
+```
+```tsx Code
 import { rundom, Button, Flex, message } from 'rundom'
 
 // hides after 2 seconds and shows the countdown ring
@@ -109,10 +105,10 @@ The default styles of `<Message>` come from the theme and are configured with en
 
 Set `RD_UI_MESSAGE` to a module alias, and `<Message>` will be taken from the `Message` export of that module:
 
-```tsx
-//! .env
+```tsx .env
 RD_UI_MESSAGE='@theme/message'
-//! theme/message.tsx
+```
+```tsx theme/message.tsx
 import { MessageComponent, MessageProps } from 'rundom'
 
 export function Message (props: MessageProps) {
