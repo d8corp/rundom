@@ -2,6 +2,7 @@
 
 The `<Grid>` component is a layout primitive that renders a grid container.
 It supports columns, rows, named areas, flow, alignment, padding, and more.
+Use [\<GridItem>](/ui/grid-item) to place items in cells explicitly.
 
 **Extends: [\<Dynamic>](/dynamic)**
 
@@ -516,5 +517,6 @@ export function Grid (props: GridProps) {
 ---
 
 - Learn about [\<Flex>](/ui/flex) for one-dimensional layouts
+- Use [\<GridItem>](/ui/grid-item) to place items in grid cells
 - Explore the [\<Card>](/ui/card) component for content grouping
 - Learn about [\<Box>](/ui/box) for surface styling

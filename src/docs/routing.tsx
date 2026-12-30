@@ -101,6 +101,11 @@ export const routing = createRouting([
           },
           {
             index: true,
+            path: 'grid-item',
+            component: lazy(() => import('./pages/ui/GridItemPage')),
+          },
+          {
+            index: true,
             path: 'table',
             component: lazy(() => import('./pages/ui/TablePage')),
           },

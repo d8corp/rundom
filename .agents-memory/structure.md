@@ -1,6 +1,6 @@
 ---
 description: built-in components, UI layers, hooks, utils, docs and theme. Read when adding files or locating code.
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 # Repository Structure
@@ -16,8 +16,8 @@ updated: 2026-12-27
   - `<Portal>`: rendering outside the main tree (into `document.body` or an arbitrary node).
   - `<Try>`: catching rendering errors.
 - `src/ui/`: design system, split into layers:
-  - `primitive/` (`Flex`, `Box`, `Link`, `Spin`)
-  - `layout/` (`Card`, `Details`, `Scrollbar`, `Table`, `TableCell`, `TableHeaderCell`, `TableRow`, `VirtualList`)
+  - `primitive/` (`Flex`, `Grid`, `Box`, `Link`, `Spin`)
+  - `layout/` (`Card`, `Details`, `GridItem`, `Scrollbar`, `Table`, `TableCell`, `TableHeaderCell`, `TableRow`, `VirtualList`)
   - `block/` (`Button`, `Field`)
   - `inline/` (`Code`, `Divider`)
   - `interaction/` (`Input`, `CheckBox`, `RadioBox`, `Toggle`, `Option`, `Options`)
